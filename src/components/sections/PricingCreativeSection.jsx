@@ -1,0 +1,876 @@
+import React, { useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import {
+  CalendarCheck,
+  Check,
+  Copy,
+  Film,
+  Heart,
+  Image as ImageIcon,
+  MessageCircle,
+  PackageCheck,
+  Share2,
+  ShoppingBag,
+  Sparkles,
+  Tag,
+  ThumbsUp,
+  TrendingUp,
+  Truck,
+  Zap
+} from 'lucide-react';
+import { Button } from '@animate-ui/react/primitives/buttons/button';
+import { Effect } from '@animate-ui/react/primitives/effects/effect';
+import {
+  Tabs,
+  TabsContent,
+  TabsContents,
+  TabsHighlight,
+  TabsHighlightItem,
+  TabsList,
+  TabsTrigger
+} from '@animate-ui/react/primitives/tabs';
+import {
+  useMotionTokens,
+  useShouldReduceMotion,
+  useTempoTransition
+} from '@animate-ui/react/utils/motion';
+import {
+  LOGISTICS_POLICIES,
+  PROMO_MECHANICS,
+  SKU_PRICING,
+  SOCIAL_POSTS,
+  VIDEO_STORYBOARD,
+  ZALO_OA_FLOW
+} from '../../data/planData';
+import { formatVND } from '../../utils/formatters';
+import LiquidGlassCard from '../ui/LiquidGlassCard';
+import { Reveal, StaggerGroup, StaggerItem } from '../ui/MotionPrimitives';
+
+const ROLE_BADGE_STYLES = {
+  blue: 'bg-[#EAF5EF] text-[#136F43] border-[#136F43]/20',
+  red: 'bg-rose-50 text-[#C8102E] border-rose-200',
+  gold: 'bg-amber-50 text-amber-800 border-amber-200',
+  navy: 'bg-[#F2F7F4] text-[#0C1B14] border-black/15',
+  emerald: 'bg-teal-50 text-teal-800 border-teal-200'
+};
+
+const LOGISTICS_ICONS = [Truck, Zap, PackageCheck, CalendarCheck];
+
+export default function PricingCreativeSection() {
+  const [voucherRevealed, setVoucherRevealed] = useState(false);
+  const [copiedCode, setCopiedCode] = useState(false);
+
+  const reduce = useShouldReduceMotion();
+  const { transition } = useMotionTokens();
+  const revealTransition = useTempoTransition(transition.reveal);
+
+  const handleCopyVoucher = async () => {
+    try {
+      if (navigator.clipboard) {
+        await navigator.clipboard.writeText(ZALO_OA_FLOW.voucherCode);
+      }
+      setCopiedCode(true);
+      setTimeout(() => setCopiedCode(false), 2000);
+    } catch {
+      setCopiedCode(true);
+      setTimeout(() => setCopiedCode(false), 2000);
+    }
+  };
+
+  const productImageSrc = `${import.meta.env.BASE_URL}images/product-studio-showcase.png`;
+  const livestreamImageSrc = `${import.meta.env.BASE_URL}images/bento-livestream.png`;
+  const logoImageSrc = `${import.meta.env.BASE_URL}images/nutifood-logo.png`;
+  const fastDeliverySrc = `${import.meta.env.BASE_URL}images/bento-fast-delivery.png`;
+
+  return (
+    <section
+      id="section-04"
+      className="relative overflow-hidden py-20 sm:py-28 lg:py-32"
+      style={{ borderTop: '1px solid var(--hairline)' }}
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-6 top-64 h-80 w-96 rounded-full opacity-20 blur-3xl"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(30, 140, 86, 0.2) 0%, transparent 70%)'
+        }}
+      />
+
+      <div className="relative z-10 mx-auto max-w-[1200px] px-5 sm:px-8">
+        <Effect
+          inView
+          inViewOnce
+          slide={{ offset: 16 }}
+          blur={{ initialBlur: 2 }}
+          fade
+        >
+          <div className="flex items-center text-[11px] font-semibold uppercase tracking-[0.14em] text-[#465950]">
+            <span className="shrink-0 whitespace-nowrap text-[#136F43]">/ 04</span>
+            <span
+              aria-hidden="true"
+              className="mx-2.5 inline-block h-px w-5 shrink-0 bg-[#136F43]/35 align-middle"
+            />
+            <span>Giá, Vận hành &amp; Truyền thông đa kênh</span>
+          </div>
+
+          <div className="mt-4 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+            <h2 className="max-w-2xl font-display text-[32px] font-semibold leading-[1.08] tracking-[-0.03em] text-[#0C1B14] sm:text-[44px] lg:text-[52px]">
+              Phễu giá giữ biên.
+              <br />
+              Nội dung chạm đúng nỗi lo mẹ bỉm.
+            </h2>
+            <p className="max-w-md text-[15px] leading-[1.6] text-[#465950]">
+              Kết hợp ma trận 5 SKU từ mồi dùng thử đến Combo 2 Thùng cùng chuẩn đóng gói Carton 5 lớp và chuỗi chạm đa kênh.
+            </p>
+          </div>
+        </Effect>
+
+        <Reveal y={20} className="mt-12">
+        <LiquidGlassCard interactive={false} className="print-avoid-break overflow-hidden p-0">
+          <div className="flex flex-col justify-between gap-2 px-6 py-6 sm:flex-row sm:items-end sm:px-8">
+            <div>
+              <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#136F43]">
+                Ma trận giá 5 nhóm SKU
+              </div>
+              <h3 className="mt-1 font-display text-xl font-semibold tracking-tight text-[#0C1B14]">
+                Phễu giá chuyển đổi từ dùng thử đến mua theo thùng
+              </h3>
+            </div>
+            <div className="flex flex-col items-start gap-1 sm:items-end">
+              <span className="text-xs text-[#465950] tabular-nums">
+                AOV mục tiêu toàn chiến dịch: 480.000đ
+              </span>
+              <span className="text-[11px] font-semibold text-[#136F43] md:hidden">
+                Vuốt ngang xem đủ 6 cột &rarr;
+              </span>
+            </div>
+          </div>
+
+          <div
+            className="overflow-x-auto"
+            style={{ borderTop: '1px solid var(--hairline)' }}
+          >
+            <table className="w-full min-w-[780px] text-left text-sm">
+              <thead>
+                <tr
+                  className="bg-white/45 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#465950]"
+                  style={{ borderBottom: '1px solid var(--hairline)' }}
+                >
+                  <th className="px-6 py-3.5 sm:px-8">Nhóm SKU &amp; Quy cách</th>
+                  <th className="px-4 py-3.5">Giá niêm yết</th>
+                  <th className="px-4 py-3.5">Giá sàn Mall</th>
+                  <th className="px-4 py-3.5">Mức ưu đãi</th>
+                  <th className="px-4 py-3.5">Vai trò chiến lược</th>
+                  <th className="px-6 py-3.5 sm:pr-8">Ghi chú vận hành</th>
+                </tr>
+              </thead>
+              <tbody>
+                {SKU_PRICING.map((row) => {
+                  const discountPct = Math.round(
+                    (1 - row.salePrice / row.listPrice) * 100
+                  );
+                  return (
+                    <tr
+                      key={row.sku}
+                      className="bg-white/20 transition-colors hover:bg-white/50"
+                      style={{ borderBottom: '1px solid var(--hairline)' }}
+                    >
+                      <td className="px-6 py-4 align-top sm:px-8">
+                        <div className="font-semibold text-[#0C1B14]">{row.sku}</div>
+                        <div className="mt-0.5 text-xs text-[#465950]">{row.spec}</div>
+                      </td>
+                      <td className="px-4 py-4 align-top text-xs text-[#465950] line-through tabular-nums">
+                        {formatVND(row.listPrice)}
+                      </td>
+                      <td className="px-4 py-4 align-top font-display text-base font-semibold text-[#136F43] tabular-nums">
+                        {formatVND(row.salePrice)}
+                      </td>
+                      <td className="px-4 py-4 align-top">
+                        <span className="rounded-full bg-[#EAF5EF] px-2.5 py-0.5 text-xs font-semibold text-[#136F43] tabular-nums">
+                          -{discountPct}%
+                        </span>
+                      </td>
+                      <td className="px-4 py-4 align-top">
+                        <span
+                          className={`inline-block rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${
+                            ROLE_BADGE_STYLES[row.roleTone] || ROLE_BADGE_STYLES.blue
+                          }`}
+                        >
+                          {row.role}
+                        </span>
+                      </td>
+                      <td className="px-6 py-4 align-top text-xs leading-relaxed text-[#465950] sm:pr-8">
+                        {row.note}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </LiquidGlassCard>
+        </Reveal>
+
+        <Reveal y={20} className="mt-8">
+        <div className="grid items-stretch gap-6 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <LiquidGlassCard interactive={false} className="print-avoid-break h-full p-6 sm:p-8">
+              <div className="flex items-center justify-between gap-2">
+                <div>
+                  <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#136F43]">
+                    Cơ chế khuyến mãi
+                  </div>
+                  <h3 className="mt-1 font-display text-xl font-semibold tracking-tight text-[#0C1B14]">
+                    4 đòn bẩy kích thích nâng đơn
+                  </h3>
+                </div>
+                <Tag className="h-5 w-5 text-[#136F43]" strokeWidth={1.5} />
+              </div>
+
+              <div className="mt-6 divide-y divide-black/10">
+                {PROMO_MECHANICS.map((promo, idx) => (
+                  <div key={promo.title} className="py-4 first:pt-0 last:pb-0">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <h4 className="text-sm font-semibold text-[#0C1B14]">
+                        0{idx + 1}. {promo.title}
+                      </h4>
+                      <span className="rounded-full bg-[#EAF5EF] px-2.5 py-0.5 text-[11px] font-semibold text-[#136F43]">
+                        {promo.tag}
+                      </span>
+                    </div>
+                    <ul className="mt-2 space-y-1.5">
+                      {promo.details.map((line) => (
+                        <li
+                          key={line}
+                          className="text-xs leading-relaxed text-[#465950]"
+                        >
+                          &bull; {line}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </LiquidGlassCard>
+          </div>
+
+          <div className="flex flex-col gap-4 lg:col-span-6">
+            <div className="relative aspect-[16/8] w-full overflow-hidden rounded-[22px] border border-black/[0.07]">
+              <img
+                src={fastDeliverySrc}
+                alt="Minh họa giao hàng Hỏa tốc 2H và đóng thùng Carton 5 lớp chống sốc"
+                className="h-full w-full object-cover object-center"
+              />
+              <div className="liquid-glass-smoked absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 rounded-xl px-4 py-2.5 text-xs text-white">
+                <span className="font-semibold">
+                  Vận hành Hỏa tốc 2H &amp; Carton 5 lớp chống sốc
+                </span>
+                <span className="rounded-full bg-[#FFCD00] px-2.5 py-0.5 text-[11px] font-semibold text-[#0C1B14] tabular-nums">
+                  Tỷ lệ móp &lt; 0,5%
+                </span>
+              </div>
+            </div>
+
+            <StaggerGroup className="grid flex-1 gap-4 sm:grid-cols-2" stagger={0.09}>
+              {LOGISTICS_POLICIES.map((pol, idx) => {
+                const IconComp = LOGISTICS_ICONS[idx] || Truck;
+                return (
+                  <StaggerItem key={pol.title} y={18} className="h-full">
+                    <LiquidGlassCard
+                      className="print-avoid-break flex h-full flex-col justify-between p-5"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-black/[0.06] bg-[#EAF5EF] text-[#136F43]">
+                            <IconComp className="h-4 w-4" strokeWidth={1.5} />
+                          </span>
+                          <span className="text-[11px] font-semibold text-[#C8102E] tabular-nums">
+                            {pol.metric}
+                          </span>
+                        </div>
+
+                        <h4 className="mt-4 font-display text-base font-semibold tracking-tight text-[#0C1B14]">
+                          {pol.title}
+                        </h4>
+                        <p className="mt-2 text-xs leading-relaxed text-[#465950]">
+                          {pol.description}
+                        </p>
+                      </div>
+                    </LiquidGlassCard>
+                  </StaggerItem>
+                );
+              })}
+            </StaggerGroup>
+          </div>
+        </div>
+        </Reveal>
+
+        <Reveal y={20} className="mt-10">
+        <LiquidGlassCard interactive={false} className="print-avoid-break p-6 sm:p-8">
+          <Tabs defaultValue="video">
+            <div className="flex flex-col gap-4">
+              <div>
+                <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#136F43]">
+                  Trung tâm nội dung đa kênh
+                </div>
+                <h3 className="mt-1 font-display text-2xl font-semibold tracking-tight text-[#0C1B14]">
+                  Video 45s, Poster, Mạng xã hội &amp; Zalo OA Ngày 25
+                </h3>
+              </div>
+
+              <div className="no-print">
+                <TabsHighlight className="inset-0 rounded-full bg-[#136F43] shadow-sm">
+                  <TabsList className="flex w-full items-center gap-1 overflow-x-auto no-scrollbar rounded-full border border-white/75 bg-white/50 p-1 backdrop-blur-md sm:inline-flex sm:w-auto">
+                    <TabsHighlightItem value="video">
+                      <TabsTrigger
+                        value="video"
+                        className="relative z-[1] inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold text-[#465950] transition-colors data-[state=active]:text-white"
+                      >
+                        <Film className="h-3.5 w-3.5" strokeWidth={1.5} />
+                        <span>Kịch bản Video 45s</span>
+                      </TabsTrigger>
+                    </TabsHighlightItem>
+                    <TabsHighlightItem value="posters">
+                      <TabsTrigger
+                        value="posters"
+                        className="relative z-[1] inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold text-[#465950] transition-colors data-[state=active]:text-white"
+                      >
+                        <ImageIcon className="h-3.5 w-3.5" strokeWidth={1.5} />
+                        <span>Poster chiến dịch</span>
+                      </TabsTrigger>
+                    </TabsHighlightItem>
+                    <TabsHighlightItem value="social">
+                      <TabsTrigger
+                        value="social"
+                        className="relative z-[1] inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold text-[#465950] transition-colors data-[state=active]:text-white"
+                      >
+                        <Share2 className="h-3.5 w-3.5" strokeWidth={1.5} />
+                        <span>Facebook &amp; TikTok</span>
+                      </TabsTrigger>
+                    </TabsHighlightItem>
+                    <TabsHighlightItem value="zalo">
+                      <TabsTrigger
+                        value="zalo"
+                        className="relative z-[1] inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold text-[#465950] transition-colors data-[state=active]:text-white"
+                      >
+                        <MessageCircle className="h-3.5 w-3.5" strokeWidth={1.5} />
+                        <span>Zalo OA Ngày 25</span>
+                      </TabsTrigger>
+                    </TabsHighlightItem>
+                  </TabsList>
+                </TabsHighlight>
+              </div>
+            </div>
+
+            <TabsContents className="mt-6">
+              <TabsContent value="video" className="px-1.5 py-1.5">
+                <div className="relative mb-4 hidden lg:grid lg:grid-cols-5 lg:gap-4">
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute left-[10%] right-[10%] top-3.5 h-px bg-[#136F43]/20"
+                  />
+                  {VIDEO_STORYBOARD.map((sc, idx) => (
+                    <div key={sc.scene} className="relative z-10 flex flex-col items-center">
+                      <span className="flex h-7 w-7 items-center justify-center rounded-full border border-[#136F43]/25 bg-white text-[11px] font-semibold text-[#136F43] shadow-sm tabular-nums">
+                        0{idx + 1}
+                      </span>
+                      <span className="mt-1.5 text-[11px] font-semibold text-[#465950] tabular-nums">
+                        {sc.time}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+
+                <StaggerGroup className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5" stagger={0.08}>
+                  {VIDEO_STORYBOARD.map((sc) => (
+                    <StaggerItem key={sc.scene} y={16} className="h-full">
+                      <div className="liquid-glass-inset flex h-full flex-col justify-between rounded-2xl p-4">
+                        <div>
+                          <div className="flex items-center justify-between gap-2 text-xs font-semibold">
+                            <span className="text-[#136F43]">{sc.scene}</span>
+                            <span className="rounded-full bg-[#EAF5EF] px-2 py-0.5 text-[11px] text-[#136F43] tabular-nums">
+                              {sc.time}
+                            </span>
+                          </div>
+                          <div className="mt-2 font-display text-sm font-semibold text-[#0C1B14]">
+                            {sc.phase}
+                          </div>
+                          <p className="mt-2 text-xs leading-relaxed text-[#465950]">
+                            <strong className="font-semibold text-[#0C1B14]">Hình:</strong>{' '}
+                            {sc.visual}
+                          </p>
+                          <p className="mt-2 text-xs italic leading-relaxed text-[#0C1B14]">
+                            &ldquo;{sc.voiceover}&rdquo;
+                          </p>
+                        </div>
+
+                        <div
+                          className="mt-3 space-y-1 pt-3 text-[11px]"
+                          style={{ borderTop: '1px solid var(--hairline)' }}
+                        >
+                          <div className="font-semibold text-[#C8102E]">
+                            Text: {sc.onScreenText}
+                          </div>
+                          <div className="text-[#465950]">{sc.audio}</div>
+                        </div>
+                      </div>
+                    </StaggerItem>
+                  ))}
+                </StaggerGroup>
+              </TabsContent>
+
+              <TabsContent value="posters" className="px-1.5 py-1.5">
+                <div className="grid gap-6 md:grid-cols-2">
+                  <div className="overflow-hidden rounded-2xl border border-white/85 bg-gradient-to-br from-[#F2F7F4]/75 via-white/65 to-[#EAF5EF]/70 p-6 backdrop-blur-md">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <img
+                        src={logoImageSrc}
+                        alt="Nutifood"
+                        className="h-6 w-auto object-contain"
+                      />
+                      <div className="flex items-center gap-2">
+                        <span className="rounded-full bg-[#136F43] px-3 py-1 text-[11px] font-semibold text-white">
+                          Poster 01
+                        </span>
+                        <span className="text-xs font-semibold text-[#C8102E]">
+                          NNRIS Thụy Điển
+                        </span>
+                      </div>
+                    </div>
+
+                    <h4 className="mt-4 font-display text-2xl font-semibold leading-tight tracking-tight text-[#0C1B14]">
+                      Công thức FDI độc quyền. Đề kháng khỏe &ndash; Tiêu hóa tốt.
+                    </h4>
+
+                    <div className="relative my-5 aspect-[16/10] w-full overflow-hidden rounded-2xl border border-black/[0.07]">
+                      <img
+                        src={productImageSrc}
+                        alt="Poster Nutifood GrowPLUS+ Đỏ công thức FDI Thụy Điển"
+                        className="h-full w-full object-cover object-center"
+                      />
+                      <span className="liquid-glass-frosted absolute bottom-3 left-3 rounded-full px-3 py-1 text-[11px] font-semibold text-[#0C1B14]">
+                        Sữa pha sẵn 110ml/180ml &amp; Lon 850g/900g
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-3 gap-2 text-center text-[11px] font-semibold">
+                      <div className="rounded-xl bg-white/80 p-2.5 text-[#136F43]">
+                        HMO (2&apos;-FL)
+                      </div>
+                      <div className="rounded-xl bg-white/80 p-2.5 text-[#0C1B14]">
+                        FOS / Inulin
+                      </div>
+                      <div className="rounded-xl bg-white/80 p-2.5 text-[#C8102E]">
+                        Kẽm + Vit A-C-E
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="nutifood-brand-panel overflow-hidden rounded-2xl p-6 text-white">
+                    <div className="flex items-center justify-between">
+                      <span className="rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold text-white">
+                        Poster 02 &middot; Mega Sale Ngày Đôi
+                      </span>
+                      <span className="rounded-full bg-[#FFCD00] px-2.5 py-0.5 text-[11px] font-semibold text-[#0C1B14]">
+                        8.8 &middot; 9.9 &middot; 10.10
+                      </span>
+                    </div>
+
+                    <h4 className="mt-4 font-display text-2xl font-semibold leading-tight tracking-tight">
+                      Combo 2 Thùng 110ml chỉ 769.000đ &middot; Tặng Balo cho bé.
+                    </h4>
+
+                    <div className="relative my-5 aspect-[16/10] w-full overflow-hidden rounded-2xl border border-white/20">
+                      <img
+                        src={livestreamImageSrc}
+                        alt="Poster Livestream Mega Sale Nutifood GrowPLUS+ Đỏ"
+                        className="h-full w-full object-cover object-center"
+                      />
+                      <span className="liquid-glass-smoked absolute bottom-3 left-3 rounded-full px-3 py-1 text-[11px] font-semibold text-white">
+                        Mega Livestream 12 phiên &middot; KOC Mẹ Bỉm
+                      </span>
+                    </div>
+
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-emerald-100 tabular-nums">
+                      <span>Voucher 50K đơn từ 700K</span>
+                      <span className="font-semibold text-white">
+                        Freeship Xtra + Date &ge; 80%
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </TabsContent>
+
+              <TabsContent value="social" className="px-1.5 py-1.5">
+                <div className="grid gap-6 lg:grid-cols-12">
+                  <div className="rounded-2xl border border-white/80 bg-white/65 p-6 backdrop-blur-md lg:col-span-7">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-3">
+                        <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#136F43] font-display text-xs font-semibold text-white">
+                          N+
+                        </span>
+                        <div>
+                          <div className="text-sm font-semibold text-[#0C1B14]">
+                            {SOCIAL_POSTS.facebook.pageName}
+                          </div>
+                          <div className="text-[11px] text-[#465950]">
+                            {SOCIAL_POSTS.facebook.time}
+                          </div>
+                        </div>
+                      </div>
+                      <span className="rounded-full bg-[#EAF5EF] px-2.5 py-1 text-[11px] font-semibold text-[#136F43]">
+                        Facebook Post
+                      </span>
+                    </div>
+
+                    <h4 className="mt-4 font-display text-base font-semibold text-[#0C1B14]">
+                      {SOCIAL_POSTS.facebook.headline}
+                    </h4>
+
+                    <div className="mt-3 space-y-2 text-xs leading-relaxed text-[#465950]">
+                      {SOCIAL_POSTS.facebook.body.map((paragraph) => (
+                        <p key={paragraph}>{paragraph}</p>
+                      ))}
+                    </div>
+
+                    <div className="mt-3 text-xs font-semibold text-[#136F43]">
+                      {SOCIAL_POSTS.facebook.hashtags}
+                    </div>
+
+                    <div
+                      className="mt-4 flex flex-wrap items-center justify-between gap-3 pt-3 text-xs text-[#465950] tabular-nums"
+                      style={{ borderTop: '1px solid var(--hairline)' }}
+                    >
+                      <div className="flex items-center gap-4">
+                        <span className="inline-flex items-center gap-1 font-semibold text-[#136F43]">
+                          <ThumbsUp className="h-3.5 w-3.5" strokeWidth={1.5} />
+                          <span>{SOCIAL_POSTS.facebook.stats.likes}</span>
+                        </span>
+                        <span>{SOCIAL_POSTS.facebook.stats.comments}</span>
+                        <span>{SOCIAL_POSTS.facebook.stats.shares}</span>
+                      </div>
+                      <span className="rounded-full bg-[#136F43] px-3 py-1 text-[11px] font-semibold text-white">
+                        {SOCIAL_POSTS.facebook.ctaLabel}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-col justify-between rounded-2xl border border-white/20 bg-[#0C1B14]/90 p-6 text-white backdrop-blur-xl lg:col-span-5">
+                    <div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs font-semibold text-emerald-200">
+                          {SOCIAL_POSTS.tiktok.handle}
+                        </span>
+                        <span className="rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-semibold text-white">
+                          TikTok Shop Video
+                        </span>
+                      </div>
+
+                      <p className="mt-4 text-xs leading-relaxed text-emerald-50/90">
+                        {SOCIAL_POSTS.tiktok.caption}
+                      </p>
+
+                      <div className="mt-3 text-xs font-semibold text-emerald-300">
+                        {SOCIAL_POSTS.tiktok.hashtags}
+                      </div>
+
+                      <div className="mt-5 rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-md">
+                        <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#FFCD00]">
+                          <ShoppingBag className="h-3.5 w-3.5" strokeWidth={1.5} />
+                          <span>Sản phẩm gắn giỏ hàng</span>
+                        </div>
+                        <div className="mt-1.5 text-sm font-semibold text-white">
+                          {SOCIAL_POSTS.tiktok.cartTitle}
+                        </div>
+                        <div className="mt-2 flex items-baseline gap-2.5 tabular-nums">
+                          <span className="font-display text-xl font-semibold text-white">
+                            {SOCIAL_POSTS.tiktok.cartPrice}
+                          </span>
+                          <span className="text-xs text-emerald-200/70 line-through">
+                            {SOCIAL_POSTS.tiktok.cartOriginal}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="mt-5 grid grid-cols-4 gap-2 border-t border-white/10 pt-4 text-center text-xs tabular-nums">
+                      <div>
+                        <div className="font-semibold text-white">
+                          {SOCIAL_POSTS.tiktok.stats.views}
+                        </div>
+                        <div className="text-[10px] text-emerald-100/80">Lượt xem</div>
+                      </div>
+                      <div>
+                        <div className="inline-flex items-center justify-center gap-1 font-semibold text-white">
+                          <Heart className="h-3 w-3 text-[#C8102E]" strokeWidth={1.5} />
+                          <span>{SOCIAL_POSTS.tiktok.stats.likes}</span>
+                        </div>
+                        <div className="text-[10px] text-emerald-100/80">Yêu thích</div>
+                      </div>
+                      <div>
+                        <div className="font-semibold text-white">
+                          {SOCIAL_POSTS.tiktok.stats.comments}
+                        </div>
+                        <div className="text-[10px] text-emerald-100/80">Bình luận</div>
+                      </div>
+                      <div>
+                        <div className="font-semibold text-white">
+                          {SOCIAL_POSTS.tiktok.stats.saves}
+                        </div>
+                        <div className="text-[10px] text-emerald-100/80">Lưu video</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </TabsContent>
+
+              <TabsContent value="zalo" className="px-1.5 py-1.5">
+                <div className="grid items-center gap-8 lg:grid-cols-12">
+                  <div className="lg:col-span-5">
+                    <div className="inline-flex items-center gap-1.5 rounded-full bg-[#EAF5EF] px-3 py-1 text-xs font-semibold text-[#136F43]">
+                      <Sparkles className="h-3.5 w-3.5" strokeWidth={1.5} />
+                      <span>Kịch bản tái mua tự động</span>
+                    </div>
+
+                    <h4 className="mt-4 font-display text-2xl font-semibold tracking-tight text-[#0C1B14]">
+                      Nhắc tủ sữa sắp hết đúng Ngày thứ 25
+                    </h4>
+                    <p className="mt-2.5 text-sm leading-relaxed text-[#465950]">
+                      {ZALO_OA_FLOW.logicExplanation}
+                    </p>
+
+                    <div className="mt-6 grid grid-cols-3 gap-2 text-center sm:gap-3 tabular-nums">
+                      <div className="liquid-glass-inset rounded-2xl px-2 py-3 sm:p-3.5">
+                        <div className="whitespace-nowrap font-display text-[15px] font-semibold text-[#136F43] sm:text-xl">
+                          24 ngày
+                        </div>
+                        <div className="mt-1 text-[10px] text-[#465950] sm:text-[11px]">
+                          Chu kỳ 48 hộp
+                        </div>
+                      </div>
+                      <div className="liquid-glass-inset rounded-2xl px-2 py-3 sm:p-3.5">
+                        <div className="whitespace-nowrap font-display text-[15px] font-semibold text-[#0C1B14] sm:text-xl">
+                          Ngày 25
+                        </div>
+                        <div className="mt-1 text-[10px] text-[#465950] sm:text-[11px]">
+                          Gửi tin ZNS
+                        </div>
+                      </div>
+                      <div className="liquid-glass-inset rounded-2xl px-2 py-3 sm:p-3.5">
+                        <div className="whitespace-nowrap font-display text-[15px] font-semibold text-[#C8102E] sm:text-xl">
+                          28%
+                        </div>
+                        <div className="mt-1 text-[10px] text-[#465950] sm:text-[11px]">
+                          Tỷ lệ tái mua
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="relative flex flex-col items-center py-6 lg:col-span-7">
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-4 top-1/2 h-56 -translate-y-1/2 -rotate-6 rounded-full opacity-75 blur-2xl"
+                      style={{
+                        background:
+                          'linear-gradient(90deg, rgba(19, 111, 67, 0.18), rgba(255, 205, 0, 0.14), rgba(30, 140, 86, 0.2))'
+                      }}
+                    />
+
+                    <div className="relative z-10 flex w-full items-center justify-center gap-3.5">
+                      <div className="hidden w-[144px] shrink-0 self-start pt-10 xl:block">
+                        <motion.div
+                          animate={reduce ? undefined : { y: [0, -5, 0] }}
+                          transition={{
+                            duration: 6,
+                            repeat: Infinity,
+                            ease: 'easeInOut'
+                          }}
+                        >
+                          <LiquidGlassCard variant="frosted" interactive={false} className="rounded-[18px] p-3.5">
+                            <span className="mb-2 flex h-7 w-7 items-center justify-center rounded-lg bg-[#EAF5EF] text-[#136F43]">
+                              <CalendarCheck className="h-3.5 w-3.5" strokeWidth={1.75} />
+                            </span>
+                            <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#136F43]">
+                              Chu kỳ 25 ngày
+                            </div>
+                            <div className="mt-1 text-xs font-semibold leading-snug text-[#0C1B14]">
+                              Nhắc ZNS tự động khi tủ sữa sắp cạn
+                            </div>
+                          </LiquidGlassCard>
+                        </motion.div>
+                      </div>
+
+                      <div className="w-full max-w-[280px] shrink-0 rounded-[38px] border border-white/80 bg-white/70 p-2.5 shadow-[0_24px_60px_-15px_rgba(12,27,20,0.18),inset_0_1px_0_#FFFFFF] backdrop-blur-2xl">
+                        <div
+                          aria-hidden="true"
+                          className="mx-auto mb-2 h-1.5 w-14 rounded-full bg-black/10"
+                        />
+                        <div className="rounded-[28px] border border-black/[0.05] bg-[#F3F8F5]/85 p-3.5">
+                          <div className="flex items-center justify-between border-b border-black/10 pb-3">
+                            <div className="flex items-center gap-2.5">
+                              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#136F43] text-[11px] font-semibold text-white">
+                                OA
+                              </span>
+                              <div>
+                                <div className="text-xs font-semibold text-[#0C1B14]">
+                                  {ZALO_OA_FLOW.accountName}
+                                </div>
+                                <div className="text-[10px] text-[#465950]">
+                                  {ZALO_OA_FLOW.messageTime}
+                                </div>
+                              </div>
+                            </div>
+                            <span className="rounded-full bg-[#EAF5EF] px-2 py-0.5 text-[10px] font-semibold text-[#136F43]">
+                              ZNS
+                            </span>
+                          </div>
+
+                          <div className="mt-3 rounded-2xl bg-white/90 p-4 shadow-sm">
+                            <div className="text-xs font-semibold text-[#0C1B14]">
+                              {ZALO_OA_FLOW.greeting},
+                            </div>
+                            <p className="mt-1.5 text-xs leading-relaxed text-[#465950]">
+                              {ZALO_OA_FLOW.body}
+                            </p>
+
+                            <div className="mt-3 rounded-xl bg-[#EAF5EF]/80 p-3">
+                              <div className="text-[11px] font-semibold text-[#136F43]">
+                                {ZALO_OA_FLOW.offerBoxTitle}
+                              </div>
+                              <ul className="mt-2 space-y-1.5 text-[11px] text-[#0C1B14]">
+                                {ZALO_OA_FLOW.offerBullets.map((item) => (
+                                  <li key={item} className="flex items-start gap-1.5">
+                                    <Check
+                                      className="mt-0.5 h-3 w-3 shrink-0 text-[#136F43]"
+                                      strokeWidth={2}
+                                    />
+                                    <span>{item}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+
+                            <div className="no-print mt-3">
+                              <Button
+                                type="button"
+                                onClick={() => setVoucherRevealed((prev) => !prev)}
+                                className="liquid-glass-btn-primary inline-flex h-10 w-full items-center justify-center rounded-full text-xs font-semibold text-white"
+                              >
+                                {ZALO_OA_FLOW.ctaButton}
+                              </Button>
+                            </div>
+
+                            <AnimatePresence initial={false}>
+                              {voucherRevealed && (
+                                <motion.div
+                                  initial={
+                                    reduce
+                                      ? { opacity: 0 }
+                                      : { opacity: 0, height: 0 }
+                                  }
+                                  animate={{
+                                    opacity: 1,
+                                    height: 'auto',
+                                    transition: revealTransition
+                                  }}
+                                  exit={
+                                    reduce
+                                      ? { opacity: 0 }
+                                      : { opacity: 0, height: 0 }
+                                  }
+                                  className="overflow-hidden"
+                                >
+                                  <div className="mt-3 flex items-center justify-between gap-2 rounded-xl border border-[#136F43]/25 bg-[#F2F7F4] px-3 py-2">
+                                    <div>
+                                      <div className="text-[10px] text-[#465950]">
+                                        Mã ưu đãi 40.000đ
+                                      </div>
+                                      <div className="font-display text-sm font-semibold tracking-wide text-[#136F43] tabular-nums">
+                                        {ZALO_OA_FLOW.voucherCode}
+                                      </div>
+                                    </div>
+                                    <Button
+                                      type="button"
+                                      onClick={handleCopyVoucher}
+                                      className="inline-flex h-8 items-center gap-1 rounded-full bg-[#136F43] px-3 text-[11px] font-semibold text-white"
+                                    >
+                                      {copiedCode ? (
+                                        <Check className="h-3 w-3" strokeWidth={2} />
+                                      ) : (
+                                        <Copy className="h-3 w-3" strokeWidth={1.5} />
+                                      )}
+                                      <span>
+                                        {copiedCode ? 'Đã sao chép' : 'Sao chép mã'}
+                                      </span>
+                                    </Button>
+                                  </div>
+                                </motion.div>
+                              )}
+                            </AnimatePresence>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="hidden w-[144px] shrink-0 self-end pb-10 xl:block">
+                        <motion.div
+                          animate={reduce ? undefined : { y: [0, -5, 0] }}
+                          transition={{
+                            duration: 7,
+                            delay: 0.7,
+                            repeat: Infinity,
+                            ease: 'easeInOut'
+                          }}
+                        >
+                          <LiquidGlassCard variant="frosted" interactive={false} className="rounded-[18px] p-3.5">
+                            <span className="mb-2 flex h-7 w-7 items-center justify-center rounded-lg bg-rose-50 text-[#C8102E]">
+                              <TrendingUp className="h-3.5 w-3.5" strokeWidth={1.75} />
+                            </span>
+                            <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#C8102E]">
+                              Tỷ lệ tái mua 28%
+                            </div>
+                            <div className="mt-1 text-xs font-semibold leading-snug text-[#0C1B14]">
+                              Chi phí quảng cáo 0đ qua Zalo OA
+                            </div>
+                          </LiquidGlassCard>
+                        </motion.div>
+                      </div>
+                    </div>
+
+                    <div className="relative z-10 mt-4 grid w-full max-w-[360px] grid-cols-2 gap-3 xl:hidden">
+                      <LiquidGlassCard variant="frosted" interactive={false} className="rounded-[18px] p-3.5">
+                        <span className="mb-2 flex h-7 w-7 items-center justify-center rounded-lg bg-[#EAF5EF] text-[#136F43]">
+                          <CalendarCheck className="h-3.5 w-3.5" strokeWidth={1.75} />
+                        </span>
+                        <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#136F43]">
+                          Chu kỳ 25 ngày
+                        </div>
+                        <div className="mt-1 text-xs font-semibold leading-snug text-[#0C1B14]">
+                          Nhắc ZNS tự động khi tủ sữa sắp cạn
+                        </div>
+                      </LiquidGlassCard>
+
+                      <LiquidGlassCard variant="frosted" interactive={false} className="rounded-[18px] p-3.5">
+                        <span className="mb-2 flex h-7 w-7 items-center justify-center rounded-lg bg-rose-50 text-[#C8102E]">
+                          <TrendingUp className="h-3.5 w-3.5" strokeWidth={1.75} />
+                        </span>
+                        <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#C8102E]">
+                          Tỷ lệ tái mua 28%
+                        </div>
+                        <div className="mt-1 text-xs font-semibold leading-snug text-[#0C1B14]">
+                          Chi phí quảng cáo 0đ qua Zalo OA
+                        </div>
+                      </LiquidGlassCard>
+                    </div>
+                  </div>
+                </div>
+              </TabsContent>
+            </TabsContents>
+          </Tabs>
+        </LiquidGlassCard>
+        </Reveal>
+      </div>
+    </section>
+  );
+}

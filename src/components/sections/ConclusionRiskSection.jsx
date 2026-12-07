@@ -1,0 +1,321 @@
+import React from 'react';
+import { motion } from 'motion/react';
+import {
+  AlertTriangle,
+  ArrowUp,
+  BookOpen,
+  Printer,
+  Scale,
+  ShieldAlert,
+  Users
+} from 'lucide-react';
+import { Button } from '@animate-ui/react/primitives/buttons/button';
+import { Effect } from '@animate-ui/react/primitives/effects/effect';
+import { useShouldReduceMotion } from '@animate-ui/react/utils/motion';
+import {
+  ETHICS_POINTS,
+  REFERENCES_DATA,
+  RISKS_DATA
+} from '../../data/planData';
+import LiquidGlassCard from '../ui/LiquidGlassCard';
+import { Reveal, StaggerGroup, StaggerItem } from '../ui/MotionPrimitives';
+
+const SEVERITY_STYLES = {
+  Cao: 'bg-rose-50 text-[#C8102E] border-rose-200',
+  'Trung bình – Cao': 'bg-amber-50 text-amber-800 border-amber-200',
+  'Trung bình': 'bg-[#EAF5EF] text-[#136F43] border-[#136F43]/20'
+};
+
+const SUMMARY_KPI_TILES = [
+  { label: 'Mục tiêu doanh thu 3 tháng', value: '1,85 Tỷ VNĐ', dot: '#136F43' },
+  { label: 'Tổng đơn hàng dự kiến', value: '3.854 đơn', dot: '#1E8C56' },
+  { label: 'ROAS toàn chiến dịch', value: '4,20x', dot: '#FFCD00' },
+  { label: 'Tỷ lệ tái mua Ngày 25', value: '28%', dot: '#C8102E' }
+];
+
+export default function ConclusionRiskSection({ onOpenRoster, onPrint }) {
+  const reduce = useShouldReduceMotion();
+  const scrollToTop = () => {
+    const hero = document.getElementById('section-hero');
+    if (hero) {
+      hero.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  return (
+    <section
+      id="section-06"
+      className="relative overflow-hidden pb-14 pt-20 sm:pb-20 sm:pt-28 lg:pt-32"
+      style={{ borderTop: '1px solid var(--hairline)' }}
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-8 top-44 h-80 w-96 rounded-full opacity-20 blur-3xl"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(30, 140, 86, 0.2) 0%, transparent 70%)'
+        }}
+      />
+
+      <div className="relative z-10 mx-auto max-w-[1200px] px-5 sm:px-8">
+        <Effect
+          inView
+          inViewOnce
+          slide={{ offset: 16 }}
+          blur={{ initialBlur: 2 }}
+          fade
+        >
+          <div className="flex items-center text-[11px] font-semibold uppercase tracking-[0.14em] text-[#465950]">
+            <span className="shrink-0 whitespace-nowrap text-[#136F43]">/ 06</span>
+            <span
+              aria-hidden="true"
+              className="mx-2.5 inline-block h-px w-5 shrink-0 bg-[#136F43]/35 align-middle"
+            />
+            <span>Rủi ro, Đạo đức &amp; Kết luận</span>
+          </div>
+
+          <div className="mt-4 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+            <h2 className="max-w-2xl font-display text-[32px] font-semibold leading-[1.08] tracking-[-0.03em] text-[#0C1B14] sm:text-[44px] lg:text-[52px]">
+              Kiểm soát rủi ro vận hành.
+              <br />
+              Chuẩn mực đạo đức ngành sữa.
+            </h2>
+            <p className="max-w-md text-[15px] leading-[1.6] text-[#465950]">
+              Phương án ứng phó 4 rủi ro trọng yếu trên sàn TMĐT kết hợp tuân thủ Nghị định 100/2014/NĐ-CP và nguồn tài liệu kiểm chứng.
+            </p>
+          </div>
+        </Effect>
+
+        <StaggerGroup className="mt-12 grid gap-5 md:grid-cols-2" stagger={0.1}>
+          {RISKS_DATA.map((item, idx) => (
+            <StaggerItem key={item.risk} y={18} className="h-full">
+              <LiquidGlassCard className="print-avoid-break h-full p-6 sm:p-7">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/90 bg-[#EAF5EF]/90 text-[#136F43]">
+                      {idx === 0 ? (
+                        <ShieldAlert className="h-4 w-4 text-[#C8102E]" strokeWidth={1.5} />
+                      ) : (
+                        <AlertTriangle className="h-4 w-4" strokeWidth={1.5} />
+                      )}
+                    </span>
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#465950] tabular-nums">
+                      Rủi ro 0{idx + 1}
+                    </span>
+                  </div>
+
+                  <span
+                    className={`shrink-0 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${
+                      SEVERITY_STYLES[item.severity] || SEVERITY_STYLES['Trung bình']
+                    }`}
+                  >
+                    Mức độ: {item.severity}
+                  </span>
+                </div>
+
+                <h3 className="mt-4 font-display text-lg font-semibold leading-snug tracking-tight text-[#0C1B14]">
+                  {item.risk}
+                </h3>
+
+                <p className="mt-2 text-xs leading-relaxed text-[#465950]">
+                  <strong className="font-semibold text-[#C8102E]">Tác động:</strong>{' '}
+                  {item.impact}
+                </p>
+
+                <div
+                  className="mt-4 pt-4 text-xs leading-relaxed text-[#0C1B14]"
+                  style={{ borderTop: '1px solid var(--hairline)' }}
+                >
+                  <span className="font-semibold text-[#136F43]">Phương án kiểm soát: </span>
+                  <span className="text-[#465950]">{item.mitigation}</span>
+                </div>
+              </LiquidGlassCard>
+            </StaggerItem>
+          ))}
+        </StaggerGroup>
+
+        <Reveal y={20} className="mt-8">
+        <div className="grid items-stretch gap-6 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <LiquidGlassCard interactive={false} className="print-avoid-break h-full p-6 sm:p-8">
+              <div className="flex items-center justify-between gap-3">
+                <div>
+                  <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#136F43]">
+                    Tuân thủ Nghị định 100/2014/NĐ-CP
+                  </div>
+                  <h3 className="mt-1 font-display text-xl font-semibold tracking-tight text-[#0C1B14]">
+                    4 chuẩn mực đạo đức truyền thông
+                  </h3>
+                </div>
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/90 bg-[#EAF5EF]/90 text-[#136F43]">
+                  <Scale className="h-5 w-5" strokeWidth={1.5} />
+                </span>
+              </div>
+
+              <div className="mt-6 divide-y divide-black/10">
+                {ETHICS_POINTS.map((pt, idx) => (
+                  <div key={pt.title} className="py-4 first:pt-0 last:pb-0">
+                    <div className="flex items-start gap-3">
+                      <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#EAF5EF] text-[11px] font-semibold text-[#136F43] tabular-nums">
+                        0{idx + 1}
+                      </span>
+                      <div>
+                        <h4 className="text-sm font-semibold leading-snug text-[#0C1B14]">
+                          {pt.title}
+                        </h4>
+                        <p className="mt-1 text-xs leading-relaxed text-[#465950]">
+                          {pt.detail}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </LiquidGlassCard>
+          </div>
+
+          <div className="lg:col-span-6">
+            <LiquidGlassCard interactive={false} className="print-avoid-break h-full p-6 sm:p-8">
+              <div className="flex items-center justify-between gap-3">
+                <div>
+                  <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#136F43]">
+                    Nguồn dữ liệu &amp; cơ sở pháp lý
+                  </div>
+                  <h3 className="mt-1 font-display text-xl font-semibold tracking-tight text-[#0C1B14]">
+                    Tài liệu tham khảo (01 – 06)
+                  </h3>
+                </div>
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/90 bg-[#EAF5EF]/90 text-[#136F43]">
+                  <BookOpen className="h-5 w-5" strokeWidth={1.5} />
+                </span>
+              </div>
+
+              <div className="mt-6 divide-y divide-black/10">
+                {REFERENCES_DATA.map((ref, idx) => (
+                  <div key={ref.source} className="py-3.5 first:pt-0 last:pb-0">
+                    <div className="flex items-start gap-3">
+                      <span className="text-xs font-semibold text-[#136F43] tabular-nums">
+                        {String(idx + 1).padStart(2, '0')}
+                      </span>
+                      <div className="min-w-0">
+                        <div className="text-xs font-semibold text-[#0C1B14]">
+                          {ref.source}
+                        </div>
+                        <div className="mt-0.5 text-xs leading-snug text-[#465950]">
+                          {ref.title}
+                        </div>
+                        <div className="mt-0.5 text-[11px] text-[#465950]">
+                          {ref.detail}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </LiquidGlassCard>
+          </div>
+        </div>
+        </Reveal>
+
+        <Reveal y={22} className="mt-14">
+          <div className="nutifood-brand-panel relative overflow-hidden rounded-[28px] px-6 py-10 text-white sm:px-10 sm:py-12">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 420 180"
+              fill="none"
+              className="pointer-events-none absolute -bottom-10 right-2 h-44 w-auto opacity-25 sm:right-8"
+            >
+              <path
+                d="M28 52C126 146 284 146 392 42"
+                stroke="#FFCD00"
+                strokeWidth="16"
+                strokeLinecap="round"
+              />
+            </svg>
+
+            <div className="relative z-10 grid items-center gap-8 lg:grid-cols-12">
+              <div className="lg:col-span-6">
+                <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-emerald-50">
+                  <span className="inline-block h-2 w-2 rounded-full bg-[#FFCD00]" />
+                  <span>Tổng kết chiến dịch 90 ngày &middot; Nutifood GrowPLUS+ Đỏ</span>
+                </div>
+                <h2 className="mt-3 font-display text-[28px] font-semibold leading-[1.1] tracking-[-0.025em] sm:text-[38px]">
+                  Sẵn sàng thuyết trình &amp; triển khai trên 3 sàn TMĐT.
+                </h2>
+                <p className="mt-3 max-w-lg text-sm leading-relaxed text-emerald-50/90">
+                  Toàn bộ 6 mô-đun chiến lược từ phân tích Viện NNRIS Thụy Điển, SEO 15 từ khóa, phễu 5 SKU, truyền thông đa kênh đến dự toán ROAS đã hoàn chỉnh.
+                </p>
+
+                <div className="no-print mt-6 flex flex-wrap items-center gap-3">
+                  <Button
+                    type="button"
+                    onClick={onOpenRoster}
+                    className="inline-flex h-11 items-center gap-2 rounded-full bg-white px-5 text-xs font-semibold text-[#0C1B14] shadow-sm transition-colors hover:bg-[#EAF5EF]"
+                  >
+                    <Users className="h-4 w-4 text-[#136F43]" strokeWidth={1.5} />
+                    <span>Cập nhật danh sách nhóm</span>
+                  </Button>
+
+                  <Button
+                    type="button"
+                    onClick={onPrint}
+                    className="liquid-glass-dark inline-flex h-11 items-center gap-2 rounded-full px-5 text-xs font-semibold text-white transition-colors hover:bg-white/25"
+                  >
+                    <Printer className="h-4 w-4" strokeWidth={1.5} />
+                    <span>In / Xuất báo cáo PDF</span>
+                  </Button>
+
+                  <Button
+                    type="button"
+                    onClick={scrollToTop}
+                    className="liquid-glass-dark group inline-flex h-11 items-center gap-2.5 rounded-full pl-2 pr-4 text-xs font-semibold text-white transition-colors hover:bg-white/25"
+                  >
+                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/20 transition-transform duration-200 group-hover:-translate-y-0.5">
+                      <ArrowUp className="h-3.5 w-3.5" strokeWidth={1.75} />
+                    </span>
+                    <span>Về đầu trang</span>
+                  </Button>
+                </div>
+              </div>
+
+              <StaggerGroup
+                className="grid gap-3 sm:grid-cols-2 lg:col-span-6"
+                stagger={0.08}
+              >
+                {SUMMARY_KPI_TILES.map((tile, idx) => (
+                  <StaggerItem key={tile.label} y={16}>
+                    <motion.div
+                      whileHover={reduce ? undefined : { y: -4 }}
+                      transition={{ type: 'spring', stiffness: 280, damping: 24 }}
+                      className="rounded-2xl border border-white bg-white/95 p-4 text-[#0C1B14] shadow-[0_14px_30px_-12px_rgba(8,66,37,0.3)] backdrop-blur-md tabular-nums"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[11px] font-semibold text-[#465950]">
+                          {tile.label}
+                        </span>
+                        <span
+                          className="h-2 w-2 shrink-0 rounded-full"
+                          style={{ backgroundColor: tile.dot }}
+                          aria-hidden="true"
+                        />
+                      </div>
+                      <div
+                        className={`mt-2 font-display text-2xl font-semibold tracking-tight ${
+                          idx === 0 ? 'text-[#136F43]' : 'text-[#0C1B14]'
+                        }`}
+                      >
+                        {tile.value}
+                      </div>
+                    </motion.div>
+                  </StaggerItem>
+                ))}
+              </StaggerGroup>
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}

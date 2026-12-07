@@ -1,0 +1,361 @@
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react';
+import { Menu, Printer, Users, X } from 'lucide-react';
+import { Button } from '@animate-ui/react/primitives/buttons/button';
+import { Highlight, HighlightItem } from '@animate-ui/react/primitives/effects/highlight';
+import {
+  useMotionTokens,
+  useShouldReduceMotion,
+  useTempoTransition
+} from '@animate-ui/react/utils/motion';
+
+const NAV_LINKS = [
+  { id: 'section-hero', href: '#section-hero', label: 'Mở đầu' },
+  { id: 'section-01', href: '#section-01', label: 'Tổng quan' },
+  { id: 'section-02', href: '#section-02', label: 'Chiến lược' },
+  { id: 'section-03', href: '#section-03', label: 'SEO & Mall' },
+  { id: 'section-04', href: '#section-04', label: 'Giá & Kênh' },
+  { id: 'section-05', href: '#section-05', label: 'Tài chính' },
+  { id: 'section-06', href: '#section-06', label: 'Kết luận' }
+];
+
+export default function Navbar({ onOpenRoster, onPrint }) {
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeId, setActiveId] = useState('section-hero');
+  const [isScrolled, setIsScrolled] = useState(false);
+  const navTargetRef = useRef(null);
+  const scrollEndTimerRef = useRef(null);
+  const maxLockTimerRef = useRef(null);
+
+  const clearNavLock = useCallback(() => {
+    navTargetRef.current = null;
+    if (scrollEndTimerRef.current !== null) {
+      clearTimeout(scrollEndTimerRef.current);
+      scrollEndTimerRef.current = null;
+    }
+    if (maxLockTimerRef.current !== null) {
+      clearTimeout(maxLockTimerRef.current);
+      maxLockTimerRef.current = null;
+    }
+  }, []);
+
+  const reduce = useShouldReduceMotion();
+  const { transition, blur } = useMotionTokens();
+  const disclosureIn = useTempoTransition(transition.disclosure);
+  const disclosureOut = useTempoTransition(transition.dismiss);
+
+  const { scrollYProgress } = useScroll();
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 28,
+    restDelta: 0.001
+  });
+
+  useEffect(() => {
+    let rafId = null;
+
+    const syncFromScroll = () => {
+      rafId = null;
+      const y = window.scrollY;
+      setIsScrolled(y > 16);
+
+      if (navTargetRef.current !== null) {
+        return;
+      }
+
+      const nearBottom =
+        window.innerHeight + y >= document.documentElement.scrollHeight - 24;
+      if (nearBottom) {
+        setActiveId('section-06');
+        return;
+      }
+
+      let current = 'section-hero';
+      for (const item of NAV_LINKS) {
+        const el = document.getElementById(item.id);
+        if (!el) continue;
+        if (el.getBoundingClientRect().top <= 130) {
+          current = item.id;
+        }
+      }
+      setActiveId(current);
+    };
+
+    const handleScroll = () => {
+      if (navTargetRef.current !== null) {
+        if (scrollEndTimerRef.current !== null) {
+          clearTimeout(scrollEndTimerRef.current);
+        }
+        scrollEndTimerRef.current = setTimeout(() => {
+          clearNavLock();
+          handleScroll();
+        }, 180);
+      }
+
+      if (rafId !== null) return;
+      rafId = requestAnimationFrame(syncFromScroll);
+    };
+
+    const handleScrollEnd = () => {
+      if (navTargetRef.current !== null) {
+        clearNavLock();
+        handleScroll();
+      }
+    };
+
+    const handleUserInterrupt = () => {
+      if (navTargetRef.current !== null) {
+        clearNavLock();
+        handleScroll();
+      }
+    };
+
+    const scrollKeys = new Set([
+      'ArrowUp',
+      'ArrowDown',
+      'PageUp',
+      'PageDown',
+      'Home',
+      'End',
+      ' '
+    ]);
+
+    const handleUserKey = (event) => {
+      if (navTargetRef.current !== null && scrollKeys.has(event.key)) {
+        clearNavLock();
+        handleScroll();
+      }
+    };
+
+    syncFromScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleScroll, { passive: true });
+    window.addEventListener('scrollend', handleScrollEnd, { passive: true });
+    window.addEventListener('wheel', handleUserInterrupt, { passive: true });
+    window.addEventListener('touchstart', handleUserInterrupt, { passive: true });
+    window.addEventListener('keydown', handleUserKey);
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+      window.removeEventListener('scrollend', handleScrollEnd);
+      window.removeEventListener('wheel', handleUserInterrupt);
+      window.removeEventListener('touchstart', handleUserInterrupt);
+      window.removeEventListener('keydown', handleUserKey);
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      clearNavLock();
+    };
+  }, [clearNavLock]);
+
+  const handleAnchor = (href, event) => {
+    setMobileOpen(false);
+    const id = href.replace('#', '');
+    clearNavLock();
+    navTargetRef.current = id;
+    setActiveId(id);
+
+    scrollEndTimerRef.current = setTimeout(() => {
+      clearNavLock();
+    }, 240);
+    maxLockTimerRef.current = setTimeout(() => {
+      clearNavLock();
+    }, 2600);
+
+    if (event?.detail > 0 && event.currentTarget?.blur) {
+      event.currentTarget.blur();
+    }
+
+    if (id === 'section-hero') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  const logoSrc = `${import.meta.env.BASE_URL}images/nutifood-logo.png`;
+
+  return (
+    <header
+      className={`no-print sticky top-0 z-40 transition-shadow duration-300 ${
+        isScrolled
+          ? 'liquid-glass-nav-scrolled'
+          : 'liquid-glass-nav rounded-t-[32px]'
+      }`}
+    >
+      <div className="mx-auto flex h-[72px] max-w-[1200px] items-center justify-between gap-4 px-5 sm:px-8">
+        <a
+          href="#section-hero"
+          onClick={(e) => {
+            e.preventDefault();
+            handleAnchor('#section-hero', e);
+          }}
+          className="flex shrink-0 items-center gap-2.5"
+        >
+          <img
+            src={logoSrc}
+            alt="Nutifood"
+            className="h-7 w-auto object-contain sm:h-8"
+          />
+          <span
+            aria-hidden="true"
+            className="hidden h-5 w-px bg-black/10 sm:inline-block"
+          />
+          <span className="hidden text-[11px] font-semibold tracking-tight text-[#465950] sm:inline-block">
+            GrowPLUS+ Đỏ
+          </span>
+        </a>
+
+        <div className="hidden rounded-full border border-white/75 bg-white/55 p-1 shadow-[inset_0_1px_0_#FFF,0_2px_10px_rgba(12,27,20,0.04)] backdrop-blur-lg lg:block">
+          <Highlight
+            controlledItems
+            value={activeId}
+            click={false}
+            className="inset-0 rounded-full bg-[#136F43] shadow-sm"
+          >
+            <nav
+              aria-label="Điều hướng chính"
+              className="flex items-center gap-0.5"
+            >
+              {NAV_LINKS.map((item) => {
+                const isActive = activeId === item.id;
+                return (
+                  <HighlightItem key={item.id} value={item.id}>
+                    <a
+                      href={item.href}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleAnchor(item.href, e);
+                      }}
+                      aria-current={isActive ? 'page' : undefined}
+                      className={`relative z-[1] block whitespace-nowrap rounded-full px-3.5 py-1.5 text-[13px] transition-colors ${
+                        isActive
+                          ? 'font-semibold text-white'
+                          : 'font-normal text-[#465950] hover:text-[#0C1B14]'
+                      }`}
+                    >
+                      {item.label}
+                    </a>
+                  </HighlightItem>
+                );
+              })}
+            </nav>
+          </Highlight>
+        </div>
+
+        <div className="flex shrink-0 items-center gap-2.5">
+          <Button
+            type="button"
+            onClick={onOpenRoster}
+            className="liquid-glass-pill hidden h-10 items-center gap-2 rounded-full px-4 text-[13px] font-semibold text-[#0C1B14] transition-colors hover:text-[#136F43] sm:inline-flex"
+          >
+            <Users className="h-4 w-4 text-[#136F43]" strokeWidth={1.5} />
+            <span>Nhóm thực hiện</span>
+          </Button>
+
+          <Button
+            type="button"
+            onClick={onPrint}
+            className="liquid-glass-btn-primary inline-flex h-10 items-center gap-2 rounded-full px-4 text-[13px] font-semibold text-white transition-opacity hover:opacity-95 sm:px-5"
+          >
+            <Printer className="h-4 w-4" strokeWidth={1.5} />
+            <span>Xuất PDF</span>
+          </Button>
+
+          <Button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            className="liquid-glass-pill inline-flex h-10 w-10 items-center justify-center rounded-full text-[#0C1B14] lg:hidden"
+            aria-label={mobileOpen ? 'Đóng menu' : 'Mở menu'}
+            aria-expanded={mobileOpen}
+          >
+            {mobileOpen ? (
+              <X className="h-4 w-4" strokeWidth={1.5} />
+            ) : (
+              <Menu className="h-4 w-4" strokeWidth={1.5} />
+            )}
+          </Button>
+        </div>
+      </div>
+
+      <motion.div
+        aria-hidden="true"
+        style={{
+          scaleX: reduce ? scrollYProgress : smoothProgress,
+          transformOrigin: '0% 50%'
+        }}
+        className="h-[2px] w-full bg-gradient-to-r from-[#136F43] via-[#1E8C56] to-[#FFCD00]"
+      />
+
+      <AnimatePresence initial={false}>
+        {mobileOpen && (
+          <motion.div
+            initial={{
+              opacity: 0,
+              height: 0,
+              filter: blur.disclosure
+            }}
+            animate={{
+              opacity: 1,
+              height: 'auto',
+              filter: 'blur(0px)',
+              transition: reduce ? { duration: 0.15 } : disclosureIn
+            }}
+            exit={{
+              opacity: 0,
+              height: 0,
+              filter: blur.disclosure,
+              transition: disclosureOut
+            }}
+            className="overflow-hidden bg-white/75 backdrop-blur-2xl lg:hidden"
+            style={{ borderTop: '1px solid var(--hairline)' }}
+          >
+            <div className="flex flex-col gap-1.5 px-5 py-4">
+              {NAV_LINKS.map((item, idx) => {
+                const isActive = activeId === item.id;
+                return (
+                  <a
+                    key={item.id}
+                    href={item.href}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleAnchor(item.href, e);
+                    }}
+                    className={`flex min-h-[44px] items-center justify-between rounded-xl px-3.5 py-2.5 text-sm transition-colors ${
+                      isActive
+                        ? 'bg-[#EAF5EF] font-semibold text-[#136F43]'
+                        : 'font-normal text-[#0C1B14] hover:bg-black/[0.03]'
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                    <span
+                      className={`text-[11px] font-semibold tracking-[0.1em] tabular-nums ${
+                        isActive ? 'text-[#136F43]' : 'text-[#465950]'
+                      }`}
+                    >
+                      / {String(idx).padStart(2, '0')}
+                    </span>
+                  </a>
+                );
+              })}
+              <Button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  onOpenRoster();
+                }}
+                className="liquid-glass-pill mt-1 inline-flex h-10 items-center justify-center gap-2 rounded-full px-4 text-xs font-semibold text-[#0C1B14] sm:hidden"
+              >
+                <Users className="h-4 w-4 text-[#136F43]" strokeWidth={1.5} />
+                <span>Danh sách nhóm thực hiện</span>
+              </Button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
+  );
+}
