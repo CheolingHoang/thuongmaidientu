@@ -259,7 +259,7 @@ export default function ConclusionRiskSection({ onOpenRoster, onPrint }) {
                     className="inline-flex h-11 items-center gap-2 rounded-full bg-white px-5 text-xs font-semibold text-[#0C1B14] shadow-sm transition-colors hover:bg-[#EAF5EF]"
                   >
                     <Users className="h-4 w-4 text-[#136F43]" strokeWidth={1.5} />
-                    <span>Cập nhật danh sách nhóm</span>
+                    <span>Xem đóng góp &amp; thành viên</span>
                   </Button>
 
                   <Button

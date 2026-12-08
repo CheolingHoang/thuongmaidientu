@@ -1,18 +1,77 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { GraduationCap, Plus, RotateCcw, Trash2, Users, X } from 'lucide-react';
+import {
+  Award,
+  CheckCircle2,
+  ChevronDown,
+  ChevronUp,
+  GraduationCap,
+  ListChecks,
+  PieChart,
+  ShieldCheck,
+  Sparkles,
+  TrendingUp,
+  Users,
+  X
+} from 'lucide-react';
 import { Button } from '@animate-ui/react/primitives/buttons/button';
 import {
   useMotionTokens,
   useShouldReduceMotion,
   useTempoTransition
 } from '@animate-ui/react/utils/motion';
-import { DEFAULT_GROUP_INFO } from '../data/planData';
-
-const STORAGE_KEY = 'bkc_nutifood_roster_v1';
+import { formatNumber } from '../utils/formatters';
+import {
+  ACADEMIC_INFO,
+  formatPercentVi,
+  getInitials,
+  getTaskStatusMeta,
+  useTeamContributions
+} from '../utils/teamPortalSync';
 
 const FOCUSABLE_SELECTOR =
-  'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])';
+  'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])';
+
+function polarToCartesian(cx, cy, radius, angleInDegrees) {
+  const angleInRadians = ((angleInDegrees - 90) * Math.PI) / 180;
+  return {
+    x: cx + radius * Math.cos(angleInRadians),
+    y: cy + radius * Math.sin(angleInRadians)
+  };
+}
+
+function describeDonutArc(cx, cy, innerRadius, outerRadius, startAngle, endAngle) {
+  const sweep = Math.min(359.5, Math.max(0.5, endAngle - startAngle));
+  const clampedEnd = startAngle + sweep;
+  const outerStart = polarToCartesian(cx, cy, outerRadius, startAngle);
+  const outerEnd = polarToCartesian(cx, cy, outerRadius, clampedEnd);
+  const innerEnd = polarToCartesian(cx, cy, innerRadius, clampedEnd);
+  const innerStart = polarToCartesian(cx, cy, innerRadius, startAngle);
+  const largeArcFlag = sweep > 180 ? '1' : '0';
+
+  return [
+    `M ${outerStart.x.toFixed(2)} ${outerStart.y.toFixed(2)}`,
+    `A ${outerRadius} ${outerRadius} 0 ${largeArcFlag} 1 ${outerEnd.x.toFixed(2)} ${outerEnd.y.toFixed(2)}`,
+    `L ${innerEnd.x.toFixed(2)} ${innerEnd.y.toFixed(2)}`,
+    `A ${innerRadius} ${innerRadius} 0 ${largeArcFlag} 0 ${innerStart.x.toFixed(2)} ${innerStart.y.toFixed(2)}`,
+    'Z'
+  ].join(' ');
+}
+
+const SOURCE_BADGES = {
+  firebase: {
+    label: 'Trực tiếp từ Firebase',
+    badgeClass: 'border-white/30 bg-white/20 text-white'
+  },
+  local_portal: {
+    label: 'Đồng bộ Portal nội bộ',
+    badgeClass: 'border-white/30 bg-white/20 text-white'
+  },
+  fallback: {
+    label: 'Dữ liệu mẫu 10 thành viên · Chế độ chỉ xem',
+    badgeClass: 'border-white/25 bg-white/15 text-emerald-50'
+  }
+};
 
 export default function GroupRosterModal({ isOpen, onClose }) {
   const reduce = useShouldReduceMotion();
@@ -21,35 +80,35 @@ export default function GroupRosterModal({ isOpen, onClose }) {
   const sheetInTransition = useTempoTransition(transition.sheet);
   const sheetOutTransition = useTempoTransition(transition.dismiss);
 
+  const { members, totalTeamPoints, weights, source, loading } =
+    useTeamContributions(isOpen);
+
+  const [selectedUid, setSelectedUid] = useState(null);
+  const [hoveredUid, setHoveredUid] = useState(null);
+  const [expandedUid, setExpandedUid] = useState(null);
+  const [expandAll, setExpandAll] = useState(false);
+
   const dialogRef = useRef(null);
   const closeBtnRef = useRef(null);
   const previousFocusRef = useRef(null);
   const wasOpenRef = useRef(false);
-  const didMountRef = useRef(false);
-
-  const [groupInfo, setGroupInfo] = useState(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        return JSON.parse(saved);
-      }
-    } catch {
-      return DEFAULT_GROUP_INFO;
-    }
-    return DEFAULT_GROUP_INFO;
-  });
 
   useEffect(() => {
-    if (!didMountRef.current) {
-      didMountRef.current = true;
-      return;
+    if (members.length === 0) return;
+    setSelectedUid((prev) =>
+      prev && members.some((m) => m.uid === prev) ? prev : members[0].uid
+    );
+    setExpandedUid((prev) =>
+      prev && members.some((m) => m.uid === prev) ? prev : members[0].uid
+    );
+  }, [members]);
+
+  useEffect(() => {
+    if (!isOpen) {
+      setHoveredUid(null);
+      setExpandAll(false);
     }
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(groupInfo));
-    } catch {
-      return;
-    }
-  }, [groupInfo]);
+  }, [isOpen]);
 
   useEffect(() => {
     if (isOpen) {
@@ -113,46 +172,44 @@ export default function GroupRosterModal({ isOpen, onClose }) {
     return undefined;
   }, [isOpen, onClose]);
 
-  const updateMeta = (field, value) => {
-    setGroupInfo((prev) => ({ ...prev, [field]: value }));
+  const donutSlices = useMemo(() => {
+    let currentAngle = 0;
+    return members.map((member) => {
+      const fraction =
+        totalTeamPoints > 0
+          ? member.totalPoints / totalTeamPoints
+          : 1 / Math.max(1, members.length);
+      const sliceDeg = fraction * 360;
+      const padDeg = Math.min(1.1, sliceDeg * 0.12);
+      const startAngle = currentAngle + padDeg;
+      const endAngle = currentAngle + sliceDeg - padDeg;
+      currentAngle += sliceDeg;
+      return {
+        ...member,
+        startAngle,
+        endAngle
+      };
+    });
+  }, [members, totalTeamPoints]);
+
+  const activeUid = hoveredUid || selectedUid || members[0]?.uid || null;
+  const activeMember =
+    members.find((m) => m.uid === activeUid) || members[0] || null;
+  const sourceBadge = SOURCE_BADGES[source] || SOURCE_BADGES.fallback;
+
+  const selectMember = (uid) => {
+    setSelectedUid(uid);
+    setExpandedUid(uid);
   };
 
-  const updateMember = (id, field, value) => {
-    setGroupInfo((prev) => ({
-      ...prev,
-      members: prev.members.map((m) => (m.id === id ? { ...m, [field]: value } : m))
-    }));
-  };
-
-  const addMember = () => {
-    const nextId =
-      groupInfo.members.length > 0
-        ? Math.max(...groupInfo.members.map((m) => m.id)) + 1
-        : 1;
-    setGroupInfo((prev) => ({
-      ...prev,
-      members: [
-        ...prev.members,
-        {
-          id: nextId,
-          name: `Thành viên ${String(nextId).padStart(2, '0')}`,
-          mssv: '2500XXXX',
-          role: 'Thành viên hỗ trợ',
-          tasks: 'Nhập nhiệm vụ phân công cụ thể'
-        }
-      ]
-    }));
-  };
-
-  const removeMember = (id) => {
-    setGroupInfo((prev) => ({
-      ...prev,
-      members: prev.members.filter((m) => m.id !== id)
-    }));
-  };
-
-  const resetDefaults = () => {
-    setGroupInfo(DEFAULT_GROUP_INFO);
+  const toggleMemberCard = (uid) => {
+    setSelectedUid(uid);
+    if (expandAll) {
+      setExpandAll(false);
+      setExpandedUid(uid);
+      return;
+    }
+    setExpandedUid((prev) => (prev === uid ? null : uid));
   };
 
   const shownTransform = 'translateX(0%)';
@@ -174,14 +231,14 @@ export default function GroupRosterModal({ isOpen, onClose }) {
               opacity: 0,
               transition: overlayTransition
             }}
-            className="fixed inset-0 bg-[#0C1B14]/40 sm:backdrop-blur-sm"
+            className="fixed inset-0 bg-[#0C1B14]/45 sm:backdrop-blur-sm"
           />
 
           <motion.div
             ref={dialogRef}
             role="dialog"
             aria-modal="true"
-            aria-label="Thông tin nhóm và phân công nhiệm vụ"
+            aria-label="Bảng phân tích mức độ đóng góp và nhiệm vụ thành viên"
             initial={{ opacity: 0, transform: hiddenTransform }}
             animate={{
               opacity: 1,
@@ -193,22 +250,27 @@ export default function GroupRosterModal({ isOpen, onClose }) {
               transform: hiddenTransform,
               transition: sheetOutTransition
             }}
-            className="relative z-10 flex h-full w-full max-w-2xl flex-col border-l border-white/75 bg-white/85 shadow-2xl backdrop-blur-2xl"
+            className="relative z-10 flex h-full w-full max-w-4xl flex-col border-l border-white/75 bg-white/90 shadow-2xl backdrop-blur-2xl"
           >
             <div
-              className="flex items-center justify-between border-b border-black/10 bg-[#136F43] px-5 pb-4 text-white sm:px-6"
+              className="flex items-start justify-between gap-3 border-b border-black/10 bg-[#136F43] px-5 pb-4 text-white sm:items-center sm:px-6"
               style={{ paddingTop: 'max(1rem, env(safe-area-inset-top))' }}
             >
-              <div className="flex items-center gap-3">
-                <Users className="h-5 w-5 shrink-0 text-emerald-100" strokeWidth={1.5} />
-                <div>
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <Users className="h-5 w-5 shrink-0 text-emerald-100" strokeWidth={1.5} />
                   <h3 className="font-display text-base font-semibold">
-                    Thông tin nhóm &amp; phân công nhiệm vụ
+                    Phân tích đóng góp &amp; Nhiệm vụ thành viên
                   </h3>
-                  <p className="text-xs text-emerald-100">
-                    Dữ liệu được tự động lưu trên trình duyệt khi trình chiếu
-                  </p>
+                  <span
+                    className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${sourceBadge.badgeClass}`}
+                  >
+                    {loading ? 'Đang cập nhật dữ liệu...' : sourceBadge.label}
+                  </span>
                 </div>
+                <p className="mt-1 text-xs text-emerald-100/95">
+                  Tổng hợp tỷ lệ đóng góp, vai trò và nhiệm vụ phụ trách của {members.length} thành viên
+                </p>
               </div>
               <Button
                 ref={closeBtnRef}
@@ -221,193 +283,409 @@ export default function GroupRosterModal({ isOpen, onClose }) {
               </Button>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-5 sm:p-6">
-              <div className="liquid-glass-surface mb-6 rounded-2xl p-4">
+            <div className="flex-1 overflow-y-auto p-4 sm:p-6">
+              <div className="liquid-glass-surface mb-5 rounded-2xl p-4">
                 <div className="mb-3 flex items-center gap-2 text-xs font-semibold text-[#0C1B14]">
                   <GraduationCap className="h-4 w-4 text-[#136F43]" strokeWidth={1.5} />
                   <span>Thông tin học phần</span>
                 </div>
-                <div className="grid gap-3 sm:grid-cols-2">
-                  <div>
-                    <div className="mb-1 block text-xs text-[#465950]">
-                      Trường / Khoa
-                    </div>
-                    <div className="flex min-h-[44px] items-center rounded-xl border border-black/10 bg-white/85 px-3 py-2 text-xs font-semibold text-[#0C1B14] sm:min-h-0">
-                      {groupInfo.school} &middot; {groupInfo.faculty}
+                <div className="grid gap-2.5 sm:grid-cols-3">
+                  <div className="rounded-xl border border-black/10 bg-white/80 px-3.5 py-2.5">
+                    <div className="text-[11px] text-[#465950]">Đơn vị đào tạo</div>
+                    <div className="mt-0.5 text-xs font-semibold leading-snug text-[#0C1B14]">
+                      {ACADEMIC_INFO.school} &middot; {ACADEMIC_INFO.faculty}
                     </div>
                   </div>
-                  <div>
-                    <label
-                      htmlFor="roster-group-name"
-                      className="mb-1 block text-xs text-[#465950]"
-                    >
-                      Tên Nhóm
-                    </label>
-                    <input
-                      id="roster-group-name"
-                      type="text"
-                      value={groupInfo.groupName}
-                      onChange={(e) => updateMeta('groupName', e.target.value)}
-                      className="min-h-[44px] w-full rounded-xl border border-black/10 bg-white/85 px-3 py-2 text-base font-normal text-[#0C1B14] transition-shadow focus:border-[#136F43] focus:outline-none focus:ring-2 focus:ring-[#136F43]/15 sm:min-h-0 sm:text-xs"
-                    />
+                  <div className="rounded-xl border border-black/10 bg-white/80 px-3.5 py-2.5">
+                    <div className="text-[11px] text-[#465950]">Học phần &amp; Niên khóa</div>
+                    <div className="mt-0.5 text-xs font-semibold leading-snug text-[#0C1B14]">
+                      {ACADEMIC_INFO.subject} &middot; {ACADEMIC_INFO.academicYear}
+                    </div>
                   </div>
-                  <div>
-                    <label
-                      htmlFor="roster-class-code"
-                      className="mb-1 block text-xs text-[#465950]"
-                    >
-                      Mã lớp &amp; Niên khóa
-                    </label>
-                    <input
-                      id="roster-class-code"
-                      type="text"
-                      value={groupInfo.classCode}
-                      onChange={(e) => updateMeta('classCode', e.target.value)}
-                      className="min-h-[44px] w-full rounded-xl border border-black/10 bg-white/85 px-3 py-2 text-base font-normal text-[#0C1B14] transition-shadow focus:border-[#136F43] focus:outline-none focus:ring-2 focus:ring-[#136F43]/15 sm:min-h-0 sm:text-xs"
-                    />
-                  </div>
-                  <div>
-                    <label
-                      htmlFor="roster-lecturer"
-                      className="mb-1 block text-xs text-[#465950]"
-                    >
-                      Giảng viên hướng dẫn
-                    </label>
-                    <input
-                      id="roster-lecturer"
-                      type="text"
-                      value={groupInfo.lecturer}
-                      onChange={(e) => updateMeta('lecturer', e.target.value)}
-                      className="min-h-[44px] w-full rounded-xl border border-black/10 bg-white/85 px-3 py-2 text-base font-normal text-[#0C1B14] transition-shadow focus:border-[#136F43] focus:outline-none focus:ring-2 focus:ring-[#136F43]/15 sm:min-h-0 sm:text-xs"
-                    />
+                  <div className="rounded-xl border border-black/10 bg-white/80 px-3.5 py-2.5">
+                    <div className="text-[11px] text-[#465950]">Cơ cấu nhân sự</div>
+                    <div className="mt-0.5 text-xs font-semibold leading-snug text-[#0C1B14] tabular-nums">
+                      {members.length} thành viên &middot; 1 Nhóm trưởng &amp; 9 chuyên đề
+                    </div>
                   </div>
                 </div>
               </div>
 
-              <div className="mb-3 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
-                <h4 className="font-display text-sm font-semibold text-[#0C1B14] tabular-nums">
-                  Danh sách thành viên ({groupInfo.members.length})
-                </h4>
-                <div className="flex flex-wrap items-center gap-2">
-                  <Button
-                    type="button"
-                    onClick={resetDefaults}
-                    className="liquid-glass-pill inline-flex min-h-[44px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-semibold text-[#465950] transition-colors hover:text-[#0C1B14] sm:min-h-[36px] sm:py-1.5"
-                  >
-                    <RotateCcw className="h-3.5 w-3.5 shrink-0" strokeWidth={1.5} />
-                    <span>Khôi phục</span>
-                  </Button>
-                  <Button
-                    type="button"
-                    onClick={addMember}
-                    className="liquid-glass-btn-primary inline-flex min-h-[44px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-semibold text-white sm:min-h-[36px] sm:py-1.5"
-                  >
-                    <Plus className="h-3.5 w-3.5 shrink-0" strokeWidth={1.5} />
-                    <span>Thêm thành viên</span>
-                  </Button>
-                </div>
-              </div>
-
-              <div className="space-y-3">
-                {groupInfo.members.map((member, index) => (
-                  <div
-                    key={member.id}
-                    className="liquid-glass-inset rounded-2xl p-4"
-                  >
-                    <div className="mb-2 flex items-center justify-between">
-                      <span className="text-xs font-semibold text-[#136F43] tabular-nums">
-                        Thành viên #{index + 1}
+              <div className="grid gap-5 lg:grid-cols-12">
+                <div className="space-y-4 lg:col-span-5">
+                  <div className="liquid-glass-surface rounded-2xl p-4 sm:p-5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 text-sm font-semibold text-[#0C1B14]">
+                        <PieChart className="h-4 w-4 text-[#136F43]" strokeWidth={1.6} />
+                        <span>Biểu đồ tỷ lệ đóng góp</span>
+                      </div>
+                      <span className="rounded-full bg-[#EAF5EF] px-2.5 py-1 text-[11px] font-semibold text-[#136F43] tabular-nums">
+                        Tổng: {formatNumber(totalTeamPoints)} điểm
                       </span>
-                      {groupInfo.members.length > 1 && (
-                        <button
-                          type="button"
-                          onClick={() => removeMember(member.id)}
-                          className="-my-1.5 -mr-2 inline-flex h-11 w-11 items-center justify-center rounded-xl text-[#465950] transition-colors hover:bg-rose-50 hover:text-[#C8102E]"
-                          aria-label="Xóa thành viên"
-                        >
-                          <Trash2 className="h-4 w-4" strokeWidth={1.5} />
-                        </button>
-                      )}
                     </div>
 
-                    <div className="grid gap-2.5 sm:grid-cols-12">
-                      <div className="sm:col-span-5">
-                        <label
-                          htmlFor={`roster-member-${member.id}-name`}
-                          className="mb-1 block text-[11px] text-[#465950]"
-                        >
-                          Họ và tên sinh viên
-                        </label>
-                        <input
-                          id={`roster-member-${member.id}-name`}
-                          type="text"
-                          value={member.name}
-                          onChange={(e) => updateMember(member.id, 'name', e.target.value)}
-                          className="min-h-[44px] w-full rounded-lg border border-black/10 bg-white/85 px-2.5 py-1.5 text-base font-semibold text-[#0C1B14] transition-shadow focus:border-[#136F43] focus:outline-none focus:ring-2 focus:ring-[#136F43]/15 sm:min-h-0 sm:text-xs"
-                        />
-                      </div>
-                      <div className="sm:col-span-2">
-                        <label
-                          htmlFor={`roster-member-${member.id}-mssv`}
-                          className="mb-1 block text-[11px] text-[#465950]"
-                        >
-                          MSSV
-                        </label>
-                        <input
-                          id={`roster-member-${member.id}-mssv`}
-                          type="text"
-                          value={member.mssv}
-                          onChange={(e) => updateMember(member.id, 'mssv', e.target.value)}
-                          className="min-h-[44px] w-full rounded-lg border border-black/10 bg-white/85 px-2.5 py-1.5 text-base font-normal text-[#0C1B14] tabular-nums transition-shadow focus:border-[#136F43] focus:outline-none focus:ring-2 focus:ring-[#136F43]/15 sm:min-h-0 sm:text-xs"
-                        />
-                      </div>
-                      <div className="sm:col-span-5">
-                        <label
-                          htmlFor={`roster-member-${member.id}-role`}
-                          className="mb-1 block text-[11px] text-[#465950]"
-                        >
-                          Vai trò chính
-                        </label>
-                        <input
-                          id={`roster-member-${member.id}-role`}
-                          type="text"
-                          value={member.role}
-                          onChange={(e) => updateMember(member.id, 'role', e.target.value)}
-                          className="min-h-[44px] w-full rounded-lg border border-black/10 bg-white/85 px-2.5 py-1.5 text-base font-normal text-[#0C1B14] transition-shadow focus:border-[#136F43] focus:outline-none focus:ring-2 focus:ring-[#136F43]/15 sm:min-h-0 sm:text-xs"
-                        />
-                      </div>
-                    </div>
-
-                    <div className="mt-2.5">
-                      <label
-                        htmlFor={`roster-member-${member.id}-tasks`}
-                        className="mb-1 block text-[11px] text-[#465950]"
+                    <div className="relative mx-auto mt-4 flex h-[220px] w-[220px] items-center justify-center">
+                      <svg
+                        viewBox="0 0 210 210"
+                        className="h-full w-full"
+                        role="img"
+                        aria-label="Biểu đồ tròn tỷ lệ đóng góp 10 thành viên"
                       >
-                        Nhiệm vụ phụ trách trong đề tài
-                      </label>
-                      <input
-                        id={`roster-member-${member.id}-tasks`}
-                        type="text"
-                        value={member.tasks}
-                        onChange={(e) => updateMember(member.id, 'tasks', e.target.value)}
-                        className="min-h-[44px] w-full rounded-lg border border-black/10 bg-white/85 px-2.5 py-1.5 text-base font-normal text-[#465950] transition-shadow focus:border-[#136F43] focus:outline-none focus:ring-2 focus:ring-[#136F43]/15 sm:min-h-0 sm:text-xs"
-                      />
+                        {donutSlices.map((slice) => {
+                          const isSelected = activeUid === slice.uid;
+                          const isDimmed = activeUid !== null && activeUid !== slice.uid;
+                          const pathData = describeDonutArc(
+                            105,
+                            105,
+                            isSelected ? 60 : 62,
+                            isSelected ? 88 : 85,
+                            slice.startAngle,
+                            slice.endAngle
+                          );
+                          return (
+                            <path
+                              key={slice.uid}
+                              d={pathData}
+                              fill={slice.color}
+                              stroke={isSelected ? '#0C1B14' : '#FFFFFF'}
+                              strokeWidth={isSelected ? 1.8 : 1}
+                              role="button"
+                              tabIndex={0}
+                              aria-pressed={selectedUid === slice.uid}
+                              aria-label={`${slice.name}: ${formatNumber(slice.totalPoints)} điểm, ${formatPercentVi(slice.percentage)}`}
+                              className="cursor-pointer focus:outline-none"
+                              style={{
+                                opacity: isDimmed ? 0.42 : 1,
+                                transition: 'opacity 180ms ease'
+                              }}
+                              onPointerEnter={(e) => {
+                                if (e.pointerType === 'mouse') setHoveredUid(slice.uid);
+                              }}
+                              onPointerLeave={(e) => {
+                                if (e.pointerType === 'mouse') setHoveredUid(null);
+                              }}
+                              onClick={() => selectMember(slice.uid)}
+                              onKeyDown={(e) => {
+                                if (e.key === 'Enter' || e.key === ' ') {
+                                  e.preventDefault();
+                                  selectMember(slice.uid);
+                                }
+                              }}
+                            />
+                          );
+                        })}
+                      </svg>
+
+                      <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-12 text-center">
+                        {activeMember && (
+                          <>
+                            <span className="max-w-[120px] truncate text-[11px] font-semibold text-[#465950]">
+                              {activeMember.name}
+                            </span>
+                            <span className="mt-0.5 font-display text-2xl font-semibold text-[#136F43] tabular-nums">
+                              {formatPercentVi(activeMember.percentage)}
+                            </span>
+                            <span className="text-[11px] text-[#465950] tabular-nums">
+                              {formatNumber(activeMember.totalPoints)} / {formatNumber(totalTeamPoints)} điểm
+                            </span>
+                          </>
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="mt-3 grid grid-cols-1 gap-1.5 border-t border-black/10 pt-3 sm:grid-cols-2">
+                      {members.map((member) => {
+                        const isSelected = activeUid === member.uid;
+                        return (
+                          <button
+                            key={member.uid}
+                            type="button"
+                            aria-pressed={selectedUid === member.uid}
+                            onPointerEnter={(e) => {
+                              if (e.pointerType === 'mouse') setHoveredUid(member.uid);
+                            }}
+                            onPointerLeave={(e) => {
+                              if (e.pointerType === 'mouse') setHoveredUid(null);
+                            }}
+                            onClick={() => selectMember(member.uid)}
+                            className={`flex min-h-[44px] min-w-0 items-center justify-between gap-2 rounded-xl px-2.5 py-1.5 text-left text-xs transition-colors sm:min-h-[36px] ${
+                              isSelected
+                                ? 'bg-[#EAF5EF] font-semibold text-[#136F43]'
+                                : 'text-[#0C1B14] hover:bg-black/[0.04]'
+                            }`}
+                          >
+                            <span className="flex min-w-0 items-center gap-2">
+                              <span
+                                className="h-2.5 w-2.5 shrink-0 rounded-full"
+                                style={{ backgroundColor: member.color }}
+                              />
+                              <span className="truncate">{member.name}</span>
+                            </span>
+                            <span className="shrink-0 font-semibold text-[#136F43] tabular-nums">
+                              {formatPercentVi(member.percentage)}
+                            </span>
+                          </button>
+                        );
+                      })}
                     </div>
                   </div>
-                ))}
+
+                  <div className="rounded-2xl border border-[#136F43]/15 bg-[#F4FAF6] p-4 text-xs text-[#465950]">
+                    <div className="flex items-center gap-2 font-semibold text-[#0C1B14]">
+                      <TrendingUp className="h-4 w-4 text-[#136F43]" strokeWidth={1.6} />
+                      <span>Công thức quy đổi tỷ lệ đóng góp</span>
+                    </div>
+                    <p className="mt-1.5 leading-relaxed tabular-nums">
+                      % Đóng góp = (Tổng điểm cá nhân / Tổng điểm {members.length} thành viên) &times; 100
+                    </p>
+                    <div className="mt-2.5 flex flex-wrap gap-1.5 text-[11px] tabular-nums">
+                      <span className="rounded-full border border-[#136F43]/15 bg-white px-2.5 py-1 text-[#0C1B14]">
+                        Nhận NV +{weights.taskClaimed}
+                      </span>
+                      <span className="rounded-full border border-[#136F43]/15 bg-white px-2.5 py-1 text-[#0C1B14]">
+                        Hạng mục +{weights.submissionItem}
+                      </span>
+                      <span className="rounded-full border border-[#136F43]/15 bg-white px-2.5 py-1 text-[#0C1B14]">
+                        Duyệt bài +{weights.taskApproved}
+                      </span>
+                      <span className="rounded-full border border-[#136F43]/15 bg-white px-2.5 py-1 text-[#0C1B14]">
+                        Góp ý +{weights.feedbackReply}
+                      </span>
+                      <span className="rounded-full border border-[#136F43]/15 bg-white px-2.5 py-1 text-[#0C1B14]">
+                        Sửa xong +{weights.revisionResolved}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="lg:col-span-7">
+                  <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <ListChecks className="h-4 w-4 text-[#136F43]" strokeWidth={1.6} />
+                      <h4 className="font-display text-sm font-semibold text-[#0C1B14] tabular-nums">
+                        Danh sách thành viên &amp; Nhiệm vụ ({members.length})
+                      </h4>
+                    </div>
+                    <Button
+                      type="button"
+                      onClick={() => setExpandAll((prev) => !prev)}
+                      className="liquid-glass-pill inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold text-[#136F43] transition-colors hover:bg-[#EAF5EF] sm:min-h-[36px]"
+                    >
+                      <span>{expandAll ? 'Thu gọn danh sách' : 'Mở chi tiết tất cả'}</span>
+                    </Button>
+                  </div>
+
+                  <div className="space-y-2.5">
+                    {members.map((member, index) => {
+                      const isExpanded = expandAll || expandedUid === member.uid;
+                      const isSelected = selectedUid === member.uid;
+                      const statusMeta = getTaskStatusMeta(member.taskStatus);
+                      const barScale = Math.min(1, Math.max(0.04, member.percentage / 25));
+
+                      return (
+                        <div
+                          key={member.uid}
+                          className={`overflow-hidden rounded-2xl border transition-colors ${
+                            isSelected
+                              ? 'border-[#136F43]/35 bg-[#F5FBF7]'
+                              : 'border-black/10 bg-white/90'
+                          }`}
+                        >
+                          <button
+                            type="button"
+                            onClick={() => toggleMemberCard(member.uid)}
+                            aria-expanded={isExpanded}
+                            className="flex min-h-[44px] w-full items-start justify-between gap-3 p-3.5 text-left sm:p-4"
+                          >
+                            <div className="flex min-w-0 flex-1 items-start gap-3">
+                              <span
+                                className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-semibold text-white tabular-nums"
+                                style={{ backgroundColor: member.color }}
+                              >
+                                {String(index + 1).padStart(2, '0')}
+                              </span>
+
+                              {member.avatarUrl ? (
+                                <img
+                                  src={member.avatarUrl}
+                                  alt={member.name}
+                                  width={36}
+                                  height={36}
+                                  className="mt-0.5 hidden h-9 w-9 shrink-0 rounded-full object-cover sm:block"
+                                />
+                              ) : (
+                                <span className="mt-0.5 hidden h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EAF5EF] text-xs font-semibold text-[#136F43] sm:inline-flex">
+                                  {getInitials(member.name)}
+                                </span>
+                              )}
+
+                              <div className="min-w-0 flex-1">
+                                <div className="flex flex-wrap items-center gap-1.5">
+                                  <span className="text-sm font-semibold text-[#0C1B14]">
+                                    {member.name}
+                                  </span>
+                                  {member.role === 'admin' && (
+                                    <span className="inline-flex items-center gap-1 rounded-full bg-[#136F43] px-2 py-0.5 text-[10px] font-semibold text-white">
+                                      <ShieldCheck className="h-3 w-3" strokeWidth={1.7} />
+                                      <span>Nhóm trưởng</span>
+                                    </span>
+                                  )}
+                                  <span className="text-[11px] text-[#465950] tabular-nums">
+                                    MSSV: {member.mssv}
+                                  </span>
+                                </div>
+
+                                <div className="mt-0.5 text-xs text-[#465950]">
+                                  {member.roleLabel}
+                                </div>
+
+                                <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+                                  <span className="rounded-md bg-black/[0.05] px-2 py-0.5 text-[11px] font-semibold text-[#0C1B14] tabular-nums">
+                                    {member.taskCode}
+                                  </span>
+                                  <span className="text-xs font-semibold text-[#0C1B14]">
+                                    {member.taskTitle}
+                                  </span>
+                                  <span
+                                    className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-semibold ${statusMeta.badgeClass}`}
+                                  >
+                                    {statusMeta.label}
+                                  </span>
+                                </div>
+
+                                <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-black/[0.06]">
+                                  <div
+                                    className="h-full w-full origin-left rounded-full transition-transform duration-300"
+                                    style={{
+                                      backgroundColor: member.color,
+                                      transform: `scaleX(${barScale})`
+                                    }}
+                                  />
+                                </div>
+                              </div>
+                            </div>
+
+                            <div className="flex shrink-0 items-center gap-2 pt-0.5">
+                              <div className="text-right">
+                                <div className="text-sm font-semibold text-[#136F43] tabular-nums">
+                                  {formatNumber(member.totalPoints)} đ
+                                </div>
+                                <div className="text-xs text-[#465950] tabular-nums">
+                                  {formatPercentVi(member.percentage)}
+                                </div>
+                              </div>
+                              {isExpanded ? (
+                                <ChevronUp className="h-4 w-4 text-[#136F43]" strokeWidth={1.6} />
+                              ) : (
+                                <ChevronDown className="h-4 w-4 text-[#465950]" strokeWidth={1.6} />
+                              )}
+                            </div>
+                          </button>
+
+                          {isExpanded && (
+                            <div className="border-t border-black/10 bg-white/85 px-4 py-3.5 text-xs">
+                              <p className="leading-relaxed text-[#465950]">
+                                {member.taskDescription}
+                              </p>
+
+                              {member.deliverableLabels.length > 0 && (
+                                <div className="mt-3 rounded-xl border border-black/[0.08] bg-[#F8FCF9] p-3">
+                                  <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                                    <span className="font-semibold text-[#0C1B14]">
+                                      Hạng mục bàn giao phụ trách
+                                    </span>
+                                    <span className="rounded-full bg-[#EAF5EF] px-2.5 py-0.5 text-[11px] font-semibold text-[#136F43] tabular-nums">
+                                      Hoàn thành {member.completedDeliverables}/
+                                      {member.totalDeliverables}
+                                    </span>
+                                  </div>
+                                  <ul className="space-y-1.5">
+                                    {member.deliverableLabels.map((label) => (
+                                      <li
+                                        key={label}
+                                        className="flex items-start gap-2 text-[#0C1B14]"
+                                      >
+                                        <CheckCircle2
+                                          className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#136F43]"
+                                          strokeWidth={1.7}
+                                        />
+                                        <span>{label}</span>
+                                      </li>
+                                    ))}
+                                  </ul>
+                                </div>
+                              )}
+
+                              <div className="mt-3 grid gap-2 sm:grid-cols-2">
+                                <div className="flex items-center justify-between rounded-xl border border-black/[0.08] bg-white px-3 py-2">
+                                  <span className="text-[#465950]">1. Nền tảng / Điều phối</span>
+                                  <span className="font-semibold text-[#0C1B14] tabular-nums">
+                                    +{member.baseCredit} đ
+                                  </span>
+                                </div>
+                                <div className="flex items-center justify-between rounded-xl border border-black/[0.08] bg-white px-3 py-2">
+                                  <span className="text-[#465950]">2. Tiến độ &amp; Duyệt bài</span>
+                                  <span className="font-semibold text-[#0C1B14] tabular-nums">
+                                    +
+                                    {member.taskClaimPoints +
+                                      member.submissionPoints +
+                                      member.approvalPoints}{' '}
+                                    đ
+                                  </span>
+                                </div>
+                                <div className="flex items-center justify-between rounded-xl border border-black/[0.08] bg-white px-3 py-2">
+                                  <span className="text-[#465950]">
+                                    3. Phản hồi ({member.feedbackReplyCount}) &amp; Sửa (
+                                    {member.resolvedRevisionCount})
+                                  </span>
+                                  <span className="font-semibold text-[#0C1B14] tabular-nums">
+                                    +{member.feedbackPoints + member.revisionPoints} đ
+                                  </span>
+                                </div>
+                                <div className="flex items-center justify-between rounded-xl border border-black/[0.08] bg-white px-3 py-2">
+                                  <span className="inline-flex items-center gap-1 text-[#465950]">
+                                    <Sparkles className="h-3.5 w-3.5 text-[#D97706]" strokeWidth={1.6} />
+                                    <span>4. Điểm thưởng đánh giá</span>
+                                  </span>
+                                  <span className="font-semibold text-[#136F43] tabular-nums">
+                                    +{member.bonusPoints} đ
+                                  </span>
+                                </div>
+                              </div>
+
+                              <div className="mt-2.5 flex items-center justify-between rounded-xl bg-[#EAF5EF] px-3 py-2 font-semibold text-[#136F43]">
+                                <span className="inline-flex items-center gap-1.5">
+                                  <Award className="h-3.5 w-3.5" strokeWidth={1.6} />
+                                  <span>Tổng điểm quy đổi</span>
+                                </span>
+                                <span className="tabular-nums">
+                                  {formatNumber(member.totalPoints)} điểm (
+                                  {formatPercentVi(member.percentage)})
+                                </span>
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
               </div>
             </div>
 
             <div
-              className="flex items-center justify-end border-t border-black/10 bg-white/60 px-5 pt-3.5 backdrop-blur-xl sm:px-6"
+              className="flex flex-wrap items-center justify-between gap-3 border-t border-black/10 bg-white/80 px-5 pt-3.5 backdrop-blur-xl sm:px-6"
               style={{ paddingBottom: 'max(0.875rem, env(safe-area-inset-bottom))' }}
             >
+              <span className="text-xs text-[#465950]">
+                Trang thông tin chỉ xem &middot; Dữ liệu đóng góp được quản lý từ Cổng Nhiệm Vụ Nhóm
+              </span>
               <Button
                 type="button"
                 onClick={onClose}
                 className="liquid-glass-btn-primary inline-flex min-h-[44px] items-center justify-center rounded-full px-5 py-2 text-xs font-semibold text-white sm:min-h-[38px]"
               >
-                Hoàn tất &amp; Đóng
+                Đóng cửa sổ
               </Button>
             </div>
           </motion.div>
