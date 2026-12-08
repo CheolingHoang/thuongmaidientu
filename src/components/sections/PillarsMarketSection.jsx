@@ -88,15 +88,15 @@ export default function PillarsMarketSection() {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-8 top-48 h-80 w-96 rounded-full opacity-20 blur-3xl"
+        className="pointer-events-none absolute right-6 top-44 h-96 w-[28rem] max-w-[calc(100%-3rem)] rounded-full opacity-35"
         style={{
           background:
-            'radial-gradient(circle, rgba(30, 140, 86, 0.22) 0%, rgba(255, 205, 0, 0.1) 65%, transparent 100%)'
+            'radial-gradient(circle, rgba(30, 140, 86, 0.22) 0%, rgba(255, 205, 0, 0.1) 58%, transparent 72%)'
         }}
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-32 left-4 h-72 w-80 rounded-full opacity-20 blur-3xl"
+        className="pointer-events-none absolute bottom-28 left-2 h-80 w-96 max-w-[calc(100%-3rem)] rounded-full opacity-35"
         style={{
           background:
             'radial-gradient(circle, rgba(19, 111, 67, 0.18) 0%, transparent 70%)'
@@ -125,13 +125,13 @@ export default function PillarsMarketSection() {
                   <motion.div
                     whileHover={reduce ? undefined : { y: -3 }}
                     transition={{ type: 'spring', stiffness: 280, damping: 24 }}
-                    className="flex h-full items-center gap-2.5 rounded-2xl border border-white/90 bg-white/95 px-3.5 py-3 text-[#0C1B14] shadow-sm backdrop-blur-md"
+                    className="flex h-full items-center gap-2 rounded-2xl border border-white/90 bg-white/95 px-2.5 py-2.5 text-[#0C1B14] shadow-sm sm:gap-2.5 sm:px-3.5 sm:py-3"
                   >
                     <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#EAF5EF] text-[#136F43]">
                       <IconComp className="h-4 w-4" strokeWidth={1.5} />
                     </span>
                     <div className="min-w-0">
-                      <div className="text-[12px] font-semibold leading-snug text-[#0C1B14]">
+                      <div className="break-words text-[12px] font-semibold leading-snug text-[#0C1B14]">
                         {partner.name}
                       </div>
                       <div className="mt-0.5 text-[11px] leading-tight text-[#465950]">
@@ -388,8 +388,15 @@ export default function PillarsMarketSection() {
                   <HighlightItem key={opt.key} value={opt.key}>
                     <button
                       type="button"
-                      onClick={() => setSwotFilter(opt.key)}
-                      className="relative z-[1] whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold text-[#465950] transition-colors data-[active=true]:text-white"
+                      onClick={(e) => {
+                        setSwotFilter(opt.key);
+                        e.currentTarget.scrollIntoView({
+                          behavior: 'smooth',
+                          inline: 'center',
+                          block: 'nearest'
+                        });
+                      }}
+                      className="relative z-[1] inline-flex min-h-[44px] items-center whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold text-[#465950] transition-colors data-[active=true]:text-white sm:min-h-[34px]"
                     >
                       {opt.label}
                     </button>

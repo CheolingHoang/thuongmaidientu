@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useDeferredValue, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   CheckCircle2,
@@ -12,7 +12,6 @@ import {
   X,
   XCircle
 } from 'lucide-react';
-import { Effect } from '@animate-ui/react/primitives/effects/effect';
 import { Highlight, HighlightItem } from '@animate-ui/react/primitives/effects/highlight';
 import {
   Tabs,
@@ -31,7 +30,7 @@ import {
 } from '../../data/planData';
 import { formatNumber } from '../../utils/formatters';
 import LiquidGlassCard from '../ui/LiquidGlassCard';
-import { EDITORIAL_EASE, Reveal } from '../ui/MotionPrimitives';
+import { EDITORIAL_EASE, Reveal, useIsPrinting } from '../ui/MotionPrimitives';
 
 const CATEGORY_FILTERS = [
   { key: 'all', label: 'Tất cả (15)' },
@@ -76,7 +75,7 @@ const COMPETITION_BADGE = {
 };
 
 function SlideVisualMockup({ slideId }) {
-  const productImageSrc = `${import.meta.env.BASE_URL}images/product-studio-showcase.png`;
+  const productImageSrc = `${import.meta.env.BASE_URL}images/product-studio-showcase.webp`;
 
   if (slideId === 1) {
     return (
@@ -84,6 +83,10 @@ function SlideVisualMockup({ slideId }) {
         <img
           src={productImageSrc}
           alt="Sản phẩm Nutifood GrowPLUS+ Đỏ chuẩn Mall"
+          width={1200}
+          height={896}
+          loading="lazy"
+          decoding="async"
           className="h-full w-full object-cover object-center"
         />
         <div
@@ -263,13 +266,16 @@ function SlideVisualMockup({ slideId }) {
 
 export default function KeywordListingSection() {
   const [searchTerm, setSearchTerm] = useState('');
+  const deferredSearchTerm = useDeferredValue(searchTerm);
   const [categoryFilter, setCategoryFilter] = useState('all');
   const [platformFilter, setPlatformFilter] = useState('Tất cả sàn');
   const [activeSegmentIdx, setActiveSegmentIdx] = useState(0);
   const reduce = useShouldReduceMotion();
+  const isPrinting = useIsPrinting();
+  const skipMotion = reduce || isPrinting;
 
   const filteredKeywords = useMemo(() => {
-    const q = searchTerm.trim().toLowerCase();
+    const q = deferredSearchTerm.trim().toLowerCase();
     return KEYWORDS_DATA.filter((item) => {
       const matchSearch =
         !q ||
@@ -282,7 +288,7 @@ export default function KeywordListingSection() {
         item.platforms.includes(platformFilter);
       return matchSearch && matchCategory && matchPlatform;
     });
-  }, [searchTerm, categoryFilter, platformFilter]);
+  }, [deferredSearchTerm, categoryFilter, platformFilter]);
 
   const totalVolume = useMemo(
     () => filteredKeywords.reduce((sum, item) => sum + item.volume, 0),
@@ -292,7 +298,7 @@ export default function KeywordListingSection() {
   const maxKeywordVolume = 49500;
   const activeSegment = SEO_TITLE_SEGMENTS[activeSegmentIdx];
   const activeSegmentStyle = SEGMENT_STYLES[activeSegmentIdx];
-  const seoAnalyticsSrc = `${import.meta.env.BASE_URL}images/bento-seo-analytics.png`;
+  const seoAnalyticsSrc = `${import.meta.env.BASE_URL}images/bento-seo-analytics.webp`;
 
   return (
     <section
@@ -302,21 +308,15 @@ export default function KeywordListingSection() {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-10 top-56 h-80 w-96 rounded-full opacity-20 blur-3xl"
+        className="pointer-events-none absolute left-6 top-52 h-96 w-[28rem] max-w-[calc(100%-3rem)] rounded-full opacity-35"
         style={{
           background:
-            'radial-gradient(circle, rgba(30, 140, 86, 0.2) 0%, transparent 70%)'
+            'radial-gradient(circle, rgba(30, 140, 86, 0.2) 0%, transparent 72%)'
         }}
       />
 
       <div className="relative z-10 mx-auto max-w-[1200px] px-5 sm:px-8">
-        <Effect
-          inView
-          inViewOnce
-          slide={{ offset: 16 }}
-          blur={{ initialBlur: 2 }}
-          fade
-        >
+        <Reveal y={16}>
           <div className="flex items-center text-[11px] font-semibold uppercase tracking-[0.14em] text-[#465950]">
             <span className="shrink-0 whitespace-nowrap text-[#136F43]">/ 03</span>
             <span
@@ -336,7 +336,7 @@ export default function KeywordListingSection() {
               Phân lớp 15 từ khóa tìm kiếm thực tế kết hợp cấu trúc tiêu đề SEO và bộ 5 ảnh chuẩn hóa giúp tăng CTR và tỷ lệ chuyển đổi gian hàng.
             </p>
           </div>
-        </Effect>
+        </Reveal>
 
         <Reveal y={20} className="mt-10">
         <LiquidGlassCard interactive={false} className="print-avoid-break p-5 sm:p-6">
@@ -346,6 +346,10 @@ export default function KeywordListingSection() {
                 <img
                   src={seoAnalyticsSrc}
                   alt="Minh họa phân tích tăng trưởng tìm kiếm từ khóa SEO trên sàn TMĐT"
+                  width={1376}
+                  height={768}
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover object-center"
                 />
                 <div className="liquid-glass-smoked absolute bottom-3 left-3 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold text-white tabular-nums">
@@ -431,14 +435,14 @@ export default function KeywordListingSection() {
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Tìm từ khóa hoặc nhu cầu mẹ bỉm..."
                 aria-label="Tìm kiếm từ khóa SEO"
-                className="h-10 w-full rounded-full border border-white/80 bg-white/70 pl-10 pr-9 text-xs text-[#0C1B14] placeholder:text-[#465950] backdrop-blur-md transition-shadow focus:border-[#136F43] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#136F43]/15"
+                className="h-11 w-full rounded-full border border-white/80 bg-white/70 pl-10 pr-11 text-base text-[#0C1B14] placeholder:text-[#465950] backdrop-blur-md transition-shadow focus:border-[#136F43] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#136F43]/15 sm:h-10 sm:pr-9 sm:text-xs"
               />
               {searchTerm && (
                 <button
                   type="button"
                   onClick={() => setSearchTerm('')}
                   aria-label="Xóa từ khóa tìm kiếm"
-                  className="absolute right-2.5 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full text-[#465950] transition-colors hover:bg-black/5 hover:text-[#0C1B14]"
+                  className="absolute right-0.5 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-[#465950] transition-colors hover:bg-black/5 hover:text-[#0C1B14] sm:right-2 sm:h-7 sm:w-7"
                 >
                   <X className="h-3.5 w-3.5" strokeWidth={1.75} />
                 </button>
@@ -459,8 +463,15 @@ export default function KeywordListingSection() {
                     <HighlightItem key={cat.key} value={cat.key}>
                       <button
                         type="button"
-                        onClick={() => setCategoryFilter(cat.key)}
-                        className="relative z-[1] whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold text-[#465950] transition-colors data-[active=true]:text-white"
+                        onClick={(e) => {
+                          setCategoryFilter(cat.key);
+                          e.currentTarget.scrollIntoView({
+                            behavior: 'smooth',
+                            inline: 'center',
+                            block: 'nearest'
+                          });
+                        }}
+                        className="relative z-[1] inline-flex min-h-[44px] items-center whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold text-[#465950] transition-colors data-[active=true]:text-white sm:min-h-[34px]"
                       >
                         {cat.label}
                       </button>
@@ -477,7 +488,7 @@ export default function KeywordListingSection() {
                       key={pf}
                       type="button"
                       onClick={() => setPlatformFilter(pf)}
-                      className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                      className={`inline-flex min-h-[44px] items-center rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors sm:min-h-[34px] ${
                         isActive
                           ? 'border-[#136F43] bg-[#EAF5EF] text-[#136F43]'
                           : 'border-white/75 bg-white/55 text-[#465950] backdrop-blur-sm hover:text-[#0C1B14]'
@@ -554,11 +565,12 @@ export default function KeywordListingSection() {
                         <div className="mt-1.5 h-1.5 w-28 overflow-hidden rounded-full bg-black/5">
                           <motion.div
                             className="h-full rounded-full bg-[#136F43]"
-                            initial={reduce ? false : { scaleX: 0 }}
+                            initial={skipMotion ? false : { scaleX: 0 }}
+                            animate={isPrinting ? { scaleX: 1 } : undefined}
                             whileInView={{ scaleX: 1 }}
-                            viewport={{ once: true, amount: 0.1 }}
+                            viewport={{ once: true, amount: 0.05 }}
                             transition={{
-                              duration: reduce ? 0.01 : 0.9,
+                              duration: skipMotion ? 0 : 0.9,
                               ease: EDITORIAL_EASE
                             }}
                             style={{
@@ -596,7 +608,7 @@ export default function KeywordListingSection() {
                           setCategoryFilter('all');
                           setPlatformFilter('Tất cả sàn');
                         }}
-                        className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-[#136F43]/25 bg-[#EAF5EF] px-4 py-1.5 text-xs font-semibold text-[#136F43] transition-colors hover:bg-[#136F43] hover:text-white"
+                        className="mt-3 inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#136F43]/25 bg-[#EAF5EF] px-4 py-1.5 text-xs font-semibold text-[#136F43] transition-colors hover:bg-[#136F43] hover:text-white sm:min-h-[36px]"
                       >
                         Đặt lại bộ lọc
                       </button>
@@ -634,7 +646,7 @@ export default function KeywordListingSection() {
                         color: isActive ? '#FFFFFF' : s.text,
                         borderColor: s.border
                       }}
-                      className="rounded-xl border px-3 py-1.5 text-left text-xs font-semibold transition-colors"
+                      className="inline-flex min-h-[44px] items-center rounded-xl border px-3 py-1.5 text-left text-xs font-semibold transition-colors sm:min-h-[36px]"
                     >
                       {seg.text}
                     </button>
@@ -685,7 +697,7 @@ export default function KeywordListingSection() {
                       <TabsHighlightItem value="before">
                         <TabsTrigger
                           value="before"
-                          className="relative z-[1] rounded-full px-3 py-1 text-xs font-semibold text-[#465950] transition-colors data-[state=active]:text-white"
+                          className="relative z-[1] inline-flex min-h-[44px] items-center rounded-full px-3 py-1 text-xs font-semibold text-[#465950] transition-colors data-[state=active]:text-white sm:min-h-[34px]"
                         >
                           Trước tối ưu
                         </TabsTrigger>
@@ -693,7 +705,7 @@ export default function KeywordListingSection() {
                       <TabsHighlightItem value="after">
                         <TabsTrigger
                           value="after"
-                          className="relative z-[1] rounded-full px-3 py-1 text-xs font-semibold text-[#465950] transition-colors data-[state=active]:text-white"
+                          className="relative z-[1] inline-flex min-h-[44px] items-center rounded-full px-3 py-1 text-xs font-semibold text-[#465950] transition-colors data-[state=active]:text-white sm:min-h-[34px]"
                         >
                           Sau tối ưu Mall
                         </TabsTrigger>
@@ -776,12 +788,19 @@ export default function KeywordListingSection() {
 
               <div className="no-print">
                 <TabsHighlight className="inset-0 rounded-full bg-[#136F43] shadow-sm">
-                  <TabsList className="flex w-full items-center gap-1 overflow-x-auto no-scrollbar rounded-full border border-white/75 bg-white/50 p-1 backdrop-blur-md sm:inline-flex sm:w-auto">
+                  <TabsList className="flex w-full items-center gap-1 overflow-x-auto no-scrollbar rounded-full border border-white/75 bg-white/50 p-1 backdrop-blur-md lg:inline-flex lg:w-auto">
                     {LISTING_SLIDES.map((slide) => (
                       <TabsHighlightItem key={slide.id} value={String(slide.id)}>
                         <TabsTrigger
                           value={String(slide.id)}
-                          className="relative z-[1] whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold text-[#465950] transition-colors data-[state=active]:text-white"
+                          onClick={(e) =>
+                            e.currentTarget.scrollIntoView({
+                              behavior: 'smooth',
+                              inline: 'center',
+                              block: 'nearest'
+                            })
+                          }
+                          className="relative z-[1] inline-flex min-h-[44px] items-center whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold text-[#465950] transition-colors data-[state=active]:text-white sm:min-h-[34px]"
                         >
                           {slide.tabTitle}
                         </TabsTrigger>

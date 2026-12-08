@@ -90,7 +90,8 @@ export default function HeroSection({ onOpenRoster }) {
   const drawTransition = reduce
     ? { duration: 0.01 }
     : { duration: 1.15, delay: 0.25, ease: EDITORIAL_EASE };
-  const heroFarmSrc = `${import.meta.env.BASE_URL}images/hero-nutifood-farm.png`;
+  const heroFarmSrc = `${import.meta.env.BASE_URL}images/hero-nutifood-farm.webp`;
+  const heroFarmSrc768 = `${import.meta.env.BASE_URL}images/hero-nutifood-farm-768.webp`;
 
   const scrollToSection = (id) => {
     const el = document.getElementById(id);
@@ -104,18 +105,18 @@ export default function HeroSection({ onOpenRoster }) {
       <div className="relative overflow-hidden bg-gradient-to-b from-white/30 via-[#EEF7F2]/30 to-[#D8EEE2]/45 px-5 pb-24 pt-10 sm:px-8 sm:pb-28 sm:pt-14 lg:pb-32 lg:pt-16">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-20 left-8 h-64 w-72 rounded-full opacity-30 blur-3xl"
+          className="pointer-events-none absolute -bottom-24 left-4 h-72 w-80 rounded-full opacity-40"
           style={{
             background:
-              'radial-gradient(circle, rgba(30, 140, 86, 0.28) 0%, rgba(255, 205, 0, 0.16) 60%, transparent 100%)'
+              'radial-gradient(circle, rgba(30, 140, 86, 0.24) 0%, rgba(255, 205, 0, 0.14) 55%, transparent 72%)'
           }}
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-16 right-12 h-64 w-80 rounded-full opacity-30 blur-3xl"
+          className="pointer-events-none absolute -bottom-20 right-6 h-72 w-96 max-w-[calc(100%-3rem)] rounded-full opacity-40"
           style={{
             background:
-              'radial-gradient(circle, rgba(19, 111, 67, 0.28) 0%, rgba(200, 16, 46, 0.08) 65%, transparent 100%)'
+              'radial-gradient(circle, rgba(19, 111, 67, 0.24) 0%, rgba(200, 16, 46, 0.08) 58%, transparent 72%)'
           }}
         />
 
@@ -186,12 +187,7 @@ export default function HeroSection({ onOpenRoster }) {
               </Effects>
             </div>
 
-            <Effect
-              delay={80}
-              slide={{ offset: 16 }}
-              fade
-              className="relative flex min-h-[360px] items-center justify-center md:col-span-7 lg:col-span-4 lg:min-h-[420px]"
-            >
+            <div className="relative flex min-h-[360px] items-center justify-center md:col-span-7 lg:col-span-4 lg:min-h-[420px]">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-4 -rotate-6 rounded-[30px] border border-white/80 bg-white/45 shadow-[0_18px_40px_rgba(19,111,67,0.12)] backdrop-blur-md"
@@ -200,6 +196,13 @@ export default function HeroSection({ onOpenRoster }) {
               <div className="relative w-full max-w-[390px] overflow-hidden rounded-[28px] border border-white/90 shadow-[0_24px_60px_-15px_rgba(19,111,67,0.28)]">
                 <img
                   src={heroFarmSrc}
+                  srcSet={`${heroFarmSrc768} 768w, ${heroFarmSrc} 1376w`}
+                  sizes="(max-width: 640px) 92vw, 390px"
+                  width={1376}
+                  height={768}
+                  fetchPriority="high"
+                  loading="eager"
+                  decoding="async"
                   alt="Trang trại bò sữa và đồng cỏ xanh Nutifood theo tiêu chuẩn châu Âu"
                   className="h-[340px] w-full object-cover object-center sm:h-[390px]"
                 />
@@ -209,7 +212,7 @@ export default function HeroSection({ onOpenRoster }) {
                 />
                 <svg
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 h-full w-full opacity-25 mix-blend-overlay"
+                  className="pointer-events-none absolute inset-0 hidden h-full w-full opacity-25 mix-blend-overlay lg:block"
                 >
                   <filter id="hero-farm-grain">
                     <feTurbulence
@@ -278,7 +281,7 @@ export default function HeroSection({ onOpenRoster }) {
                   </LiquidGlassCard>
                 </motion.div>
               </div>
-            </Effect>
+            </div>
 
             <Effect
               delay={140}
@@ -286,7 +289,7 @@ export default function HeroSection({ onOpenRoster }) {
               fade
               className="md:col-span-5 lg:col-span-3"
             >
-              <div className="border-t border-black/[0.08] pt-6 md:border-t-0 lg:border-l lg:border-black/[0.08] lg:pl-7 lg:pt-0">
+              <div className="border-t border-black/[0.08] pt-6 md:border-l md:border-t-0 md:pl-6 md:pt-0 lg:pl-7">
                 <HeroStatItem
                   target={1.85}
                   decimals={2}
@@ -324,14 +327,18 @@ export default function HeroSection({ onOpenRoster }) {
 
       <div className="relative z-20 mx-auto -mt-14 max-w-[1200px] px-5 sm:-mt-16 sm:px-8">
         <StaggerGroup
-          className="grid gap-5 md:grid-cols-3"
+          className="grid gap-5 md:grid-cols-2 lg:grid-cols-3"
           stagger={0.12}
           delayChildren={0.08}
         >
           {OVERLAP_CHANNELS.map((ch) => {
             const IconComp = ch.icon;
             return (
-              <StaggerItem key={ch.name} y={22} className="h-full">
+              <StaggerItem
+                key={ch.name}
+                y={22}
+                className={`h-full ${ch.isLead ? 'md:col-span-2 lg:col-span-1' : ''}`.trim()}
+              >
                 <LiquidGlassCard
                   className={`print-avoid-break h-full p-6 ${
                     ch.isLead ? 'ring-1 ring-[#136F43]/25' : ''
@@ -341,7 +348,7 @@ export default function HeroSection({ onOpenRoster }) {
                     <div>
                       <div className="flex items-center justify-between gap-2">
                         <span
-                          className={`flex h-10 w-10 items-center justify-center rounded-xl border ${
+                          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${
                             ch.isLead
                               ? 'border-[#136F43]/15 bg-[#EAF5EF] text-[#136F43]'
                               : 'border-black/[0.06] bg-[#F4F8F6] text-[#136F43]'
@@ -349,13 +356,13 @@ export default function HeroSection({ onOpenRoster }) {
                         >
                           <IconComp className="h-5 w-5" strokeWidth={1.5} />
                         </span>
-                        <div className="flex items-center gap-1.5">
+                        <div className="flex flex-wrap items-center justify-end gap-1.5">
                           {ch.isLead && (
-                            <span className="rounded-full bg-[#136F43] px-2.5 py-0.5 text-[10px] font-semibold text-white">
+                            <span className="shrink-0 whitespace-nowrap rounded-full bg-[#136F43] px-2.5 py-0.5 text-[10px] font-semibold text-white">
                               Kênh chủ lực
                             </span>
                           )}
-                          <span className="rounded-full bg-[#EAF5EF] px-2.5 py-0.5 text-xs font-semibold text-[#136F43] tabular-nums">
+                          <span className="shrink-0 whitespace-nowrap rounded-full bg-[#EAF5EF] px-2.5 py-0.5 text-xs font-semibold text-[#136F43] tabular-nums">
                             {ch.share}
                           </span>
                         </div>
@@ -376,7 +383,7 @@ export default function HeroSection({ onOpenRoster }) {
                       <button
                         type="button"
                         onClick={() => scrollToSection('section-01')}
-                        className="no-print mt-5 inline-flex h-9 w-fit items-center gap-2 rounded-full bg-[#136F43] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#0B4D2E]"
+                        className="no-print mt-5 inline-flex min-h-[44px] w-fit items-center gap-2 rounded-full bg-[#136F43] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#0B4D2E] sm:min-h-[36px]"
                       >
                         <span>Xem phân bổ</span>
                         <ArrowRight
@@ -388,7 +395,7 @@ export default function HeroSection({ onOpenRoster }) {
                       <button
                         type="button"
                         onClick={() => scrollToSection('section-01')}
-                        className="no-print mt-5 inline-flex w-fit items-center gap-2.5 text-xs font-semibold text-[#136F43] transition-colors hover:text-[#0B4D2E]"
+                        className="no-print mt-5 inline-flex min-h-[44px] w-fit items-center gap-2.5 text-xs font-semibold text-[#136F43] transition-colors hover:text-[#0B4D2E] sm:min-h-[36px]"
                       >
                         <span>Xem phân bổ</span>
                         <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[#136F43]/20 text-[#136F43] transition-colors duration-200 group-hover:border-[#136F43] group-hover:bg-[#136F43] group-hover:text-white">

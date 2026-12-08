@@ -23,6 +23,8 @@ export default function Navbar({ onOpenRoster, onPrint }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeId, setActiveId] = useState('section-hero');
   const [isScrolled, setIsScrolled] = useState(false);
+  const headerRef = useRef(null);
+  const menuBtnRef = useRef(null);
   const navTargetRef = useRef(null);
   const scrollEndTimerRef = useRef(null);
   const maxLockTimerRef = useRef(null);
@@ -40,7 +42,7 @@ export default function Navbar({ onOpenRoster, onPrint }) {
   }, []);
 
   const reduce = useShouldReduceMotion();
-  const { transition, blur } = useMotionTokens();
+  const { transition } = useMotionTokens();
   const disclosureIn = useTempoTransition(transition.disclosure);
   const disclosureOut = useTempoTransition(transition.dismiss);
 
@@ -147,6 +149,41 @@ export default function Navbar({ onOpenRoster, onPrint }) {
     };
   }, [clearNavLock]);
 
+  useEffect(() => {
+    if (!mobileOpen) return undefined;
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setMobileOpen(false);
+        requestAnimationFrame(() => {
+          menuBtnRef.current?.focus();
+        });
+      }
+    };
+
+    const handlePointerDown = (event) => {
+      if (headerRef.current && !headerRef.current.contains(event.target)) {
+        setMobileOpen(false);
+      }
+    };
+
+    const handleResize = () => {
+      if (window.innerWidth >= 1024) {
+        setMobileOpen(false);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('pointerdown', handlePointerDown);
+    window.addEventListener('resize', handleResize, { passive: true });
+
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('pointerdown', handlePointerDown);
+      window.removeEventListener('resize', handleResize);
+    };
+  }, [mobileOpen]);
+
   const handleAnchor = (href, event) => {
     setMobileOpen(false);
     const id = href.replace('#', '');
@@ -176,10 +213,11 @@ export default function Navbar({ onOpenRoster, onPrint }) {
     }
   };
 
-  const logoSrc = `${import.meta.env.BASE_URL}images/nutifood-logo.png`;
+  const logoSrc = `${import.meta.env.BASE_URL}images/nutifood-logo-sm.webp`;
 
   return (
     <header
+      ref={headerRef}
       className={`no-print sticky top-0 z-40 transition-shadow duration-300 ${
         isScrolled
           ? 'liquid-glass-nav-scrolled'
@@ -193,11 +231,14 @@ export default function Navbar({ onOpenRoster, onPrint }) {
             e.preventDefault();
             handleAnchor('#section-hero', e);
           }}
-          className="flex shrink-0 items-center gap-2.5"
+          className="flex min-h-[44px] shrink-0 items-center gap-2.5"
         >
           <img
             src={logoSrc}
             alt="Nutifood"
+            width={320}
+            height={117}
+            decoding="async"
             className="h-7 w-auto object-contain sm:h-8"
           />
           <span
@@ -250,7 +291,7 @@ export default function Navbar({ onOpenRoster, onPrint }) {
           <Button
             type="button"
             onClick={onOpenRoster}
-            className="liquid-glass-pill hidden h-10 items-center gap-2 rounded-full px-4 text-[13px] font-semibold text-[#0C1B14] transition-colors hover:text-[#136F43] sm:inline-flex"
+            className="liquid-glass-pill hidden min-h-[44px] items-center gap-2 rounded-full px-4 text-[13px] font-semibold text-[#0C1B14] transition-colors hover:text-[#136F43] sm:inline-flex lg:h-10 lg:min-h-0"
           >
             <Users className="h-4 w-4 text-[#136F43]" strokeWidth={1.5} />
             <span>Nhóm thực hiện</span>
@@ -259,18 +300,20 @@ export default function Navbar({ onOpenRoster, onPrint }) {
           <Button
             type="button"
             onClick={onPrint}
-            className="liquid-glass-btn-primary inline-flex h-10 items-center gap-2 rounded-full px-4 text-[13px] font-semibold text-white transition-opacity hover:opacity-95 sm:px-5"
+            className="liquid-glass-btn-primary inline-flex min-h-[44px] items-center gap-2 rounded-full px-4 text-[13px] font-semibold text-white transition-opacity hover:opacity-95 sm:px-5 lg:h-10 lg:min-h-0"
           >
             <Printer className="h-4 w-4" strokeWidth={1.5} />
             <span>Xuất PDF</span>
           </Button>
 
           <Button
+            ref={menuBtnRef}
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="liquid-glass-pill inline-flex h-10 w-10 items-center justify-center rounded-full text-[#0C1B14] lg:hidden"
+            className="liquid-glass-pill inline-flex h-11 w-11 items-center justify-center rounded-full text-[#0C1B14] lg:hidden"
             aria-label={mobileOpen ? 'Đóng menu' : 'Mở menu'}
             aria-expanded={mobileOpen}
+            aria-controls="mobile-nav-drawer"
           >
             {mobileOpen ? (
               <X className="h-4 w-4" strokeWidth={1.5} />
@@ -293,24 +336,19 @@ export default function Navbar({ onOpenRoster, onPrint }) {
       <AnimatePresence initial={false}>
         {mobileOpen && (
           <motion.div
-            initial={{
-              opacity: 0,
-              height: 0,
-              filter: blur.disclosure
-            }}
+            id="mobile-nav-drawer"
+            initial={reduce ? false : { opacity: 0, y: -8 }}
             animate={{
               opacity: 1,
-              height: 'auto',
-              filter: 'blur(0px)',
-              transition: reduce ? { duration: 0.15 } : disclosureIn
+              y: 0,
+              transition: reduce ? { duration: 0.1 } : disclosureIn
             }}
-            exit={{
-              opacity: 0,
-              height: 0,
-              filter: blur.disclosure,
-              transition: disclosureOut
-            }}
-            className="overflow-hidden bg-white/75 backdrop-blur-2xl lg:hidden"
+            exit={
+              reduce
+                ? { opacity: 0, transition: { duration: 0.08 } }
+                : { opacity: 0, y: -8, transition: disclosureOut }
+            }
+            className="absolute inset-x-0 top-full z-40 max-h-[calc(100dvh-76px)] overflow-y-auto rounded-b-3xl border-b border-white/80 bg-white/90 shadow-xl backdrop-blur-xl lg:hidden"
             style={{ borderTop: '1px solid var(--hairline)' }}
           >
             <div className="flex flex-col gap-1.5 px-5 py-4">
@@ -347,7 +385,7 @@ export default function Navbar({ onOpenRoster, onPrint }) {
                   setMobileOpen(false);
                   onOpenRoster();
                 }}
-                className="liquid-glass-pill mt-1 inline-flex h-10 items-center justify-center gap-2 rounded-full px-4 text-xs font-semibold text-[#0C1B14] sm:hidden"
+                className="liquid-glass-pill mt-1 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-4 text-xs font-semibold text-[#0C1B14] sm:hidden"
               >
                 <Users className="h-4 w-4 text-[#136F43]" strokeWidth={1.5} />
                 <span>Danh sách nhóm thực hiện</span>

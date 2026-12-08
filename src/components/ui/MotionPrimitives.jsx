@@ -1,8 +1,14 @@
-import React from 'react';
+import React, { createContext, useContext } from 'react';
 import { motion } from 'motion/react';
 import { useShouldReduceMotion } from '@animate-ui/react/utils/motion';
 
 export const EDITORIAL_EASE = [0.16, 1, 0.3, 1];
+
+export const PrintModeContext = createContext(false);
+
+export function useIsPrinting() {
+  return useContext(PrintModeContext);
+}
 
 export function Reveal({
   children,
@@ -12,18 +18,21 @@ export function Reveal({
   duration = 0.72
 }) {
   const reduce = useShouldReduceMotion();
+  const isPrinting = useIsPrinting();
+  const skip = reduce || isPrinting;
 
   return (
     <motion.div
-      initial={reduce ? false : { opacity: 0, y }}
+      initial={skip ? false : { opacity: 0, y }}
+      animate={skip ? { opacity: 1, y: 0 } : undefined}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
+      viewport={{ once: true, amount: 0.02 }}
       transition={{
-        duration: reduce ? 0.01 : duration,
-        delay: reduce ? 0 : delay,
+        duration: skip ? 0 : duration,
+        delay: skip ? 0 : delay,
         ease: EDITORIAL_EASE
       }}
-      className={className}
+      className={`print-force-visible ${className}`.trim()}
     >
       {children}
     </motion.div>
@@ -37,21 +46,24 @@ export function StaggerGroup({
   delayChildren = 0.05
 }) {
   const reduce = useShouldReduceMotion();
+  const isPrinting = useIsPrinting();
+  const skip = reduce || isPrinting;
 
   return (
     <motion.div
-      initial={reduce ? 'visible' : 'hidden'}
+      initial={skip ? 'visible' : 'hidden'}
+      animate={skip ? 'visible' : undefined}
       whileInView="visible"
-      viewport={{ once: true, amount: 0.15 }}
+      viewport={{ once: true, amount: 0.02 }}
       variants={{
         hidden: {},
         visible: {
-          transition: reduce
+          transition: skip
             ? { staggerChildren: 0, delayChildren: 0 }
             : { staggerChildren: stagger, delayChildren }
         }
       }}
-      className={className}
+      className={`print-force-visible ${className}`.trim()}
     >
       {children}
     </motion.div>
@@ -60,21 +72,23 @@ export function StaggerGroup({
 
 export function StaggerItem({ children, className = '', y = 18 }) {
   const reduce = useShouldReduceMotion();
+  const isPrinting = useIsPrinting();
+  const skip = reduce || isPrinting;
 
   return (
     <motion.div
       variants={{
-        hidden: reduce ? { opacity: 1, y: 0 } : { opacity: 0, y },
+        hidden: skip ? { opacity: 1, y: 0 } : { opacity: 0, y },
         visible: {
           opacity: 1,
           y: 0,
           transition: {
-            duration: reduce ? 0.01 : 0.65,
+            duration: skip ? 0 : 0.65,
             ease: EDITORIAL_EASE
           }
         }
       }}
-      className={className}
+      className={`print-force-visible ${className}`.trim()}
     >
       {children}
     </motion.div>

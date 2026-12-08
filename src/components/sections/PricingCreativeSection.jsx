@@ -19,7 +19,6 @@ import {
   Zap
 } from 'lucide-react';
 import { Button } from '@animate-ui/react/primitives/buttons/button';
-import { Effect } from '@animate-ui/react/primitives/effects/effect';
 import {
   Tabs,
   TabsContent,
@@ -77,10 +76,10 @@ export default function PricingCreativeSection() {
     }
   };
 
-  const productImageSrc = `${import.meta.env.BASE_URL}images/product-studio-showcase.png`;
-  const livestreamImageSrc = `${import.meta.env.BASE_URL}images/bento-livestream.png`;
-  const logoImageSrc = `${import.meta.env.BASE_URL}images/nutifood-logo.png`;
-  const fastDeliverySrc = `${import.meta.env.BASE_URL}images/bento-fast-delivery.png`;
+  const productImageSrc = `${import.meta.env.BASE_URL}images/product-studio-showcase.webp`;
+  const livestreamImageSrc = `${import.meta.env.BASE_URL}images/bento-livestream.webp`;
+  const logoImageSrc = `${import.meta.env.BASE_URL}images/nutifood-logo-sm.webp`;
+  const fastDeliverySrc = `${import.meta.env.BASE_URL}images/bento-fast-delivery.webp`;
 
   return (
     <section
@@ -90,21 +89,15 @@ export default function PricingCreativeSection() {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-6 top-64 h-80 w-96 rounded-full opacity-20 blur-3xl"
+        className="pointer-events-none absolute right-4 top-60 h-96 w-[28rem] max-w-[calc(100%-3rem)] rounded-full opacity-35"
         style={{
           background:
-            'radial-gradient(circle, rgba(30, 140, 86, 0.2) 0%, transparent 70%)'
+            'radial-gradient(circle, rgba(30, 140, 86, 0.2) 0%, transparent 72%)'
         }}
       />
 
       <div className="relative z-10 mx-auto max-w-[1200px] px-5 sm:px-8">
-        <Effect
-          inView
-          inViewOnce
-          slide={{ offset: 16 }}
-          blur={{ initialBlur: 2 }}
-          fade
-        >
+        <Reveal y={16}>
           <div className="flex items-center text-[11px] font-semibold uppercase tracking-[0.14em] text-[#465950]">
             <span className="shrink-0 whitespace-nowrap text-[#136F43]">/ 04</span>
             <span
@@ -124,7 +117,7 @@ export default function PricingCreativeSection() {
               Kết hợp ma trận 5 SKU từ mồi dùng thử đến Combo 2 Thùng cùng chuẩn đóng gói Carton 5 lớp và chuỗi chạm đa kênh.
             </p>
           </div>
-        </Effect>
+        </Reveal>
 
         <Reveal y={20} className="mt-12">
         <LiquidGlassCard interactive={false} className="print-avoid-break overflow-hidden p-0">
@@ -260,6 +253,10 @@ export default function PricingCreativeSection() {
               <img
                 src={fastDeliverySrc}
                 alt="Minh họa giao hàng Hỏa tốc 2H và đóng thùng Carton 5 lớp chống sốc"
+                width={1200}
+                height={896}
+                loading="lazy"
+                decoding="async"
                 className="h-full w-full object-cover object-center"
               />
               <div className="liquid-glass-smoked absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 rounded-xl px-4 py-2.5 text-xs text-white">
@@ -321,11 +318,18 @@ export default function PricingCreativeSection() {
 
               <div className="no-print">
                 <TabsHighlight className="inset-0 rounded-full bg-[#136F43] shadow-sm">
-                  <TabsList className="flex w-full items-center gap-1 overflow-x-auto no-scrollbar rounded-full border border-white/75 bg-white/50 p-1 backdrop-blur-md sm:inline-flex sm:w-auto">
+                  <TabsList className="flex w-full items-center gap-1 overflow-x-auto no-scrollbar rounded-full border border-white/75 bg-white/50 p-1 backdrop-blur-md md:inline-flex md:w-auto md:gap-0.5 lg:gap-1">
                     <TabsHighlightItem value="video">
                       <TabsTrigger
                         value="video"
-                        className="relative z-[1] inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold text-[#465950] transition-colors data-[state=active]:text-white"
+                        onClick={(e) =>
+                          e.currentTarget.scrollIntoView({
+                            behavior: 'smooth',
+                            inline: 'center',
+                            block: 'nearest'
+                          })
+                        }
+                        className="relative z-[1] inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold text-[#465950] transition-colors data-[state=active]:text-white sm:min-h-[36px] md:gap-1 md:px-2.5 md:text-[11px] lg:gap-1.5 lg:px-3.5 lg:text-xs"
                       >
                         <Film className="h-3.5 w-3.5" strokeWidth={1.5} />
                         <span>Kịch bản Video 45s</span>
@@ -334,7 +338,14 @@ export default function PricingCreativeSection() {
                     <TabsHighlightItem value="posters">
                       <TabsTrigger
                         value="posters"
-                        className="relative z-[1] inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold text-[#465950] transition-colors data-[state=active]:text-white"
+                        onClick={(e) =>
+                          e.currentTarget.scrollIntoView({
+                            behavior: 'smooth',
+                            inline: 'center',
+                            block: 'nearest'
+                          })
+                        }
+                        className="relative z-[1] inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold text-[#465950] transition-colors data-[state=active]:text-white sm:min-h-[36px] md:gap-1 md:px-2.5 md:text-[11px] lg:gap-1.5 lg:px-3.5 lg:text-xs"
                       >
                         <ImageIcon className="h-3.5 w-3.5" strokeWidth={1.5} />
                         <span>Poster chiến dịch</span>
@@ -343,7 +354,14 @@ export default function PricingCreativeSection() {
                     <TabsHighlightItem value="social">
                       <TabsTrigger
                         value="social"
-                        className="relative z-[1] inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold text-[#465950] transition-colors data-[state=active]:text-white"
+                        onClick={(e) =>
+                          e.currentTarget.scrollIntoView({
+                            behavior: 'smooth',
+                            inline: 'center',
+                            block: 'nearest'
+                          })
+                        }
+                        className="relative z-[1] inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold text-[#465950] transition-colors data-[state=active]:text-white sm:min-h-[36px] md:gap-1 md:px-2.5 md:text-[11px] lg:gap-1.5 lg:px-3.5 lg:text-xs"
                       >
                         <Share2 className="h-3.5 w-3.5" strokeWidth={1.5} />
                         <span>Facebook &amp; TikTok</span>
@@ -352,7 +370,14 @@ export default function PricingCreativeSection() {
                     <TabsHighlightItem value="zalo">
                       <TabsTrigger
                         value="zalo"
-                        className="relative z-[1] inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold text-[#465950] transition-colors data-[state=active]:text-white"
+                        onClick={(e) =>
+                          e.currentTarget.scrollIntoView({
+                            behavior: 'smooth',
+                            inline: 'center',
+                            block: 'nearest'
+                          })
+                        }
+                        className="relative z-[1] inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold text-[#465950] transition-colors data-[state=active]:text-white sm:min-h-[36px] md:gap-1 md:px-2.5 md:text-[11px] lg:gap-1.5 lg:px-3.5 lg:text-xs"
                       >
                         <MessageCircle className="h-3.5 w-3.5" strokeWidth={1.5} />
                         <span>Zalo OA Ngày 25</span>
@@ -427,6 +452,10 @@ export default function PricingCreativeSection() {
                       <img
                         src={logoImageSrc}
                         alt="Nutifood"
+                        width={320}
+                        height={117}
+                        loading="lazy"
+                        decoding="async"
                         className="h-6 w-auto object-contain"
                       />
                       <div className="flex items-center gap-2">
@@ -447,6 +476,10 @@ export default function PricingCreativeSection() {
                       <img
                         src={productImageSrc}
                         alt="Poster Nutifood GrowPLUS+ Đỏ công thức FDI Thụy Điển"
+                        width={1200}
+                        height={896}
+                        loading="lazy"
+                        decoding="async"
                         className="h-full w-full object-cover object-center"
                       />
                       <span className="liquid-glass-frosted absolute bottom-3 left-3 rounded-full px-3 py-1 text-[11px] font-semibold text-[#0C1B14]">
@@ -485,6 +518,10 @@ export default function PricingCreativeSection() {
                       <img
                         src={livestreamImageSrc}
                         alt="Poster Livestream Mega Sale Nutifood GrowPLUS+ Đỏ"
+                        width={1200}
+                        height={896}
+                        loading="lazy"
+                        decoding="async"
                         className="h-full w-full object-cover object-center"
                       />
                       <span className="liquid-glass-smoked absolute bottom-3 left-3 rounded-full px-3 py-1 text-[11px] font-semibold text-white">
@@ -641,24 +678,24 @@ export default function PricingCreativeSection() {
                     </p>
 
                     <div className="mt-6 grid grid-cols-3 gap-2 text-center sm:gap-3 tabular-nums">
-                      <div className="liquid-glass-inset rounded-2xl px-2 py-3 sm:p-3.5">
-                        <div className="whitespace-nowrap font-display text-[15px] font-semibold text-[#136F43] sm:text-xl">
+                      <div className="liquid-glass-inset rounded-2xl px-1.5 py-2.5 sm:p-3.5">
+                        <div className="whitespace-nowrap font-display text-[13px] font-semibold text-[#136F43] sm:text-xl">
                           24 ngày
                         </div>
                         <div className="mt-1 text-[10px] text-[#465950] sm:text-[11px]">
                           Chu kỳ 48 hộp
                         </div>
                       </div>
-                      <div className="liquid-glass-inset rounded-2xl px-2 py-3 sm:p-3.5">
-                        <div className="whitespace-nowrap font-display text-[15px] font-semibold text-[#0C1B14] sm:text-xl">
+                      <div className="liquid-glass-inset rounded-2xl px-1.5 py-2.5 sm:p-3.5">
+                        <div className="whitespace-nowrap font-display text-[13px] font-semibold text-[#0C1B14] sm:text-xl">
                           Ngày 25
                         </div>
                         <div className="mt-1 text-[10px] text-[#465950] sm:text-[11px]">
                           Gửi tin ZNS
                         </div>
                       </div>
-                      <div className="liquid-glass-inset rounded-2xl px-2 py-3 sm:p-3.5">
-                        <div className="whitespace-nowrap font-display text-[15px] font-semibold text-[#C8102E] sm:text-xl">
+                      <div className="liquid-glass-inset rounded-2xl px-1.5 py-2.5 sm:p-3.5">
+                        <div className="whitespace-nowrap font-display text-[13px] font-semibold text-[#C8102E] sm:text-xl">
                           28%
                         </div>
                         <div className="mt-1 text-[10px] text-[#465950] sm:text-[11px]">
@@ -671,10 +708,10 @@ export default function PricingCreativeSection() {
                   <div className="relative flex flex-col items-center py-6 lg:col-span-7">
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-4 top-1/2 h-56 -translate-y-1/2 -rotate-6 rounded-full opacity-75 blur-2xl"
+                      className="pointer-events-none absolute inset-x-2 top-1/2 h-64 -translate-y-1/2 -rotate-6 rounded-full opacity-55"
                       style={{
                         background:
-                          'linear-gradient(90deg, rgba(19, 111, 67, 0.18), rgba(255, 205, 0, 0.14), rgba(30, 140, 86, 0.2))'
+                          'radial-gradient(ellipse at center, rgba(19, 111, 67, 0.22) 0%, rgba(255, 205, 0, 0.14) 45%, transparent 75%)'
                       }}
                     />
 
@@ -714,7 +751,7 @@ export default function PricingCreativeSection() {
                                 OA
                               </span>
                               <div>
-                                <div className="text-xs font-semibold text-[#0C1B14]">
+                                <div className="text-xs font-semibold leading-tight text-[#0C1B14]">
                                   {ZALO_OA_FLOW.accountName}
                                 </div>
                                 <div className="text-[10px] text-[#465950]">
@@ -756,7 +793,7 @@ export default function PricingCreativeSection() {
                               <Button
                                 type="button"
                                 onClick={() => setVoucherRevealed((prev) => !prev)}
-                                className="liquid-glass-btn-primary inline-flex h-10 w-full items-center justify-center rounded-full text-xs font-semibold text-white"
+                                className="liquid-glass-btn-primary inline-flex min-h-[44px] w-full items-center justify-center rounded-full text-xs font-semibold text-white"
                               >
                                 {ZALO_OA_FLOW.ctaButton}
                               </Button>
@@ -794,7 +831,7 @@ export default function PricingCreativeSection() {
                                     <Button
                                       type="button"
                                       onClick={handleCopyVoucher}
-                                      className="inline-flex h-8 items-center gap-1 rounded-full bg-[#136F43] px-3 text-[11px] font-semibold text-white"
+                                      className="inline-flex min-h-[44px] items-center gap-1 rounded-full bg-[#136F43] px-3 text-[11px] font-semibold text-white sm:min-h-[34px]"
                                     >
                                       {copiedCode ? (
                                         <Check className="h-3 w-3" strokeWidth={2} />

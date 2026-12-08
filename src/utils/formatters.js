@@ -1,9 +1,11 @@
+const VI_NUMBER_FORMATTER = new Intl.NumberFormat('vi-VN');
+
 export const formatNumber = (value) => {
-  return new Intl.NumberFormat('vi-VN').format(Math.round(value));
+  return VI_NUMBER_FORMATTER.format(Math.round(value));
 };
 
 export const formatVND = (amount) => {
-  return `${new Intl.NumberFormat('vi-VN').format(Math.round(amount))}đ`;
+  return `${VI_NUMBER_FORMATTER.format(Math.round(amount))}đ`;
 };
 
 export const formatMillions = (millions) => {

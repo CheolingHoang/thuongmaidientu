@@ -1,20 +1,27 @@
 import React, { useRef, useState } from 'react';
 import { motion, useInView } from 'motion/react';
 import { Award, Check, ShieldCheck } from 'lucide-react';
-import { Effect } from '@animate-ui/react/primitives/effects/effect';
 import { useShouldReduceMotion } from '@animate-ui/react/utils/motion';
 import { CHANNEL_MIX, TARGET_PERSONA } from '../../data/planData';
 import { formatMillions, formatNumber } from '../../utils/formatters';
 import LiquidGlassCard from '../ui/LiquidGlassCard';
-import { EDITORIAL_EASE, StaggerGroup, StaggerItem } from '../ui/MotionPrimitives';
+import {
+  EDITORIAL_EASE,
+  Reveal,
+  StaggerGroup,
+  StaggerItem,
+  useIsPrinting
+} from '../ui/MotionPrimitives';
 
 export default function OverviewSection() {
   const [hoveredColIdx, setHoveredColIdx] = useState(null);
   const chartRef = useRef(null);
   const isChartInView = useInView(chartRef, { once: true, amount: 0.2 });
   const reduce = useShouldReduceMotion();
-  const barTransition = reduce
-    ? { duration: 0.01 }
+  const isPrinting = useIsPrinting();
+  const skipMotion = reduce || isPrinting;
+  const barTransition = skipMotion
+    ? { duration: 0 }
     : { duration: 1.3, ease: EDITORIAL_EASE };
 
   const chartColumns = [
@@ -65,15 +72,15 @@ export default function OverviewSection() {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-6 top-44 h-80 w-96 rounded-full opacity-20 blur-3xl"
+        className="pointer-events-none absolute left-4 top-40 h-96 w-[28rem] max-w-[calc(100%-3rem)] rounded-full opacity-35"
         style={{
           background:
-            'radial-gradient(circle, rgba(30, 140, 86, 0.22) 0%, rgba(255, 205, 0, 0.1) 60%, transparent 100%)'
+            'radial-gradient(circle, rgba(30, 140, 86, 0.22) 0%, rgba(255, 205, 0, 0.1) 55%, transparent 72%)'
         }}
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-20 right-10 h-64 w-80 rounded-full opacity-20 blur-3xl"
+        className="pointer-events-none absolute bottom-16 right-6 h-80 w-96 max-w-[calc(100%-3rem)] rounded-full opacity-35"
         style={{
           background:
             'radial-gradient(circle, rgba(19, 111, 67, 0.2) 0%, transparent 70%)'
@@ -81,13 +88,7 @@ export default function OverviewSection() {
       />
 
       <div className="relative z-10 mx-auto max-w-[1200px] px-5 sm:px-8">
-        <Effect
-          inView
-          inViewOnce
-          slide={{ offset: 16 }}
-          blur={{ initialBlur: 2 }}
-          fade
-        >
+        <Reveal y={16}>
           <div className="flex items-center text-[11px] font-semibold uppercase tracking-[0.14em] text-[#465950]">
             <span className="shrink-0 whitespace-nowrap text-[#136F43]">/ 01</span>
             <span
@@ -102,17 +103,10 @@ export default function OverviewSection() {
             <br />
             Dẫn đầu phân khúc trẻ em Việt.
           </h2>
-        </Effect>
+        </Reveal>
 
         <div className="mt-12 grid items-start gap-10 lg:mt-16 lg:grid-cols-12 lg:gap-14">
-          <Effect
-            inView
-            inViewOnce
-            delay={80}
-            slide={{ offset: 16 }}
-            fade
-            className="lg:col-span-6"
-          >
+          <Reveal delay={0.08} y={16} className="lg:col-span-6">
             <LiquidGlassCard interactive={false} className="print-avoid-break p-6 sm:p-8">
               <div className="flex items-start justify-between gap-4">
                 <div>
@@ -163,14 +157,31 @@ export default function OverviewSection() {
 
                   {chartColumns.map((col, idx) => {
                     const topY = baseBottomY - col.height;
-                    const showBars = isChartInView || reduce;
+                    const showBars = isChartInView || skipMotion;
                     const isDimmed = hoveredColIdx !== null && hoveredColIdx !== idx;
                     return (
                       <g
                         key={col.channel}
-                        className="cursor-pointer"
-                        onMouseEnter={() => setHoveredColIdx(idx)}
-                        onMouseLeave={() => setHoveredColIdx(null)}
+                        role="button"
+                        tabIndex={0}
+                        aria-label={`${col.channel}: ${col.share}%, ${formatMillions(col.revenue)}, ${formatNumber(col.orders)} đơn`}
+                        aria-pressed={hoveredColIdx === idx}
+                        className="cursor-pointer focus:outline-none"
+                        onPointerEnter={(e) => {
+                          if (e.pointerType === 'mouse') setHoveredColIdx(idx);
+                        }}
+                        onPointerLeave={(e) => {
+                          if (e.pointerType === 'mouse') setHoveredColIdx(null);
+                        }}
+                        onClick={() =>
+                          setHoveredColIdx((prev) => (prev === idx ? null : idx))
+                        }
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            setHoveredColIdx((prev) => (prev === idx ? null : idx));
+                          }
+                        }}
                         style={{
                           opacity: isDimmed ? 0.45 : 1,
                           transition: 'opacity 200ms ease'
@@ -186,11 +197,11 @@ export default function OverviewSection() {
                         />
 
                         <motion.g
-                          initial={{ opacity: reduce ? 1 : 0 }}
+                          initial={{ opacity: skipMotion ? 1 : 0 }}
                           animate={{ opacity: showBars ? 1 : 0 }}
                           transition={{
-                            duration: reduce ? 0.01 : 0.55,
-                            delay: reduce ? 0 : 0.18 + idx * 0.18,
+                            duration: skipMotion ? 0 : 0.55,
+                            delay: skipMotion ? 0 : 0.18 + idx * 0.18,
                             ease: EDITORIAL_EASE
                           }}
                         >
@@ -234,7 +245,7 @@ export default function OverviewSection() {
                             rx="14"
                             fill={col.fill}
                             initial={{
-                              transform: reduce
+                              transform: skipMotion
                                 ? 'translateY(0px)'
                                 : `translateY(${col.height}px)`
                             }}
@@ -245,7 +256,7 @@ export default function OverviewSection() {
                             }}
                             transition={{
                               ...barTransition,
-                              delay: reduce ? 0 : idx * 0.18
+                              delay: skipMotion ? 0 : idx * 0.18
                             }}
                           />
                         </g>
@@ -257,11 +268,11 @@ export default function OverviewSection() {
                           fontSize="12"
                           fontWeight="600"
                           fontFamily="'Plus Jakarta Sans', sans-serif"
-                          initial={{ opacity: reduce ? 1 : 0 }}
+                          initial={{ opacity: skipMotion ? 1 : 0 }}
                           animate={{ opacity: showBars ? 1 : 0 }}
                           transition={{
-                            duration: reduce ? 0.01 : 0.5,
-                            delay: reduce ? 0 : 0.45 + idx * 0.18,
+                            duration: skipMotion ? 0 : 0.5,
+                            delay: skipMotion ? 0 : 0.45 + idx * 0.18,
                             ease: EDITORIAL_EASE
                           }}
                         >
@@ -281,16 +292,9 @@ export default function OverviewSection() {
                 <span>Tổng đơn: {formatNumber(CHANNEL_MIX.reduce((s, c) => s + c.orders, 0))} đơn</span>
               </div>
             </LiquidGlassCard>
-          </Effect>
+          </Reveal>
 
-          <Effect
-            inView
-            inViewOnce
-            delay={140}
-            slide={{ offset: 16 }}
-            fade
-            className="lg:col-span-6"
-          >
+          <Reveal delay={0.14} y={16} className="lg:col-span-6">
             <StaggerGroup className="grid grid-cols-1 gap-6 sm:grid-cols-3" stagger={0.1}>
               <StaggerItem y={16}>
                 <div className="grid grid-cols-[118px_1fr] items-center gap-3 sm:block">
@@ -382,7 +386,7 @@ export default function OverviewSection() {
                 <span>Review từ KOC &amp; Bác sĩ nhi khoa</span>
               </span>
             </div>
-          </Effect>
+          </Reveal>
         </div>
       </div>
     </section>

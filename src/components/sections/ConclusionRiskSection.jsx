@@ -10,7 +10,6 @@ import {
   Users
 } from 'lucide-react';
 import { Button } from '@animate-ui/react/primitives/buttons/button';
-import { Effect } from '@animate-ui/react/primitives/effects/effect';
 import { useShouldReduceMotion } from '@animate-ui/react/utils/motion';
 import {
   ETHICS_POINTS,
@@ -52,21 +51,15 @@ export default function ConclusionRiskSection({ onOpenRoster, onPrint }) {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-8 top-44 h-80 w-96 rounded-full opacity-20 blur-3xl"
+        className="pointer-events-none absolute right-4 top-40 h-96 w-[28rem] max-w-[calc(100%-3rem)] rounded-full opacity-35"
         style={{
           background:
-            'radial-gradient(circle, rgba(30, 140, 86, 0.2) 0%, transparent 70%)'
+            'radial-gradient(circle, rgba(30, 140, 86, 0.2) 0%, transparent 72%)'
         }}
       />
 
       <div className="relative z-10 mx-auto max-w-[1200px] px-5 sm:px-8">
-        <Effect
-          inView
-          inViewOnce
-          slide={{ offset: 16 }}
-          blur={{ initialBlur: 2 }}
-          fade
-        >
+        <Reveal y={16}>
           <div className="flex items-center text-[11px] font-semibold uppercase tracking-[0.14em] text-[#465950]">
             <span className="shrink-0 whitespace-nowrap text-[#136F43]">/ 06</span>
             <span
@@ -86,7 +79,7 @@ export default function ConclusionRiskSection({ onOpenRoster, onPrint }) {
               Phương án ứng phó 4 rủi ro trọng yếu trên sàn TMĐT kết hợp tuân thủ Nghị định 100/2014/NĐ-CP và nguồn tài liệu kiểm chứng.
             </p>
           </div>
-        </Effect>
+        </Reveal>
 
         <StaggerGroup className="mt-12 grid gap-5 md:grid-cols-2" stagger={0.1}>
           {RISKS_DATA.map((item, idx) => (
@@ -140,38 +133,49 @@ export default function ConclusionRiskSection({ onOpenRoster, onPrint }) {
         <div className="grid items-stretch gap-6 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <LiquidGlassCard interactive={false} className="print-avoid-break h-full p-6 sm:p-8">
-              <div className="flex items-center justify-between gap-3">
+              <div className="flex h-full flex-col justify-between">
                 <div>
-                  <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#136F43]">
-                    Tuân thủ Nghị định 100/2014/NĐ-CP
-                  </div>
-                  <h3 className="mt-1 font-display text-xl font-semibold tracking-tight text-[#0C1B14]">
-                    4 chuẩn mực đạo đức truyền thông
-                  </h3>
-                </div>
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/90 bg-[#EAF5EF]/90 text-[#136F43]">
-                  <Scale className="h-5 w-5" strokeWidth={1.5} />
-                </span>
-              </div>
-
-              <div className="mt-6 divide-y divide-black/10">
-                {ETHICS_POINTS.map((pt, idx) => (
-                  <div key={pt.title} className="py-4 first:pt-0 last:pb-0">
-                    <div className="flex items-start gap-3">
-                      <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#EAF5EF] text-[11px] font-semibold text-[#136F43] tabular-nums">
-                        0{idx + 1}
-                      </span>
-                      <div>
-                        <h4 className="text-sm font-semibold leading-snug text-[#0C1B14]">
-                          {pt.title}
-                        </h4>
-                        <p className="mt-1 text-xs leading-relaxed text-[#465950]">
-                          {pt.detail}
-                        </p>
+                  <div className="flex items-center justify-between gap-3">
+                    <div>
+                      <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#136F43]">
+                        Tuân thủ Nghị định 100/2014/NĐ-CP
                       </div>
+                      <h3 className="mt-1 font-display text-xl font-semibold tracking-tight text-[#0C1B14]">
+                        4 chuẩn mực đạo đức truyền thông
+                      </h3>
                     </div>
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/90 bg-[#EAF5EF]/90 text-[#136F43]">
+                      <Scale className="h-5 w-5" strokeWidth={1.5} />
+                    </span>
                   </div>
-                ))}
+
+                  <div className="mt-6 divide-y divide-black/10">
+                    {ETHICS_POINTS.map((pt, idx) => (
+                      <div key={pt.title} className="py-4 first:pt-0 last:pb-0">
+                        <div className="flex items-start gap-3">
+                          <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#EAF5EF] text-[11px] font-semibold text-[#136F43] tabular-nums">
+                            0{idx + 1}
+                          </span>
+                          <div>
+                            <h4 className="text-sm font-semibold leading-snug text-[#0C1B14]">
+                              {pt.title}
+                            </h4>
+                            <p className="mt-1 text-xs leading-relaxed text-[#465950]">
+                              {pt.detail}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="liquid-glass-inset mt-6 rounded-2xl px-4 py-3 text-xs leading-relaxed text-[#465950]">
+                  <span className="font-semibold text-[#136F43]">
+                    Quy trình kiểm duyệt nội dung:{' '}
+                  </span>
+                  100% kịch bản Livestream, bài đăng KOC và ấn phẩm Gian hàng Mall được rà soát trước khi phát hành theo Nghị định 100/2014/NĐ-CP và công bố từ Viện NNRIS Thụy Điển.
+                </div>
               </div>
             </LiquidGlassCard>
           </div>
@@ -289,7 +293,7 @@ export default function ConclusionRiskSection({ onOpenRoster, onPrint }) {
                     <motion.div
                       whileHover={reduce ? undefined : { y: -4 }}
                       transition={{ type: 'spring', stiffness: 280, damping: 24 }}
-                      className="rounded-2xl border border-white bg-white/95 p-4 text-[#0C1B14] shadow-[0_14px_30px_-12px_rgba(8,66,37,0.3)] backdrop-blur-md tabular-nums"
+                      className="rounded-2xl border border-white bg-white/95 p-4 text-[#0C1B14] shadow-[0_14px_30px_-12px_rgba(8,66,37,0.3)] tabular-nums"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-[11px] font-semibold text-[#465950]">

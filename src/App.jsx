@@ -1,4 +1,5 @@
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { AnimateUIProvider } from '@animate-ui/react/provider';
 import { ReducedMotionConfig } from '@animate-ui/react/utils/motion';
 import Navbar from './components/Navbar';
@@ -11,33 +12,65 @@ import FinancialRoadmapSection from './components/sections/FinancialRoadmapSecti
 import ConclusionRiskSection from './components/sections/ConclusionRiskSection';
 import GroupRosterModal from './components/GroupRosterModal';
 import BrandBackdrop from './components/BrandBackdrop';
+import { PrintModeContext } from './components/ui/MotionPrimitives';
 
 function ReportContent() {
   const [isRosterOpen, setIsRosterOpen] = useState(false);
+  const [isPrinting, setIsPrinting] = useState(false);
+
+  const handleOpenRoster = useCallback(() => {
+    setIsRosterOpen(true);
+  }, []);
+
+  const handleCloseRoster = useCallback(() => {
+    setIsRosterOpen(false);
+  }, []);
+
+  useEffect(() => {
+    const handleBeforePrint = () => {
+      flushSync(() => {
+        setIsPrinting(true);
+      });
+    };
+    const handleAfterPrint = () => {
+      setIsPrinting(false);
+    };
+    window.addEventListener('beforeprint', handleBeforePrint);
+    window.addEventListener('afterprint', handleAfterPrint);
+    return () => {
+      window.removeEventListener('beforeprint', handleBeforePrint);
+      window.removeEventListener('afterprint', handleAfterPrint);
+    };
+  }, []);
 
   const handlePrint = useCallback(() => {
-    window.print();
+    flushSync(() => {
+      setIsPrinting(true);
+    });
+    requestAnimationFrame(() => {
+      window.print();
+    });
   }, []);
 
   return (
-    <>
+    <PrintModeContext.Provider value={isPrinting}>
       <BrandBackdrop />
-      <div className="report-outer relative z-10 min-h-screen bg-transparent px-2.5 py-3 sm:px-6 sm:py-6">
+      <div className="report-outer report-outer-safe relative z-10 min-h-screen bg-transparent">
         <div className="report-sheet mx-auto max-w-[1320px]">
           <Navbar
-            onOpenRoster={() => setIsRosterOpen(true)}
+            onOpenRoster={handleOpenRoster}
             onPrint={handlePrint}
           />
 
           <main>
-            <HeroSection onOpenRoster={() => setIsRosterOpen(true)} />
+            <HeroSection onOpenRoster={handleOpenRoster} />
             <OverviewSection />
             <PillarsMarketSection />
             <KeywordListingSection />
             <PricingCreativeSection />
             <FinancialRoadmapSection />
             <ConclusionRiskSection
-              onOpenRoster={() => setIsRosterOpen(true)}
+              onOpenRoster={handleOpenRoster}
               onPrint={handlePrint}
             />
           </main>
@@ -49,8 +82,12 @@ function ReportContent() {
             <div className="mx-auto flex max-w-[1200px] flex-col items-start justify-between gap-3 text-xs text-[#465950] sm:flex-row sm:items-center">
               <div className="flex flex-wrap items-center gap-2.5">
                 <img
-                  src={`${import.meta.env.BASE_URL}images/nutifood-logo.png`}
+                  src={`${import.meta.env.BASE_URL}images/nutifood-logo-sm.webp`}
                   alt="Nutifood"
+                  width={320}
+                  height={117}
+                  loading="lazy"
+                  decoding="async"
                   className="h-5 w-auto object-contain"
                 />
                 <span>
@@ -73,10 +110,10 @@ function ReportContent() {
 
         <GroupRosterModal
           isOpen={isRosterOpen}
-          onClose={() => setIsRosterOpen(false)}
+          onClose={handleCloseRoster}
         />
       </div>
-    </>
+    </PrintModeContext.Provider>
   );
 }
 
