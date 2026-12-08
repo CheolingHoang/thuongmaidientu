@@ -63,6 +63,10 @@ const SOURCE_BADGES = {
     label: 'Trực tiếp từ Firebase',
     badgeClass: 'border-white/30 bg-white/20 text-white'
   },
+  cloud_portal: {
+    label: 'Đồng bộ trực tiếp Cổng Nhiệm Vụ',
+    badgeClass: 'border-white/30 bg-white/20 text-white'
+  },
   local_portal: {
     label: 'Đồng bộ Portal nội bộ',
     badgeClass: 'border-white/30 bg-white/20 text-white'

@@ -559,100 +559,104 @@ function countTaskDeliverables(task) {
   return { completed, total };
 }
 
+function computeSummaryFromPortalState(state) {
+  const users = Array.isArray(state?.users) ? state.users : [];
+  const tasks = Array.isArray(state?.tasks) ? state.tasks : [];
+  if (users.length === 0 || !tasks.some((t) => Boolean(t.claimedBy))) {
+    return null;
+  }
+
+  const weights = {
+    ...DEFAULT_WEIGHTS,
+    ...(state?.scoring?.weights || {})
+  };
+  const allFeedbacks = Object.values(state?.feedbacksByTask || {}).flat();
+
+  const rawMembers = users.map((user) => {
+    const assignedTask =
+      tasks.find((t) => t.claimedBy === user.uid || t.id === user.claimedTaskId) || null;
+    const baseCredit = Math.max(0, Number(user.basePoints) || 0);
+    const taskClaimPoints = assignedTask ? weights.taskClaimed : 0;
+    const deliverables = countTaskDeliverables(assignedTask);
+    const submissionPoints = deliverables.completed * weights.submissionItem;
+
+    let approvalPoints = 0;
+    if (assignedTask) {
+      if (assignedTask.status === 'approved') {
+        approvalPoints = weights.taskApproved;
+      } else if (assignedTask.status === 'submitted') {
+        approvalPoints = Math.round(weights.taskApproved * 0.4);
+      }
+    }
+
+    const meaningfulReplies = allFeedbacks.filter(
+      (fb) => fb.authorId === user.uid && String(fb.message || '').trim().length >= 5
+    );
+    const feedbackReplyCount = Math.min(meaningfulReplies.length, 10);
+    const feedbackPoints = feedbackReplyCount * weights.feedbackReply;
+
+    const resolvedRevisions = allFeedbacks.filter((fb) => {
+      if (!fb.isRevisionRequest || !fb.resolved) return false;
+      if (fb.resolvedBy === user.uid) return true;
+      return Boolean(assignedTask && fb.taskId === assignedTask.id && user.role === 'member');
+    });
+    const resolvedRevisionCount = resolvedRevisions.length;
+    const revisionPoints = resolvedRevisionCount * weights.revisionResolved;
+    const bonusPoints = Math.min(20, Math.max(0, Number(user.bonusPoints) || 0));
+
+    const totalPoints =
+      baseCredit +
+      taskClaimPoints +
+      submissionPoints +
+      approvalPoints +
+      feedbackPoints +
+      revisionPoints +
+      bonusPoints;
+
+    return {
+      uid: user.uid,
+      name: user.name,
+      mssv: user.mssv,
+      avatarUrl: user.avatarUrl || '',
+      role: user.role,
+      taskId: assignedTask ? assignedTask.id : null,
+      taskOrder: assignedTask ? assignedTask.order : null,
+      taskTitle: assignedTask ? assignedTask.title : null,
+      taskDescription: assignedTask ? assignedTask.description : null,
+      taskType: assignedTask ? assignedTask.type : null,
+      taskStatus: assignedTask ? assignedTask.status : null,
+      taskDeadline: assignedTask ? assignedTask.deadline : null,
+      deliverableLabels: assignedTask
+        ? [
+            ...(assignedTask.slots || []).map((s) => s.label),
+            ...(assignedTask.fields || []).map((f) => f.label)
+          ]
+        : [],
+      completedDeliverables: deliverables.completed,
+      totalDeliverables: deliverables.total,
+      baseCredit,
+      taskClaimPoints,
+      submissionPoints,
+      approvalPoints,
+      feedbackReplyCount,
+      feedbackPoints,
+      resolvedRevisionCount,
+      revisionPoints,
+      bonusPoints,
+      totalPoints
+    };
+  });
+
+  const { members, totalTeamPoints } = normalizeMembersWithStats(rawMembers);
+  return { members, totalTeamPoints, weights };
+}
+
 function readLocalPortalSummary() {
   try {
     const raw = window.localStorage.getItem(LOCAL_PORTAL_STORAGE_KEY);
     if (!raw) return null;
     const state = JSON.parse(raw);
-    const users = Array.isArray(state?.users) ? state.users : [];
-    const tasks = Array.isArray(state?.tasks) ? state.tasks : [];
-    if (users.length === 0 || !tasks.some((t) => Boolean(t.claimedBy))) {
-      return null;
-    }
-
-    const weights = {
-      ...DEFAULT_WEIGHTS,
-      ...(state?.scoring?.weights || {})
-    };
-    const allFeedbacks = Object.values(state?.feedbacksByTask || {}).flat();
-
-    const rawMembers = users.map((user) => {
-      const assignedTask =
-        tasks.find((t) => t.claimedBy === user.uid || t.id === user.claimedTaskId) || null;
-      const baseCredit = Math.max(0, Number(user.basePoints) || 0);
-      const taskClaimPoints = assignedTask ? weights.taskClaimed : 0;
-      const deliverables = countTaskDeliverables(assignedTask);
-      const submissionPoints = deliverables.completed * weights.submissionItem;
-
-      let approvalPoints = 0;
-      if (assignedTask) {
-        if (assignedTask.status === 'approved') {
-          approvalPoints = weights.taskApproved;
-        } else if (assignedTask.status === 'submitted') {
-          approvalPoints = Math.round(weights.taskApproved * 0.4);
-        }
-      }
-
-      const meaningfulReplies = allFeedbacks.filter(
-        (fb) => fb.authorId === user.uid && String(fb.message || '').trim().length >= 5
-      );
-      const feedbackReplyCount = Math.min(meaningfulReplies.length, 10);
-      const feedbackPoints = feedbackReplyCount * weights.feedbackReply;
-
-      const resolvedRevisions = allFeedbacks.filter((fb) => {
-        if (!fb.isRevisionRequest || !fb.resolved) return false;
-        if (fb.resolvedBy === user.uid) return true;
-        return Boolean(assignedTask && fb.taskId === assignedTask.id && user.role === 'member');
-      });
-      const resolvedRevisionCount = resolvedRevisions.length;
-      const revisionPoints = resolvedRevisionCount * weights.revisionResolved;
-      const bonusPoints = Math.min(20, Math.max(0, Number(user.bonusPoints) || 0));
-
-      const totalPoints =
-        baseCredit +
-        taskClaimPoints +
-        submissionPoints +
-        approvalPoints +
-        feedbackPoints +
-        revisionPoints +
-        bonusPoints;
-
-      return {
-        uid: user.uid,
-        name: user.name,
-        mssv: user.mssv,
-        avatarUrl: user.avatarUrl || '',
-        role: user.role,
-        taskId: assignedTask ? assignedTask.id : null,
-        taskOrder: assignedTask ? assignedTask.order : null,
-        taskTitle: assignedTask ? assignedTask.title : null,
-        taskDescription: assignedTask ? assignedTask.description : null,
-        taskType: assignedTask ? assignedTask.type : null,
-        taskStatus: assignedTask ? assignedTask.status : null,
-        taskDeadline: assignedTask ? assignedTask.deadline : null,
-        deliverableLabels: assignedTask
-          ? [
-              ...(assignedTask.slots || []).map((s) => s.label),
-              ...(assignedTask.fields || []).map((f) => f.label)
-            ]
-          : [],
-        completedDeliverables: deliverables.completed,
-        totalDeliverables: deliverables.total,
-        baseCredit,
-        taskClaimPoints,
-        submissionPoints,
-        approvalPoints,
-        feedbackReplyCount,
-        feedbackPoints,
-        resolvedRevisionCount,
-        revisionPoints,
-        bonusPoints,
-        totalPoints
-      };
-    });
-
-    const { members, totalTeamPoints } = normalizeMembersWithStats(rawMembers);
-    return { members, totalTeamPoints, weights };
+    return computeSummaryFromPortalState(state);
   } catch {
     return null;
   }
@@ -691,16 +695,67 @@ export function useTeamContributions(isOpen) {
     const projectId = String(import.meta.env.VITE_FIREBASE_PROJECT_ID || '').trim();
     const apiKey = String(import.meta.env.VITE_FIREBASE_API_KEY || '').trim();
 
-    if (!projectId) {
-      setState({
-        ...getDefaultSnapshot(),
-        loading: false
-      });
-      return undefined;
-    }
-
     let cancelled = false;
     let activeController = null;
+
+    if (!projectId) {
+      const fetchCloudPortalSummary = async () => {
+        if (activeController) {
+          activeController.abort();
+        }
+        activeController = new AbortController();
+        try {
+          const response = await fetch('/api/portal', {
+            cache: 'no-store',
+            signal: activeController.signal
+          });
+          if (!response.ok) {
+            throw new Error('Cloud portal unavailable');
+          }
+          const payload = await response.json();
+          const parsed = computeSummaryFromPortalState(payload);
+          if (!parsed) {
+            throw new Error('No claimed cloud tasks yet');
+          }
+          if (!cancelled) {
+            setState({
+              members: parsed.members,
+              totalTeamPoints: parsed.totalTeamPoints,
+              weights: parsed.weights,
+              source: 'cloud_portal',
+              updatedAt: null,
+              loading: false
+            });
+          }
+        } catch {
+          if (!cancelled) {
+            setState((prev) => {
+              if (prev.source === 'cloud_portal' && prev.members.length > 0) {
+                return { ...prev, loading: false };
+              }
+              return {
+                ...getDefaultSnapshot(),
+                loading: false
+              };
+            });
+          }
+        }
+      };
+
+      setState({
+        ...getDefaultSnapshot(),
+        loading: true
+      });
+      fetchCloudPortalSummary();
+      const cloudIntervalId = window.setInterval(fetchCloudPortalSummary, 15000);
+      return () => {
+        cancelled = true;
+        if (activeController) {
+          activeController.abort();
+        }
+        window.clearInterval(cloudIntervalId);
+      };
+    }
 
     const fetchSummary = async () => {
       if (activeController) {

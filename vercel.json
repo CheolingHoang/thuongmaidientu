@@ -1,4 +1,42 @@
 {
+  "rewrites": [
+    {
+      "source": "/((?!api/|assets/|images/|favicon\\.svg).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "nutifood-thanhvien.vercel.app"
+        }
+      ],
+      "destination": "/portal.html"
+    },
+    {
+      "source": "/((?!api/|assets/|images/|favicon\\.svg).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "nutifood-quantri.vercel.app"
+        }
+      ],
+      "destination": "/portal.html"
+    },
+    {
+      "source": "/thanh-vien",
+      "destination": "/portal.html"
+    },
+    {
+      "source": "/thanh-vien/(.*)",
+      "destination": "/portal.html"
+    },
+    {
+      "source": "/admin",
+      "destination": "/portal.html"
+    },
+    {
+      "source": "/admin/(.*)",
+      "destination": "/portal.html"
+    }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",

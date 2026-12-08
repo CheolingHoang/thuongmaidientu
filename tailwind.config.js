@@ -1,18 +1,34 @@
 export default {
-  content: ['./index.html', './src/**/*.{js,jsx}'],
+  content: [
+    './index.html',
+    './portal.html',
+    './src/**/*.{js,jsx}',
+    './src-portal/**/*.{ts,tsx}'
+  ],
   theme: {
     extend: {
       colors: {
         primary: '#136F43',
         'primary-mid': '#1E8C56',
         'primary-deep': '#0B4D2E',
-        'primary-soft': '#EAF5EF',
+        'primary-soft': '#EAF5EE',
         gold: '#FFCD00',
         accent: '#C8102E',
         paper: '#FAFAF7',
         'canvas-outer': '#ECEBE6',
         ink: '#0C1B14',
-        'ink-muted': '#465950'
+        'ink-muted': '#465950',
+        'ink-secondary': '#465950',
+        brand: '#0F5E3C',
+        'brand-mid': '#157347',
+        'brand-deep': '#0B472D',
+        'brand-soft': '#EAF5EE',
+        crimson: '#DC2626',
+        'crimson-soft': '#FEF2F2',
+        amberbrand: '#D97706',
+        'amberbrand-soft': '#FFFBEB',
+        mintbg: '#F4FAF6',
+        sagebg: '#EAF5EE'
       },
       fontFamily: {
         display: ['"Plus Jakarta Sans"', 'sans-serif'],
@@ -21,7 +37,9 @@ export default {
       boxShadow: {
         sheet: '0 24px 64px rgba(12, 27, 20, 0.07)',
         card: '0 8px 30px rgba(0, 0, 0, 0.04)',
-        glass: '0 14px 36px rgba(19, 111, 67, 0.14)'
+        glass: '0 14px 36px rgba(19, 111, 67, 0.14)',
+        portal: '0 8px 30px rgba(15, 94, 60, 0.05)',
+        portalHover: '0 14px 36px rgba(15, 94, 60, 0.09)'
       }
     }
   },
