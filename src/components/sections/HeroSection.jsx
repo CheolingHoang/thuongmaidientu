@@ -76,7 +76,7 @@ export default function HeroSection({ onOpenRoster }) {
   const overlapChannels = content.channels.map((ch, idx) => ({
     name: ch.name,
     share: `${ch.share}% doanh thu`,
-    figure: `${formatMillions(ch.revenue)} · ${formatNumber(ch.orders)} đơn`,
+    figure: `${formatMillions(ch.revenue)} · ${formatNumber(ch.orders)} lon`,
     detail: ch.detail,
     icon: CHANNEL_ICONS[idx % CHANNEL_ICONS.length],
     isLead: idx === 0
@@ -231,7 +231,7 @@ export default function HeroSection({ onOpenRoster }) {
                 >
                   <LiquidGlassCard variant="frosted" className="rounded-[20px] p-4">
                     <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.08em] text-[#136F43]">
-                      <span>Viện NNRIS Thụy Điển</span>
+                      <span>Công thức FDI (USPTO)</span>
                       <span className="h-2 w-2 rounded-full bg-[#136F43]" />
                     </div>
                     <div className="mt-2 font-display text-base font-semibold tracking-tight text-[#0C1B14]">
@@ -241,7 +241,7 @@ export default function HeroSection({ onOpenRoster }) {
                       <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#136F43]/15">
                         <span className="block h-full w-4/5 rounded-full bg-[#136F43]" />
                       </span>
-                      <span className="font-semibold text-[#0C1B14] tabular-nums">HMO + FOS</span>
+                      <span className="font-semibold text-[#0C1B14] tabular-nums">2&apos;-FL HMO + FOS</span>
                     </div>
                   </LiquidGlassCard>
                 </motion.div>
@@ -266,10 +266,10 @@ export default function HeroSection({ onOpenRoster }) {
                       </span>
                     </div>
                     <div className="mt-1.5 font-display text-xl font-semibold tracking-tight text-white tabular-nums">
-                      #1 Việt Nam
+                      Top đầu 2019–2024
                     </div>
                     <div className="mt-0.5 text-xs text-emerald-100/85">
-                      Sữa bột pha sẵn trẻ em
+                      Sữa bột trẻ em tại Việt Nam
                     </div>
                   </LiquidGlassCard>
                 </motion.div>

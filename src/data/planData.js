@@ -1,64 +1,82 @@
 export const SECTIONS = [
-  { id: 'section-01', num: '01', shortLabel: 'Tổng quan', title: 'Trang Bìa & Tổng Quan' },
-  { id: 'section-02', num: '02', shortLabel: 'Thị trường', title: 'Thương Hiệu, Sản Phẩm & Thị Trường' },
-  { id: 'section-03', num: '03', shortLabel: 'Từ khóa', title: 'Nghiên Cứu Từ Khóa SEO Sàn' },
-  { id: 'section-04', num: '04', shortLabel: 'Gian hàng', title: 'Tối Ưu Hình Ảnh & Nội Dung Sản Phẩm' },
-  { id: 'section-05', num: '05', shortLabel: 'Giá & KM', title: 'Chính Sách Giá, Khuyến Mãi & Vận Chuyển' },
-  { id: 'section-06', num: '06', shortLabel: 'Nội dung', title: 'Thiết Kế Nội Dung Truyền Thông Đa Kênh' },
-  { id: 'section-07', num: '07', shortLabel: 'Dự báo 3T', title: 'Kế Hoạch Triển Khai & Dự Kiến 3 Tháng' },
-  { id: 'section-08', num: '08', shortLabel: 'Rủi ro', title: 'Quản Trị Rủi Ro, Đạo Đức & Tài Liệu' }
+  { id: 'section-01', num: '01', shortLabel: 'Tổng quan', title: 'Tổng Quan Đề Tài, Thương Hiệu & Sản Phẩm' },
+  { id: 'section-02', num: '02', shortLabel: 'Thị trường', title: 'Thị Trường, Khách Hàng, Đối Thủ & SWOT' },
+  { id: 'section-03', num: '03', shortLabel: 'SEO & Mall', title: 'Nghiên Cứu Từ Khóa & Tối Ưu Sản Phẩm' },
+  { id: 'section-04', num: '04', shortLabel: 'Giá & Kênh', title: 'Giá, Khuyến Mãi, 3 Sàn & Nội Dung Đa Kênh' },
+  { id: 'section-05', num: '05', shortLabel: 'Tài chính', title: 'Kế Hoạch 3 Tháng, Ngân Sách & Dự Toán P&L' },
+  { id: 'section-06', num: '06', shortLabel: 'Rủi ro', title: 'Rủi Ro, Đạo Đức, Tổng Kết & Tài Liệu' }
 ];
 
 export const DEFAULT_GROUP_INFO = {
   school: 'Trường Cao đẳng Bách Khoa Sài Gòn (BKC)',
   faculty: 'Khoa Kinh tế',
   subject: 'Thương mại điện tử',
-  classCode: 'Lớp: [Điền mã lớp]',
-  groupName: 'Nhóm thực hiện: [Nhóm ...]',
-  lecturer: 'Giảng viên hướng dẫn: [Họ tên Giảng viên]',
+  classCode: 'Nhóm thực hiện: 9 thành viên',
+  groupName: 'Đề tài: Kế hoạch bán hàng Nutifood GrowPLUS+ Đỏ trên sàn TMĐT',
   academicYear: 'Niên khóa: 2025 – 2028',
   members: [
     {
       id: 1,
-      name: 'Thành viên 01 (Nhóm trưởng)',
-      mssv: '2500XXXX',
-      role: 'Nhóm trưởng & Điều phối kế hoạch',
-      tasks: 'Tổng quan đề tài, kiểm soát tiến độ, tổng hợp tài chính & thuyết trình'
+      name: 'Nguyễn Đăng Khôi',
+      mssv: '23002305',
+      role: 'Phần 1 · Tổng quan đề tài',
+      tasks: 'Lý do chọn sản phẩm, mục đích, phạm vi và phương pháp nghiên cứu'
     },
     {
       id: 2,
-      name: 'Thành viên 02',
-      mssv: '2500XXXX',
-      role: 'Phân tích Thị trường & Đối thủ',
-      tasks: 'Phân tích thương hiệu Nutifood, chân dung mẹ bỉm, đối thủ & ma trận SWOT'
+      name: 'Huỳnh Vũ Uyên Thy',
+      mssv: '23003374',
+      role: 'Phần 2 · Thương hiệu & Sản phẩm',
+      tasks: 'Giới thiệu NutiFood, dòng GrowPLUS+ Đỏ, phân biệt sữa bột/pha sẵn và 8 dưỡng chất'
     },
     {
       id: 3,
-      name: 'Thành viên 03',
-      mssv: '2500XXXX',
-      role: 'Chuyên viên SEO Sàn & Tối ưu Listing',
-      tasks: 'Nghiên cứu bộ 15 từ khóa SEO sàn, tối ưu tiêu đề & bộ 5 ảnh chuẩn Mall'
+      name: 'Nguyễn Lưu Thanh Trúc',
+      mssv: '23000044',
+      role: 'Phần 3 · Thị trường & Khách hàng',
+      tasks: 'Tổng quan thị trường sữa Việt Nam, xu hướng mua online, chân dung khách hàng & 5 yếu tố quyết định'
     },
     {
       id: 4,
-      name: 'Thành viên 04',
-      mssv: '2500XXXX',
-      role: 'Chuyên viên Giá, Khuyến mãi & Logistics',
-      tasks: 'Xây dựng ma trận giá SKU, lịch Voucher/Flash Sale & quy chuẩn đóng gói FMCG'
+      name: 'Nguyễn Trọng Hoàng',
+      mssv: '23002303',
+      role: 'Phần 4 · Đối thủ & SWOT',
+      tasks: 'So sánh PediaSure, Dielac Grow Plus 2+, đối thủ thứ cấp và ma trận SWOT'
     },
     {
       id: 5,
-      name: 'Thành viên 05',
-      mssv: '2500XXXX',
-      role: 'Sáng tạo Nội dung Đa kênh',
-      tasks: 'Viết kịch bản Video 45s, thiết kế Poster, bài Facebook/TikTok & Zalo OA'
+      name: 'Nguyễn Đình Khoa',
+      mssv: '23001379',
+      role: 'Phần 5 · Từ khóa & SEO sản phẩm',
+      tasks: 'Công thức đặt tên chuẩn SEO Shopee, 5 nguyên tắc viết tiêu đề và ví dụ tối ưu'
     },
     {
       id: 6,
-      name: 'Thành viên 06',
-      mssv: '2500XXXX',
-      role: 'Quản trị Rủi ro & Dự báo Tài chính',
-      tasks: 'Lập lộ trình 3 tháng, giả lập ROAS/ngân sách, đạo đức tiếp thị & tài liệu'
+      name: 'Nguyễn Quốc Duy',
+      mssv: '23002304',
+      role: 'Phần 6 · Giá, KM & Vận chuyển',
+      tasks: 'So sánh giá 4 kênh, chiến lược giá cạnh tranh, voucher/combo, FEFO & chống giả'
+    },
+    {
+      id: 7,
+      name: 'Nguyễn Hoàng Hải',
+      mssv: '23002296',
+      role: 'Phần 7 · Kế hoạch bán hàng 3 sàn',
+      tasks: 'Mở gian hàng Shopee/Lazada/TikTok Shop, quản lý đơn hàng, CSKH và tăng chuyển đổi'
+    },
+    {
+      id: 8,
+      name: 'Huỳnh Nghĩa Hiếu',
+      mssv: '23002410',
+      role: 'Phần 8 · Kế hoạch 3 tháng & Ngân sách',
+      tasks: 'Lộ trình 420 lon, dự toán doanh thu 159,18 Tr, ngân sách 29,6 Tr và lợi nhuận ròng 5,68 Tr'
+    },
+    {
+      id: 9,
+      name: 'Nguyễn Lê Yến Trang',
+      mssv: '23000023',
+      role: 'Phần 9 · Rủi ro, Tổng kết & Tham khảo',
+      tasks: 'Bảng 5 rủi ro & phương án kiểm soát, tổng kết kế hoạch theo Phần 8 và tài liệu tham khảo'
     }
   ]
 };
@@ -66,171 +84,438 @@ export const DEFAULT_GROUP_INFO = {
 export const HERO_KPIS = [
   {
     id: 'revenue',
-    label: 'Mục tiêu doanh thu 3 tháng',
-    target: 1.85,
+    label: 'Doanh thu mục tiêu 3 tháng',
+    target: 159.18,
     decimals: 2,
-    suffix: ' Tỷ VNĐ',
-    sublabel: 'Tổng quy mô 3 sàn TMĐT (1.850 Tr)',
+    suffix: ' Tr',
+    sublabel: 'Dự toán quy mô shop · 420 lon × 379.000đ',
     accent: 'red'
   },
   {
     id: 'orders',
-    label: 'Tổng đơn hàng dự kiến',
-    target: 3850,
+    label: 'Tổng sản lượng bán dự kiến',
+    target: 420,
     decimals: 0,
-    suffix: '+ đơn',
-    sublabel: 'Kế hoạch chi tiết: 3.854 đơn • AOV 480K',
+    suffix: ' lon',
+    sublabel: 'T1: 80 · T2: 140 · T3: 200 lon (850g/900g)',
     accent: 'navy'
   },
   {
-    id: 'roas',
-    label: 'ROAS mục tiêu toàn chiến dịch',
-    target: 4.2,
+    id: 'budget',
+    label: 'Ngân sách vận hành & MKT',
+    target: 29.6,
     decimals: 1,
-    suffix: 'x',
-    sublabel: 'Ngân sách Marketing 440 Tr (23,8% DT)',
+    suffix: ' Tr',
+    sublabel: 'Ads & truyền thông 17 Tr · Phí/VC/ĐG 12,6 Tr',
     accent: 'gold'
   },
   {
-    id: 'repeat',
-    label: 'Tỷ lệ mua lại sau 25 ngày',
-    target: 28,
-    decimals: 0,
-    suffix: '%',
-    sublabel: 'Chu kỳ hết 1 thùng 48 hộp + Zalo OA',
+    id: 'profit',
+    label: 'Lợi nhuận ròng ước tính',
+    target: 5.68,
+    decimals: 2,
+    suffix: ' Tr',
+    sublabel: 'Biên gộp 22,2% · Biên ròng 3,6% DT',
     accent: 'emerald'
   }
 ];
 
+/* PHẦN 1 – NGUYỄN ĐĂNG KHÔI: Tổng quan đề tài */
+export const PROJECT_OVERVIEW_TABS = [
+  {
+    id: 'reason',
+    tabLabel: 'Lý do chọn sản phẩm',
+    title: 'Vì sao chọn sữa Nutifood GrowPLUS+ Đỏ?',
+    summary:
+      'Dòng sản phẩm dinh dưỡng quen thuộc, khách hàng mục tiêu rõ ràng và giàu tiềm năng tiếp cận trên các sàn TMĐT Việt Nam.',
+    items: [
+      {
+        heading: 'Sản phẩm quen thuộc & đúng nhu cầu',
+        detail:
+          'GrowPLUS+ Đỏ của NutiFood được nhiều phụ huynh Việt quan tâm khi tìm giải pháp dinh dưỡng cho trẻ suy dinh dưỡng, thấp còi.'
+      },
+      {
+        heading: 'Thị trường cạnh tranh sôi động',
+        detail:
+          'Phân khúc sữa dinh dưỡng trẻ em có mức cạnh tranh cao, tạo điều kiện phân tích thực tế về giá bán, bao bì và chiến lược quảng bá.'
+      },
+      {
+        heading: 'Phù hợp kinh doanh trên sàn TMĐT',
+        detail:
+          'Người mua dễ tìm kiếm thông tin, so sánh giá, xem đánh giá và đặt mua trực tuyến qua Shopee, Lazada và TikTok Shop.'
+      },
+      {
+        heading: 'Vận dụng kiến thức thực tiễn',
+        detail:
+          'Kết hợp nghiên cứu thị trường, marketing số và quản trị vận hành sàn để đề xuất kế hoạch bán hàng khả thi.'
+      }
+    ]
+  },
+  {
+    id: 'purpose',
+    tabLabel: 'Mục đích kế hoạch',
+    title: '6 mục tiêu xây dựng kế hoạch bán hàng',
+    summary:
+      'Xác định hướng kinh doanh tinh gọn, tiếp cận đúng phụ huynh mục tiêu và đảm bảo hiệu quả kinh tế trên sàn TMĐT.',
+    items: [
+      {
+        heading: 'Nghiên cứu thị trường',
+        detail: 'Tìm hiểu nhu cầu sữa dinh dưỡng, xu hướng mua trực tuyến và mức độ quan tâm đối với GrowPLUS+ Đỏ.'
+      },
+      {
+        heading: 'Xác định khách hàng mục tiêu',
+        detail: 'Tập trung vào phụ huynh có con nhỏ: nhu cầu, khả năng chi trả và yếu tố ảnh hưởng quyết định mua.'
+      },
+      {
+        heading: 'Chiến lược bán hàng',
+        detail: 'Lựa chọn Shopee, Lazada và TikTok Shop; xây dựng giá bán, ưu đãi và chính sách chăm sóc khách hàng.'
+      },
+      {
+        heading: 'Chiến lược marketing',
+        detail: 'Đề xuất hoạt động quảng cáo, video/nội dung giới thiệu sản phẩm và chương trình khuyến mãi kéo đơn.'
+      },
+      {
+        heading: 'Dự toán hiệu quả kinh doanh',
+        detail: 'Xác định chi phí vốn, vận hành, doanh thu và lợi nhuận dự kiến để đánh giá tính khả thi tài chính.'
+      },
+      {
+        heading: 'Nâng cao khả năng cạnh tranh',
+        detail: 'Tạo khác biệt về đóng gói, tư vấn và date mới để xây dựng uy tín và tệp khách mua lặp lại.'
+      }
+    ]
+  },
+  {
+    id: 'scope',
+    tabLabel: 'Phạm vi nghiên cứu',
+    title: '5 giới hạn phạm vi nghiên cứu đề tài',
+    summary:
+      'Khoanh vùng rõ thị trường, sản phẩm, khách hàng, kênh bán và nội dung để đảm bảo kế hoạch sát thực tế.',
+    items: [
+      {
+        heading: 'Phạm vi thị trường',
+        detail: 'Thị trường Việt Nam, tập trung hoạt động mua sắm trực tuyến trên các sàn TMĐT.'
+      },
+      {
+        heading: 'Phạm vi sản phẩm',
+        detail: 'Sữa dinh dưỡng GrowPLUS+ Đỏ của NutiFood (trọng tâm quy mô shop: lon 850g/900g cho trẻ 1+ tuổi).'
+      },
+      {
+        heading: 'Phạm vi khách hàng',
+        detail: 'Các bậc phụ huynh có con nhỏ và người trực tiếp chăm sóc, mua sữa dinh dưỡng cho trẻ em.'
+      },
+      {
+        heading: 'Phạm vi kênh bán hàng',
+        detail: 'Shopee, TikTok Shop (2 kênh chủ lực) và Lazada (kênh mở rộng).'
+      },
+      {
+        heading: 'Phạm vi nội dung',
+        detail: 'Nhu cầu thị trường, khách hàng, đối thủ, giá bán, SEO, quảng cáo, khuyến mãi và dự toán 3 tháng.'
+      }
+    ]
+  },
+  {
+    id: 'methods',
+    tabLabel: 'Phương pháp nghiên cứu',
+    title: '5 phương pháp thu thập & phân tích dữ liệu',
+    summary:
+      'Kết hợp dữ liệu thứ cấp đáng tin cậy với quan sát thực tế các gian hàng để tạo cơ sở cho kế hoạch.',
+    items: [
+      {
+        heading: 'Thu thập thông tin thứ cấp',
+        detail: 'Tổng hợp từ website NutiFood, báo cáo thị trường (Metric VN, NielsenIQ) và dữ liệu trên Shopee, Lazada, TikTok Shop.'
+      },
+      {
+        heading: 'Khảo sát thị trường & khách hàng',
+        detail: 'Tìm hiểu nhu cầu, mức giá phù hợp, tần suất mua và tiêu chí lựa chọn sữa của phụ huynh có con nhỏ.'
+      },
+      {
+        heading: 'Phân tích đối thủ cạnh tranh',
+        detail: 'So sánh giá bán, hình ảnh, quảng cáo, ưu đãi, chính sách giao hàng và đánh giá của các sản phẩm cùng phân khúc.'
+      },
+      {
+        heading: 'Quan sát thực tế trên sàn',
+        detail: 'Theo dõi cách gian hàng trình bày sản phẩm, phản hồi bình luận, tư vấn chat và triển khai khuyến mãi.'
+      },
+      {
+        heading: 'Tổng hợp & phân tích dữ liệu',
+        detail: 'Phân loại, đối chiếu số liệu để xác định mục tiêu, chọn kênh và lập bảng dự toán chi phí – doanh thu – lợi nhuận.'
+      }
+    ]
+  }
+];
+
+/* PHẦN 2 – HUỲNH VŨ UYÊN THY: Giới thiệu thương hiệu & sản phẩm */
+export const BRAND_PROFILE = {
+  companyName: 'Công ty Cổ phần Thực phẩm Dinh dưỡng NutiFood',
+  foundedDate: '29/03/2000',
+  productName: 'NutiFood GrowPLUS+ Suy Dinh Dưỡng (Màu Đỏ)',
+  targetGroup: 'Trẻ suy dinh dưỡng, thấp còi (trọng tâm truyền thông: trẻ trên 1 tuổi / 1–10 tuổi)',
+  distinctionNote:
+    'Cần phân biệt rõ GrowPLUS+ Đỏ (dành cho trẻ suy dinh dưỡng, thấp còi) với các dòng màu khác như Vàng (sữa non đề kháng), Xanh (tăng cân khỏe mạnh) hay trắng/A2 (tiêu hóa êm dịu).',
+  milestones: [
+    { year: '2000', label: 'Chính thức thành lập ngày 29/03/2000 tại Việt Nam.' },
+    { year: 'Mở rộng', label: 'Phát triển danh mục đa dạng sữa và thực phẩm dinh dưỡng.' },
+    { year: 'Đầu tư', label: 'Xây dựng nhà máy, công nghệ hiện đại và nghiên cứu dinh dưỡng.' },
+    { year: 'Hiện nay', label: 'Hệ thống phân phối trong nước & quốc tế, nổi bật với GrowPLUS+.' }
+  ]
+};
+
+export const PRODUCT_FORMATS_COMPARE = [
+  {
+    type: 'Sữa bột (Lon thiếc)',
+    badge: 'SKU chủ lực quy mô shop',
+    isPrimary: true,
+    form: 'Dạng bột, cần pha với nước ấm đúng hướng dẫn.',
+    packaging: 'Lon thiếc màu đỏ chủ đạo, có nắp đậy kín, in rõ logo NutiFood, công thức FDI và độ tuổi.',
+    sizes: '350g, 400g, 850g, 900g, 1,5kg (kế hoạch shop tập trung 850g & 900g).',
+    usage: 'Phù hợp cho bé uống đều đặn tại nhà, tối ưu chi phí mỗi ly sữa.'
+  },
+  {
+    type: 'Sữa pha sẵn (Hộp giấy)',
+    badge: 'Bán kèm / mở rộng',
+    isPrimary: false,
+    form: 'Dạng lỏng, uống trực tiếp không cần pha chế.',
+    packaging: 'Hộp giấy nhỏ gọn màu đỏ đặc trưng, có ống hút đi kèm tiện lợi.',
+    sizes: 'Dung tích phổ biến: 110ml và 180ml (lốc 4 hộp hoặc thùng 48 hộp).',
+    usage: 'Thuận tiện cho bé mang đi học, đi chơi hoặc bổ sung bữa phụ nhanh.'
+  }
+];
+
+export const NUTRITION_TABLE = [
+  { nutrient: 'MCT', benefit: 'Bổ sung năng lượng nhanh, dễ hấp thu cho trẻ nhẹ cân' },
+  { nutrient: 'DHA', benefit: 'Hỗ trợ phát triển não bộ và thị giác' },
+  { nutrient: 'Canxi, Vitamin D3', benefit: 'Hỗ trợ phát triển hệ xương chắc khỏe và chiều cao' },
+  { nutrient: 'Sắt', benefit: 'Hỗ trợ tạo hồng cầu và phát triển thể chất' },
+  { nutrient: 'Kẽm', benefit: 'Hỗ trợ tăng trưởng, ăn ngon miệng và tăng miễn dịch' },
+  { nutrient: 'FOS, Inulin', benefit: 'Chất xơ hòa tan hỗ trợ tiêu hóa và giảm táo bón' },
+  { nutrient: "2'-FL HMO", benefit: 'Hỗ trợ sức khỏe đường ruột và sức đề kháng' },
+  { nutrient: 'Lysin', benefit: 'Góp phần hỗ trợ hấp thu và tăng trưởng' }
+];
+
+/* PHẦN 3 – NGUYỄN LƯU THANH TRÚC: Thị trường sữa VN & xu hướng mua online */
 export const BRAND_PILLARS = [
   {
-    title: 'Viện Nghiên Cứu Dinh Dưỡng Nutifood Thụy Điển (NNRIS)',
-    badge: 'Chuẩn khoa học Châu Âu',
+    title: 'Thị trường sữa 133.000 tỷ & TMĐT tăng trưởng +63%',
+    badge: 'Dữ liệu Metric VN',
     description:
-      'Quy tụ hơn 50 chuyên gia dinh dưỡng hàng đầu Châu Âu và Việt Nam, nghiên cứu công thức chuyên biệt cho thể trạng trẻ em Việt.'
+      'Toàn ngành sữa Việt Nam đạt ~133.000 tỷ đồng (năm 2025), riêng sữa công thức trên sàn TMĐT đạt gần 7.000 tỷ/12 tháng (+63%). Mức tiêu thụ 27–29 lít/người/năm vẫn thấp hơn Thái Lan (35 lít) và Singapore (45 lít) nên dư địa còn rất lớn.'
   },
   {
-    title: 'Công thức FDI độc quyền: Đề kháng khỏe – Tiêu hóa tốt',
-    badge: 'Nền tảng hấp thu vượt trội',
+    title: 'Xu hướng "Shop Mall hóa" & hành vi AISAS',
+    badge: '84,7% doanh thu sữa nước',
     description:
-      'Bộ đôi HMO (2\'-FL) kết hợp FOS/Inulin cùng Kẽm, Vitamin A-C-E giúp củng cố miễn dịch đường ruột và tăng cân đều đặn.'
+      'Hơn 73% giao dịch online thực hiện qua điện thoại; trên Shopee, nhóm gian hàng Mall chiếm tới 84,7% doanh thu ngành sữa nước. Phụ huynh mua sữa theo mô hình AISAS: tiếp cận qua video ngắn, tìm kiếm thành phần/review rồi mới chốt đơn.'
   },
   {
-    title: 'Vị thế #1 Sữa bột pha sẵn trẻ em tại Việt Nam',
-    badge: 'Chứng nhận NielsenIQ',
+    title: '4 xu hướng tiêu dùng dẫn dắt ngành hàng',
+    badge: 'Động lực tăng trưởng',
     description:
-      'Thừa hưởng độ nhận diện thương hiệu hơn 10 năm dẫn đầu phân khúc trẻ suy dinh dưỡng thấp còi, tạo niềm tin tuyệt đối trên Gian hàng Mall.'
+      'Cao cấp hóa chuyên biệt (+77% phân khúc > 900K), tiện lợi hóa sữa pha sẵn (+130%), mua theo combo tối ưu phí ship (+78%) và cá nhân hóa chăm sóc hậu mãi định kỳ qua Live Chat/Zalo OA.'
+  }
+];
+
+export const TOP_DAIRY_GROUPS = [
+  {
+    group: 'Abbott (Ensure, PediaSure, Similac)',
+    positioning: 'Cao cấp, dinh dưỡng chuyên biệt & tăng trưởng',
+    edge: 'Dẫn đầu thị phần sữa công thức VN, uy tín toàn cầu, giá TB cao'
+  },
+  {
+    group: 'Vinamilk (Optimum Gold, Dielac, YokoGold)',
+    positioning: 'Đa dạng từ đại chúng đến cao cấp',
+    edge: 'Phủ sóng toàn quốc, sản lượng cao trên TMĐT, tự chủ nguyên liệu'
+  },
+  {
+    group: 'FrieslandCampina (Friso, Dutch Lady)',
+    positioning: 'Đại chúng và trung – cao cấp cho trẻ em',
+    edge: 'Tiêu chuẩn châu Âu, mạnh về tiêu hóa và miễn dịch'
+  },
+  {
+    group: 'Nestlé (NAN, Lactogen, Cerelac)',
+    positioning: 'Đại chúng đến cao cấp',
+    edge: 'Thế mạnh đạm Optipro, sữa mát nhập khẩu'
+  },
+  {
+    group: 'NutiFood (GrowPLUS+)',
+    positioning: 'Dinh dưỡng nhi khoa nội địa, đặc trị suy dinh dưỡng',
+    edge: 'Nghiên cứu riêng cho thể trạng trẻ Việt, tăng trưởng mạnh online',
+    isHero: true
   }
 ];
 
 export const TARGET_PERSONA = {
-  name: 'Mẹ Bỉm Hiện Đại (24 – 38 tuổi)',
-  locations: 'TP.HCM, Hà Nội, Đà Nẵng, Cần Thơ & đô thị vệ tinh',
-  income: 'Thu nhập hộ gia đình trung bình – khá (15 – 35 triệu/tháng)',
-  childAge: 'Có con nhỏ từ 1 – 6 tuổi (giai đoạn vàng tăng cân & đi nhà trẻ)',
+  name: 'Cha mẹ trẻ & Người chăm sóc trẻ (25 – 38 tuổi)',
+  locations: 'TP.HCM, Hà Nội, Đà Nẵng, Cần Thơ, Bình Dương & đô thị',
+  income: 'Hộ gia đình trung bình khá (12 – 30 triệu/tháng · chi 15–25% cho sữa)',
+  childAge: 'Con nhỏ 1 – 6 tuổi (tần suất mua lặp lại 1–2 lần/tháng)',
+  demographicsBreakdown: [
+    {
+      group: 'Độ tuổi',
+      segments: [
+        { label: '25 – 35 tuổi (Cốt lõi)', share: '65% – 70%', note: 'Millennials & Gen Z thành thạo app TMĐT, mua hàng tuần.' },
+        { label: '36 – 45 tuổi (Mở rộng)', share: '20% – 25%', note: 'Ưu tiên ổn định, ít đổi sữa khi con uống hợp.' },
+        { label: 'Trên 45 tuổi', share: '< 10%', note: 'Ông bà/người chăm trẻ, thường nhờ con cái đặt hộ.' }
+      ]
+    },
+    {
+      group: 'Nghề nghiệp',
+      segments: [
+        { label: 'Văn phòng / công chức / giáo viên', share: '50% – 55%', note: 'Thu nhập ổn định, đặt hàng giờ trưa hoặc buổi tối.' },
+        { label: 'Kinh doanh tự do / Freelancer', share: '25% – 30%', note: 'Thời gian linh hoạt, hay xem livestream săn mã.' },
+        { label: 'Nội trợ / nghỉ thai sản', share: '15% – 20%', note: 'Nghiên cứu kỹ bảng thành phần & hội nhóm review.' }
+      ]
+    },
+    {
+      group: 'Thu nhập hộ gia đình',
+      segments: [
+        { label: 'Trung bình khá (12 – 25 Tr)', share: '55% – 60%', note: 'Cân nhắc giá/chất lượng, chuộng combo & freeship.' },
+        { label: 'Thu nhập cao (> 25 Tr)', share: '25% – 30%', note: 'Ít nhạy cảm giá, sẵn sàng mua dòng chuyên biệt.' },
+        { label: 'Trung bình (< 12 Tr)', share: '10% – 15%', note: 'Ưu tiên thương hiệu nội địa uy tín, săn sale ngày đôi.' }
+      ]
+    }
+  ],
   painPoints: [
-    'Lo lắng con biếng ăn, chậm tăng cân, hay ốm vặt khi thời tiết thay đổi hoặc đi học.',
-    'Sợ mua phải sữa giả, hàng cận date hoặc thùng sữa bị móp méo khi đặt online.',
-    'Cần sữa pha sẵn 110ml/180ml tiện lợi để bé mang đi học hoặc uống dặm ban đêm.'
+    'Lo sợ mua nhầm sữa giả, hàng cận date hoặc bảo quản kém ảnh hưởng sức khỏe của bé.',
+    'Lo ngại sữa không hợp cơ địa gây rối loạn tiêu hóa, táo bón hoặc bé không hợp vị.',
+    'Ngại phí vận chuyển cao do lon sữa/thùng sữa nặng và rủi ro móp méo khi giao hàng xa.'
   ],
   shoppingBehaviors: [
-    'Săn deal theo thùng vào Ngày Đôi (8.8, 9.9, 10.10) và khung giờ Flash Sale 12h – 20h.',
-    'Tham khảo kỹ đánh giá 5 sao, video review KOC mẹ bỉm và bác sĩ nhi khoa trên TikTok.',
-    'Ưu tiên tuyệt đối Shopee Mall, Lazada Mall, TikTok Shop Mall có Freeship & Hỏa tốc 2H.'
+    'Nữ giới (mẹ) chiếm 75–85% quyết định chọn sữa; nam giới (bố) chiếm 15–25% đặt lại hoặc thanh toán.',
+    'Kiểm tra kỹ đánh giá ≥ 4,8★, bình luận kèm ảnh/video thật và lời khuyên từ bác sĩ/KOC trước khi chốt.',
+    'Chuộng mua combo 2–3 lon vào Ngày Đôi (9/9, 10/10, 11/11, 12/12) hoặc ngày lương về 15 & 25.'
+  ],
+  expectations: [
+    'Cam kết 100% chính hãng, hóa đơn & nguồn gốc rõ ràng, hạn sử dụng xa.',
+    'Tư vấn nhanh tình trạng thể chất của bé (tăng cân, chiều cao, tiêu hóa) qua Live Chat/Zalo.',
+    'Giá minh bạch kèm voucher/freeship, đóng gói chống sốc kỹ và đổi trả linh hoạt khi lỗi vận chuyển.'
   ]
 };
 
-export const COMPETITORS = [
+export const PURCHASE_FACTORS = [
   {
-    brand: 'Nutifood GrowPLUS+ Đỏ',
-    isHero: true,
-    priceSegment: 'Trung cấp – Phổ thông (389K – 635K/thùng hoặc lon)',
-    coreStrength: 'Công thức FDI Thụy Điển (NNRIS), chuyên biệt tăng cân & đề kháng, dẫn đầu sữa pha sẵn 110ml/180ml.',
-    ecommerceChannel: 'Shopee Mall, TikTok Shop, Lazada Mall (phủ mạnh combo theo thùng)',
-    competitiveEdge: 'Thế mạnh sản phẩm chủ lực quốc dân + giá dễ tiếp cận khi mua thùng'
+    factor: 'Nguồn gốc xuất xứ',
+    role: 'Điều kiện cần (Lọc gian hàng)',
+    impact: 'Rất cao',
+    criteria: 'Nhãn Mall/chính hãng, hóa đơn VAT, cam kết hoàn tiền và hạn sử dụng (date) mới.'
   },
   {
-    brand: 'Vinamilk Dielac Grow Plus',
-    isHero: false,
-    priceSegment: 'Phổ thông (310K – 490K)',
-    coreStrength: 'Mạng lưới phân phối rộng, thương hiệu lâu đời, giá thành cạnh tranh ở phân khúc bình dân.',
-    ecommerceChannel: 'Shopee Mall & Gian hàng Giấc Mơ Sữa Việt',
-    competitiveEdge: 'Nutifood vượt trội hơn ở định vị Viện NNRIS Thụy Điển & bộ đôi dưỡng chất FDI'
+    factor: 'Thành phần dinh dưỡng',
+    role: 'Đáp ứng nhu cầu thể chất của trẻ',
+    impact: 'Rất cao',
+    criteria: 'Công thức mát, hỗ trợ tiêu hóa (HMO, FOS), tăng cân/chiều cao và hàm lượng rõ ràng.'
   },
   {
-    brand: 'Abbott PediaSure',
-    isHero: false,
-    priceSegment: 'Cao cấp (620K – 950K+)',
-    coreStrength: 'Thương hiệu Mỹ uy tín, công thức cao năng lượng cho trẻ biếng ăn, độ phủ quảng cáo lớn.',
-    ecommerceChannel: 'Shopee Mall, Lazada Mall, chuỗi Mẹ & Bé trực tuyến',
-    competitiveEdge: 'Nutifood tiết kiệm hơn ~35–40% chi phí/thùng, phù hợp mua lặp lại hàng tháng'
+    factor: 'Thương hiệu',
+    role: 'Bảo chứng uy tín & an toàn',
+    impact: 'Cao',
+    criteria: 'Thương hiệu lớn có chứng nhận khoa học, được chuyên gia/bác sĩ khuyên dùng.'
   },
   {
-    brand: 'Friso Gold',
-    isHero: false,
-    priceSegment: 'Cận cao cấp – Cao cấp (520K – 820K)',
-    coreStrength: 'Đạm mềm tự nhiên từ Hà Lan giúp tiêu hóa êm, hạn chế táo bón, bao bì nắp thông minh.',
-    ecommerceChannel: 'Lazada Mall & Shopee Mall',
-    competitiveEdge: 'Nutifood đa dạng quy cách pha sẵn 110ml/180ml tiện lợi hơn trên TikTok Shop'
+    factor: 'Đánh giá (Review / KOC)',
+    role: 'Xác thực chất lượng thực tế',
+    impact: 'Cao',
+    criteria: 'Điểm shop ≥ 4,8★, nhiều bình luận kèm ảnh/video thật về độ tan, vị và đóng gói.'
   },
   {
-    brand: 'VitaDairy ColosBaby',
-    isHero: false,
-    priceSegment: 'Cận cao cấp (480K – 690K)',
-    coreStrength: 'Sữa non ColosIgG 24h nhập khẩu Mỹ tập trung miễn dịch, hoa hồng Affiliate cao cho KOC.',
-    ecommerceChannel: 'TikTok Shop & Shopee Mall',
-    competitiveEdge: 'Nutifood có thị phần sữa pha sẵn #1 (NielsenIQ) và giải quyết đồng thời Tăng cân + Đề kháng'
+    factor: 'Giá & Khuyến mãi',
+    role: 'Đòn bẩy chốt đơn & mua lặp lại',
+    impact: 'Trung bình – Cao',
+    criteria: 'Giá hợp lý sau áp voucher, hỗ trợ freeship đơn nặng, combo tiết kiệm & quà tặng.'
   }
 ];
+
+/* PHẦN 4 – NGUYỄN TRỌNG HOÀNG: Đối thủ cạnh tranh & SWOT */
+export const COMPETITORS = [
+  {
+    brand: 'GrowPLUS+ Đỏ (Nutifood)',
+    isHero: true,
+    origin: 'Việt Nam · Công thức FDI (bằng sáng chế USPTO)',
+    usp: 'Hỗ trợ tăng cân, đề kháng và tiêu hóa cho trẻ suy dinh dưỡng, thấp còi (1–10 tuổi).',
+    priceRef: '~375.000đ (giá gốc 395.000đ · lon 850g tại Long Châu)',
+    packaging: 'Lon 850g, 900g, 1,5kg, 1,65kg; có bản pha sẵn 110ml & 180ml.',
+    channels: 'Nhà thuốc chuỗi (Long Châu), Lazada, Shopee, TikTok Shop, cửa hàng chính hãng.'
+  },
+  {
+    brand: 'PediaSure (Abbott)',
+    isHero: false,
+    origin: 'Thương hiệu Mỹ · Có bản Úc & bản nội địa Mỹ',
+    usp: 'Nhấn mạnh nghiên cứu lâm sàng về tăng trưởng cho trẻ 1–10 tuổi biếng ăn, còi xương.',
+    priceRef: '~825.000đ (lon 850g bản Úc)',
+    packaging: 'Lon 400g và 850g.',
+    channels: 'Long Châu, Lazada, Chiaki, Bách hóa Xanh.'
+  },
+  {
+    brand: 'Dielac Grow Plus 2+ (Vinamilk)',
+    isHero: false,
+    origin: 'Việt Nam · Sữa non 24h, lợi khuẩn BB-12',
+    usp: 'Nhấn mạnh đáp ứng 100% nhu cầu canxi với 2 ly/ngày cho trẻ 2–10 tuổi thấp còi.',
+    priceRef: 'Tham khảo ~714.200đ sau giảm 19% (gốc 892.700đ)*',
+    packaging: 'Lon 850g, 1,4kg; có bản pha sẵn 110ml và 180ml.',
+    channels: 'Website Vinamilk (giao 2h), Chiaki, Lazada, hệ thống bán lẻ.'
+  }
+];
+
+export const SECONDARY_COMPETITORS = [
+  'Nutren Junior (Nestlé)',
+  'Dutch Lady Complete',
+  'Anillac Grow A+'
+];
+
+export const COMPETITOR_NOTE =
+  'Lưu ý: Giá tham khảo lon ~850g được khảo sát từ các kênh bán lẻ trực tuyến (thay đổi theo đợt khuyến mãi và biến thể nhập khẩu). *Mức giá Dielac Grow Plus 2+ cần đối chiếu lại quy cách lon/combo và nhãn chính thức của hãng trước khi thuyết trình.';
 
 export const SWOT_DATA = [
   {
     key: 'S',
     title: 'Điểm mạnh (Strengths)',
-    subtitle: 'Nội lực thương hiệu & sản phẩm',
+    subtitle: 'Nội lực thương hiệu & bằng sáng chế',
     color: 'emerald',
     items: [
-      'Thương hiệu số 1 phân khúc sữa bột pha sẵn trẻ em tại Việt Nam theo NielsenIQ.',
-      'Công thức FDI độc quyền từ Viện NNRIS Thụy Điển giải quyết đúng 2 nỗi đau lớn nhất: Tăng cân & Đề kháng.',
-      'Hệ sinh thái SKU đa dạng từ Lốc 4 hộp dùng thử đến Thùng 48 hộp và Lon 850g/900g giúp tối ưu phễu AOV.',
-      'Biên độ nhận diện tự nhiên cao giúp giảm CPC quảng cáo tìm kiếm thương hiệu trên sàn.'
+      'Nutifood GrowPLUS+ liên tục giữ top đầu thị phần doanh thu sữa bột & pha sẵn trẻ em 2019–2024 (NielsenIQ).',
+      'Công thức FDI độc quyền được Cơ quan Sáng chế & Nhãn hiệu Hoa Kỳ (USPTO) cấp bằng sáng chế.',
+      'Giá bán mềm hơn nhiều so với PediaSure (~375K–379K so với ~825K/lon 850g), dễ tiếp cận hộ gia đình Việt.',
+      'Dải sản phẩm rộng (Đỏ, Vàng, Sữa non, A2, pha sẵn) và phủ tốt tại nhà thuốc lẫn sàn TMĐT.'
     ]
   },
   {
     key: 'W',
     title: 'Điểm yếu (Weaknesses)',
-    subtitle: 'Hạn chế vận hành đặc thù FMCG',
+    subtitle: 'Giới hạn phân khúc & nhận thức',
     color: 'amber',
     items: [
-      'Sản phẩm dạng thùng 48 hộp nặng (5,5 – 9 kg) dẫn đến phí vận chuyển cao và rủi ro móp hộp nếu đóng gói sơ sài.',
-      'Nhiều đại lý nhỏ lẻ bán phá giá trên sàn thường làm khách hàng phân vân nếu gian hàng Mall không làm nổi bật ưu đãi.',
-      'Tệp sản phẩm sữa trẻ em bị siết chặt nội dung quảng cáo theo quy định pháp lý, khó chạy thông điệp phóng đại.'
+      'Tệp khách hàng đặc thù tương đối hẹp: tập trung trẻ suy dinh dưỡng, thấp còi.',
+      'Là thực phẩm dinh dưỡng bổ sung, không thay thế thuốc; hiệu quả tăng cân phụ thuộc cơ địa từng bé.',
+      'Nhận thức "chuyên sâu y khoa" theo nhận định nhóm còn yếu hơn thương hiệu ngoại Abbott (cần kiểm chứng thêm bằng khảo sát).',
+      'Phụ thuộc đáng kể vào uy tín tổng thể của thương hiệu mẹ NutiFood.'
     ]
   },
   {
     key: 'O',
     title: 'Cơ hội (Opportunities)',
-    subtitle: 'Động lực tăng trưởng TMĐT',
+    subtitle: 'Động lực mở rộng thị trường & kênh số',
     color: 'blue',
     items: [
-      'Ngành hàng Mẹ & Bé dẫn đầu tốc độ tăng trưởng chi tiêu lặp lại trên Shopee và TikTok Shop tại Việt Nam.',
-      'Xu hướng Shoppertainment & Livestream bác sĩ nhi khoa/Hot Mom giúp chốt đơn Combo 2 thùng cực nhanh.',
-      'Zalo OA & ZNS cho phép tự động nhắc tái mua sau 25 ngày (khớp đúng chu kỳ bé uống hết 1 thùng 48 hộp).'
+      'Bằng sáng chế FDI tại Mỹ tạo câu chuyện truyền thông uy tín trong các hội nhóm mẹ và bé.',
+      'Dòng A2 GrowPLUS+ mới giúp mở rộng tệp khách quan tâm tiêu hóa êm dịu & đề kháng.',
+      'Chuỗi nhà thuốc và các sàn TMĐT (Shopee, TikTok Shop) đang tăng trưởng tốc độ cao.',
+      'NutiFood đẩy mạnh mở rộng thị trường sang Mỹ và khu vực, nâng tầm hình ảnh thương hiệu.'
     ]
   },
   {
     key: 'T',
     title: 'Thách thức (Threats)',
-    subtitle: 'Rủi ro cạnh tranh & chính sách sàn',
+    subtitle: 'Sức ép cạnh tranh & biên lợi nhuận sàn',
     color: 'rose',
     items: [
-      'Chiết khấu và phí sàn Shopee, TikTok Shop có xu hướng tăng theo quý, bào mòn biên lợi nhuận nếu thiếu kiểm soát voucher.',
-      'Đối thủ nội địa và ngoại nhập (VitaDairy, Vinamilk, Abbott) cạnh tranh gay gắt trong các ngày Mega Sale.',
-      'Rủi ro hàng giả, hàng cận date trà trộn ảnh hưởng uy tín nếu không truyền thông rõ tem kiểm định chính hãng.'
+      'Abbott PediaSure có thương hiệu quốc tế lâu đời cùng nhiều dữ liệu nghiên cứu lâm sàng.',
+      'Vinamilk Dielac Grow Plus sở hữu lợi thế kênh phân phối dày đặc và ngân sách quảng bá lớn.',
+      'Nhóm thứ cấp (Nutren Junior, Dutch Lady Complete, Anillac Grow A+) liên tục giành thị phần online.',
+      'Khuyến mãi sâu và phí sàn tăng trên TMĐT làm xói mòn biên lợi nhuận của gian hàng quy mô nhỏ.'
     ]
   }
 ];
 
+/* PHẦN 5 – NGUYỄN ĐÌNH KHOA: Nghiên cứu từ khóa & tối ưu sản phẩm */
 export const KEYWORDS_DATA = [
   {
     id: 1,
@@ -240,193 +525,213 @@ export const KEYWORDS_DATA = [
     platforms: ['Shopee', 'TikTok Shop', 'Lazada'],
     volume: 49500,
     competition: 'Cao',
-    intent: 'Tìm mua trực tiếp thương hiệu',
-    placement: 'Tiêu đề đầu + Shopee Search Ads'
+    intent: 'Tìm mua trực tiếp dòng GrowPLUS+ Đỏ',
+    placement: 'Đầu tiêu đề sản phẩm + Shopee Search Ads'
   },
   {
     id: 2,
-    keyword: 'sữa bột pha sẵn nutifood 110ml',
-    category: 'high-conversion',
-    categoryLabel: 'Chuyển đổi cao',
-    platforms: ['Shopee', 'Lazada'],
-    volume: 18400,
-    competition: 'Trung bình',
-    intent: 'Chốt đơn theo lốc/thùng 110ml',
-    placement: 'Tiêu đề SKU + Mô tả thông số'
-  },
-  {
-    id: 3,
-    keyword: 'sữa tăng cân cho bé 1 tuổi',
+    keyword: 'sữa nutifood đỏ',
     category: 'head',
     categoryLabel: 'Từ khóa chính',
     platforms: ['Shopee', 'TikTok Shop'],
-    volume: 33200,
+    volume: 24800,
     competition: 'Cao',
-    intent: 'Tìm giải pháp dinh dưỡng theo nhu cầu',
-    placement: 'Shopee Discovery Ads + Video Hook'
+    intent: 'Tìm thương hiệu NutiFood dòng đỏ',
+    placement: 'Tiêu đề SEO + Hashtag video TikTok'
   },
   {
-    id: 4,
-    keyword: 'thùng sữa growplus đỏ 180ml chính hãng',
+    id: 3,
+    keyword: 'sữa growplus 900g',
     category: 'high-conversion',
     categoryLabel: 'Chuyển đổi cao',
     platforms: ['Shopee', 'Lazada'],
-    volume: 14800,
+    volume: 16200,
     competition: 'Trung bình',
-    intent: 'Mua số lượng lớn tại Gian hàng Mall',
-    placement: 'Tiêu đề Mall + Thẻ cam kết chính hãng'
+    intent: 'Mua lon bột 900g giá tiết kiệm (369K)',
+    placement: 'Tiêu đề SKU lon 900g + Phân loại hàng'
+  },
+  {
+    id: 4,
+    keyword: 'sữa nutifood chính hãng',
+    category: 'high-conversion',
+    categoryLabel: 'Chuyển đổi cao',
+    platforms: ['Shopee', 'Lazada'],
+    volume: 14500,
+    competition: 'Trung bình',
+    intent: 'Ưu tiên shop uy tín, loại trừ hàng giả',
+    placement: 'Tên thương hiệu + Mô tả nguồn gốc/VAT'
   },
   {
     id: 5,
-    keyword: 'sữa cho bé suy dinh dưỡng thấp còi',
-    category: 'long-tail',
-    categoryLabel: 'Từ khóa ngách',
-    platforms: ['Shopee', 'TikTok Shop'],
-    volume: 9600,
-    competition: 'Thấp',
-    intent: 'Khách hàng có nỗi đau rõ rệt, tỷ lệ chốt cao',
-    placement: 'Đoạn đầu mô tả + Hashtag TikTok'
-  },
-  {
-    id: 6,
-    keyword: 'combo sữa growplus tặng quà',
-    category: 'high-conversion',
-    categoryLabel: 'Chuyển đổi cao',
-    platforms: ['TikTok Shop', 'Shopee'],
-    volume: 11200,
-    competition: 'Trung bình',
-    intent: 'Săn ưu đãi quà tặng kèm & ngày đôi',
-    placement: 'Tiêu đề Combo + Ghim giỏ hàng Livestream'
-  },
-  {
-    id: 7,
     keyword: 'sữa grow plus đỏ 850g date mới',
     category: 'high-conversion',
     categoryLabel: 'Chuyển đổi cao',
     platforms: ['Shopee', 'Lazada'],
     volume: 8900,
     competition: 'Thấp',
-    intent: 'Mua sữa bột lon cho bé uống lâu dài',
-    placement: 'Tiêu đề lon 850g + Ảnh cam kết HSD'
+    intent: 'Mua lon 850g yên tâm hạn sử dụng xa',
+    placement: 'Tiêu đề lon 850g + Ảnh cận cảnh NSX/HSD'
+  },
+  {
+    id: 6,
+    keyword: 'sữa cho bé suy dinh dưỡng thấp còi',
+    category: 'long-tail',
+    categoryLabel: 'Từ khóa ngách',
+    platforms: ['Shopee', 'TikTok Shop'],
+    volume: 9600,
+    competition: 'Thấp',
+    intent: 'Phụ huynh có nỗi đau rõ, tỷ lệ chốt cao',
+    placement: 'Đoạn đầu mô tả + Hook video ngắn'
+  },
+  {
+    id: 7,
+    keyword: 'sữa tăng cân cho bé 1 tuổi',
+    category: 'head',
+    categoryLabel: 'Từ khóa chính',
+    platforms: ['Shopee', 'TikTok Shop'],
+    volume: 33200,
+    competition: 'Cao',
+    intent: 'Tìm giải pháp tăng cân theo độ tuổi',
+    placement: 'Shopee Discovery Ads + Script KOC'
   },
   {
     id: 8,
-    keyword: 'nutifood growplus fdi thụy điển',
+    keyword: 'combo 2 lon sữa growplus đỏ',
+    category: 'high-conversion',
+    categoryLabel: 'Chuyển đổi cao',
+    platforms: ['TikTok Shop', 'Shopee'],
+    volume: 11200,
+    competition: 'Trung bình',
+    intent: 'Mua combo tiết kiệm, kèm quà & freeship',
+    placement: 'Tiêu đề Combo + Ghim giỏ hàng Live'
+  },
+  {
+    id: 9,
+    keyword: 'nutifood growplus fdi bằng sáng chế',
     category: 'long-tail',
     categoryLabel: 'Từ khóa ngách',
     platforms: ['TikTok Shop', 'Shopee'],
     volume: 6400,
     competition: 'Thấp',
-    intent: 'Kiểm chứng công thức khoa học trước khi mua',
-    placement: 'Infographic ảnh số 2 + Kịch bản KOC'
-  },
-  {
-    id: 9,
-    keyword: 'thùng 48 hộp sữa grow plus đỏ 110ml',
-    category: 'high-conversion',
-    categoryLabel: 'Chuyển đổi cao',
-    platforms: ['Shopee', 'TikTok Shop'],
-    volume: 22100,
-    competition: 'Cao',
-    intent: 'Mua hàng chủ lực best-seller',
-    placement: 'Từ khóa chính xác Shopee Ads'
+    intent: 'Kiểm chứng cơ sở khoa học trước khi mua',
+    placement: 'Ảnh số 2 Infographic + Kịch bản review'
   },
   {
     id: 10,
-    keyword: 'sữa pha sẵn tăng đề kháng cho bé đi học',
-    category: 'long-tail',
-    categoryLabel: 'Từ khóa ngách',
-    platforms: ['TikTok Shop'],
-    volume: 7300,
-    competition: 'Thấp',
-    intent: 'Tìm sữa tiện lợi mang đến trường mẫu giáo',
-    placement: 'Caption TikTok + Bộ hashtag mẹ bỉm'
-  },
-  {
-    id: 11,
-    keyword: 'sữa nutifood grow plus chính hãng mall',
+    keyword: 'sữa bột growplus đỏ 1+',
     category: 'high-conversion',
     categoryLabel: 'Chuyển đổi cao',
     platforms: ['Shopee', 'Lazada'],
-    volume: 12700,
+    volume: 13800,
     competition: 'Trung bình',
-    intent: 'Loại trừ hàng giả, ưu tiên shop uy tín',
-    placement: 'Tên gian hàng + Tiêu đề sản phẩm'
+    intent: 'Tìm đúng phiên bản cho trẻ trên 1 tuổi',
+    placement: 'Thuộc tính sản phẩm + Tiêu đề phân loại'
   },
   {
-    id: 12,
-    keyword: 'lốc 4 hộp growplus đỏ dùng thử',
-    category: 'long-tail',
-    categoryLabel: 'Từ khóa ngách',
-    platforms: ['Shopee', 'TikTok Shop'],
-    volume: 5400,
-    competition: 'Thấp',
-    intent: 'Khách hàng mới test vị cho bé',
-    placement: 'SKU mồi + Flash Sale 0h/12h'
-  },
-  {
-    id: 13,
+    id: 11,
     keyword: 'sữa grow plus cho bé biếng ăn chậm lớn',
     category: 'long-tail',
     categoryLabel: 'Từ khóa ngách',
     platforms: ['TikTok Shop', 'Shopee'],
     volume: 10800,
     competition: 'Trung bình',
-    intent: 'Tìm giải pháp cải thiện cân nặng cho bé',
-    placement: 'Text mở đầu video review KOC'
+    intent: 'Tìm sữa cải thiện cân nặng cho bé',
+    placement: 'Caption TikTok + Text mở đầu video'
+  },
+  {
+    id: 12,
+    keyword: 'sữa pha sẵn nutifood 110ml 180ml',
+    category: 'high-conversion',
+    categoryLabel: 'Chuyển đổi cao',
+    platforms: ['Shopee', 'Lazada'],
+    volume: 18400,
+    competition: 'Trung bình',
+    intent: 'Mua thêm sữa hộp giấy mang đi học',
+    placement: 'SKU bán kèm + Gợi ý mua chéo'
+  },
+  {
+    id: 13,
+    keyword: 'lốc 4 hộp growplus đỏ dùng thử',
+    category: 'long-tail',
+    categoryLabel: 'Từ khóa ngách',
+    platforms: ['Shopee', 'TikTok Shop'],
+    volume: 5400,
+    competition: 'Thấp',
+    intent: 'Test vị trước khi mua lon hoặc combo',
+    placement: 'SKU mồi kéo khách mới & review đầu tiên'
   },
   {
     id: 14,
-    keyword: 'sữa bột nutifood growplus 900g',
-    category: 'head',
-    categoryLabel: 'Từ khóa chính',
+    keyword: 'sữa bột growplus đỏ 1.5kg',
+    category: 'long-tail',
+    categoryLabel: 'Từ khóa ngách',
     platforms: ['Shopee', 'Lazada'],
-    volume: 16200,
-    competition: 'Cao',
-    intent: 'Tìm kiếm quy cách lon lớn tiết kiệm',
-    placement: 'Tiêu đề SKU lon bột + Lazada Ads'
+    volume: 7300,
+    competition: 'Thấp',
+    intent: 'Gia đình uống thường xuyên chọn lon lớn',
+    placement: 'Mô tả quy cách mở rộng của dòng đỏ'
   },
   {
     id: 15,
-    keyword: 'giao hỏa tốc sữa growplus đỏ hcm',
+    keyword: 'sữa growplus đỏ giao nhanh chống móp',
     category: 'long-tail',
     categoryLabel: 'Từ khóa ngách',
     platforms: ['Shopee'],
     volume: 4200,
     competition: 'Thấp',
-    intent: 'Cần sữa gấp trong 2 giờ, chốt đơn tức thì',
-    placement: 'Tag Hỏa Tốc 2H + Mô tả vận chuyển'
+    intent: 'Lo ngại móp lon thiếc khi đặt online',
+    placement: 'Ảnh đóng gói + Mô tả SLA xử lý 24h'
   }
 ];
 
 export const SEO_TITLE_SEGMENTS = [
   {
-    text: '[Mall]',
-    role: 'Tín hiệu chính hãng',
-    color: 'bg-brand-red text-white',
-    legendColor: 'bg-brand-red',
-    description: 'Khẳng định gian hàng chính hãng, tăng tỷ lệ nhấp (CTR) ngay từ kết quả tìm kiếm.'
+    text: 'Sữa bột',
+    role: 'Tên sản phẩm',
+    description: 'Đặt từ khóa loại sản phẩm ngay đầu tiêu đề giúp công cụ tìm kiếm Shopee nhận diện tức thì.'
   },
   {
-    text: 'Thùng 48 Hộp Sữa Bột Pha Sẵn',
-    role: 'Từ khóa quy cách',
-    color: 'bg-brand-navy text-white',
-    legendColor: 'bg-brand-navy',
-    description: 'Khớp chính xác truy vấn mua số lượng lớn và định dạng sản phẩm phổ biến.'
+    text: 'GrowPLUS+ Đỏ',
+    role: 'Dòng sản phẩm',
+    description: 'Chứa từ khóa chính có lượng tìm kiếm cao và phân biệt đúng phiên bản màu đỏ.'
   },
   {
-    text: 'Nutifood GrowPLUS+ Đỏ 110ml/180ml',
-    role: 'Từ khóa thương hiệu & dung tích',
-    color: 'bg-amber-500 text-slate-950',
-    legendColor: 'bg-amber-500',
-    description: 'Chứa từ khóa chính có lượng tìm kiếm cao nhất (49.500 lượt/tháng).'
+    text: 'Nutifood',
+    role: 'Thương hiệu',
+    description: 'Khẳng định tên hãng chính xác cho nhóm khách hàng gõ "sữa Nutifood chính hãng".'
   },
   {
-    text: '- Công Thức FDI Thụy Điển Giúp Bé Tăng Cân Khỏe Mạnh',
-    role: 'USP & Từ khóa chuyển đổi',
-    color: 'bg-emerald-600 text-white',
-    legendColor: 'bg-emerald-600',
-    description: 'Nhấn mạnh công nghệ NNRIS và lợi ích trực diện giúp mẹ bỉm chốt đơn ngay.'
+    text: 'Suy Dinh Dưỡng, Thấp Còi',
+    role: 'Đặc điểm nổi bật',
+    description: 'Đánh trúng nhu cầu thực tế của phụ huynh đang tìm sữa hỗ trợ tăng cân, phát triển chiều cao.'
+  },
+  {
+    text: '– Lon 900g',
+    role: 'Khối lượng / Quy cách',
+    description: 'Khớp chính xác truy vấn quy cách "sữa GrowPLUS+ 900g", giảm nhầm lẫn khi chọn phân loại.'
+  }
+];
+
+export const SEO_TITLE_RULES = [
+  'Đặt từ khóa chính ở ngay đầu tiêu đề để tăng khả năng khớp truy vấn.',
+  'Ghi chính xác tên thương hiệu (Nutifood) và tên dòng sản phẩm (GrowPLUS+ Đỏ).',
+  'Không viết hoa toàn bộ tiêu đề để giữ tính chuyên nghiệp, dễ đọc.',
+  'Không nhồi nhét từ khóa lặp lại hoặc gắn ký tự rác gây phản cảm.',
+  'Không đưa thông tin quảng cáo sai sự thật hay phóng đại công dụng.'
+];
+
+export const SEO_QUERY_EXAMPLES = [
+  {
+    query: '"sữa GrowPLUS+ đỏ"',
+    action: 'Đưa nguyên cụm từ này lên đầu tiêu đề và lặp lại tự nhiên trong đoạn mô tả đầu.'
+  },
+  {
+    query: '"sữa Nutifood chính hãng"',
+    action: 'Thể hiện rõ thương hiệu Nutifood cùng thông tin nguồn gốc, hóa đơn VAT và tem xác thực.'
+  },
+  {
+    query: '"sữa GrowPLUS+ 900g"',
+    action: 'Ghi đúng khối lượng trong tiêu đề lẫn tên phân loại (850g / 900g / Combo 2–3 lon).'
   }
 ];
 
@@ -434,457 +739,540 @@ export const LISTING_SLIDES = [
   {
     id: 1,
     tabTitle: 'Ảnh 1: Ảnh Bìa',
-    subtitle: 'Hero Shot Chuẩn Mall',
-    goal: 'Tối ưu CTR trên trang tìm kiếm nhờ khung đỏ đồng bộ Nutifood, tem Mall chính hãng, dấu ấn FDI Thụy Điển và badge Quà tặng + Freeship.',
+    subtitle: 'Nhận diện lon đỏ rõ nét',
+    goal: 'Tối ưu CTR trên trang tìm kiếm nhờ ảnh lon GrowPLUS+ Đỏ sắc nét, tem cam kết hàng chính hãng, date mới và dấu ấn FDI.',
     checklist: [
-      'Khung viền Mall đỏ-vàng nổi bật giữa 20 đối thủ trên kết quả tìm kiếm',
-      'Hiển thị rõ Thùng 48 hộp + 2 quy cách 110ml & 180ml',
-      'Tem chứng nhận Công thức FDI Viện NNRIS Thụy Điển ở góc trên'
+      'Nền sạch sáng, hiển thị rõ lon 850g / 900g (màu đỏ chủ đạo)',
+      'Gắn nhãn "Chính hãng · Date mới · Đóng gói 2 lớp bóng khí"',
+      'Không chèn quá nhiều chữ che khuất tên thương hiệu NutiFood'
     ]
   },
   {
     id: 2,
     tabTitle: 'Ảnh 2: Infographic USP',
-    subtitle: '3 Lợi Ích Cốt Lõi FDI',
-    goal: 'Giải thích trực quan trong 3 giây lý do mẹ nên chọn GrowPLUS+ Đỏ cho bé nhẹ cân, biếng ăn hoặc mới ốm dậy.',
+    subtitle: '3 lợi ích cốt lõi FDI',
+    goal: 'Giúp phụ huynh nắm ngay giá trị nổi bật trong 3 giây đầu khi lướt gian hàng trên điện thoại.',
     checklist: [
-      'Tăng cân khỏe mạnh: Đạm chất lượng cao & MCT hấp thu nhanh',
-      'Đề kháng vững vàng: HMO (2\'-FL) kết hợp Kẽm, Vitamin A-C-E',
-      'Tiêu hóa êm bụng: Chất xơ FOS/Inulin hỗ trợ hệ vi sinh đường ruột'
+      'Tăng cân khỏe mạnh: Đạm chất lượng cao & MCT dễ hấp thu',
+      "Đề kháng vững vàng: 2'-FL HMO kết hợp Kẽm, Vitamin A-C-E",
+      'Tiêu hóa êm bụng: Chất xơ hòa tan FOS/Inulin'
     ]
   },
   {
     id: 3,
-    tabTitle: 'Ảnh 3: Thành Phần & Độ Tuổi',
-    subtitle: 'So Sánh 110ml • 180ml • 850g/900g',
-    goal: 'Giúp mẹ chọn đúng dung tích theo độ tuổi của bé, giảm tỷ lệ thoát trang và hạn chế hỏi đáp lặp lại ở mục chat.',
+    tabTitle: 'Ảnh 3: Thành phần & Quy cách',
+    subtitle: '850g • 900g • Pha sẵn 110ml/180ml',
+    goal: 'Minh bạch bảng thành phần và giúp cha mẹ chọn đúng quy cách, độ tuổi cho bé.',
     checklist: [
-      '110ml pha sẵn: Gọn nhẹ cho bé 1 – 2 tuổi tập uống & mang đi nhà trẻ',
-      '180ml pha sẵn: Đủ năng lượng cho bé trên 2 tuổi uống dặm sau giờ học',
-      'Lon sữa bột 850g/900g: Pha ấm mỗi tối tại nhà, tiết kiệm chi phí dài hạn'
+      'Hiển thị đủ 8 dưỡng chất: MCT, DHA, Canxi/D3, Sắt, Kẽm, FOS, HMO, Lysin',
+      'Phân biệt rõ dòng sữa bột (lon thiếc) và pha sẵn (hộp giấy 110ml/180ml)',
+      'Ghi rõ độ tuổi khuyến nghị và hướng dẫn pha chuẩn'
     ]
   },
   {
     id: 4,
-    tabTitle: 'Ảnh 4: Combo & Quà Tặng',
-    subtitle: 'Đẩy Giá Trị Đơn Hàng (AOV)',
-    goal: 'Kích thích khách hàng nâng giỏ hàng từ 1 thùng lên Combo 2 Thùng bằng quà tặng thiết thực (Balo trẻ em / Bộ đồ chơi phát triển trí tuệ).',
+    tabTitle: 'Ảnh 4: Combo & Ưu đãi',
+    subtitle: 'Combo 2–3 lon tiết kiệm',
+    goal: 'Khuyến khích khách hàng nâng đơn từ 1 lon lẻ (TB 379K) lên Combo 2–3 lon để tối ưu phí vận chuyển và nhận quà.',
     checklist: [
-      'Mua 1 Thùng 110ml: Tặng Voucher 20K + Freeship Xtra',
-      'Mua Combo 2 Thùng 110ml: Giá ưu đãi 769K + Tặng Balo gấu Nutifood',
-      'Chốt đơn Livestream Ngày Đôi: Tặng thêm 2 hộp dùng thử + Quà bí mật'
+      '1 lon lẻ: 369K (900g) / 389K (850g) · Voucher mở bán 15K–20K',
+      'Combo 2 lon: 745.000đ · Hỗ trợ freeship + quà nhỏ cho bé',
+      'Combo 3 lon: 1.105.000đ · Tối ưu chi phí định kỳ 2–3 tháng'
     ]
   },
   {
     id: 5,
-    tabTitle: 'Ảnh 5: Chứng Nhận & Cam Kết',
-    subtitle: 'Bảo Chứng Niềm Tin 100%',
-    goal: 'Xóa bỏ hoàn toàn rào cản lo ngại hàng giả, cận date hoặc móp méo khi đặt sữa online.',
+    tabTitle: 'Ảnh 5: Date, Đóng gói & Cam kết',
+    subtitle: 'Xóa bỏ rào cản shop mới',
+    goal: 'Tăng niềm tin với khách hàng lần đầu mua tại shop mới thông qua minh bạch lô hàng và quy trình đóng gói.',
     checklist: [
-      'Phát triển bởi Viện NNRIS Thụy Điển • Thương hiệu #1 NielsenIQ',
-      'Cam kết Date mới nhất (còn tối thiểu 80% hạn sử dụng khi giao)',
-      'Đóng gói Carton 5 lớp + xốp góc • Đổi trả miễn phí 15 ngày nếu lỗi vận chuyển'
+      'Ảnh chụp cận cảnh đáy lon thể hiện rõ NSX – HSD (lô date mới)',
+      'Minh họa đóng gói 2 lớp bóng khí + hộp carton cứng chống móp',
+      'Quay video đóng hàng tại kho · Hỗ trợ đổi trả kèm video mở hộp'
     ]
   }
 ];
 
-export const SKU_PRICING = [
+/* PHẦN 6 – NGUYỄN QUỐC DUY: Chiến lược giá, khuyến mãi & vận chuyển */
+export const CHANNEL_PRICE_BENCHMARK = [
   {
-    sku: 'Lốc 4 hộp pha sẵn 110ml',
-    spec: '4 hộp × 110ml',
-    listPrice: 48000,
-    salePrice: 42000,
-    role: 'Sản phẩm mồi (Traffic Driver)',
-    roleTone: 'blue',
-    note: 'Giúp khách mới cho bé thử vị với chi phí thấp, kéo lượt truy cập & đánh giá 5 sao đầu tiên.'
+    channel: 'Gian hàng chính hãng (Shopee Mall / LazMall)',
+    pricingStyle: 'Giá niêm yết chuẩn, nhiều voucher chồng tầng + freeship',
+    diff: 'Mốc chuẩn (0%)',
+    note: 'Dễ săn deal ngày đôi, có bảo trợ đổi trả trực tiếp từ sàn.'
   },
   {
-    sku: 'Thùng 48 hộp pha sẵn 110ml',
-    spec: '48 hộp × 110ml',
-    listPrice: 435000,
-    salePrice: 395000,
-    role: 'Best-seller chủ lực',
-    roleTone: 'red',
-    note: 'Chiếm ~45% tổng sản lượng đơn hàng. Dễ áp dụng Voucher 20K và chạy Shopee Search Ads.'
+    channel: 'TikTok Shop Official',
+    pricingStyle: 'Tập trung Flash Sale trong phiên livestream, deal sốc khung giờ',
+    diff: '-5% đến -15%',
+    note: 'Tốc độ chốt đơn nhanh nhưng phụ thuộc vào thời lượng phát live.'
   },
   {
-    sku: 'Thùng 48 hộp pha sẵn 180ml',
-    spec: '48 hộp × 180ml',
-    listPrice: 695000,
-    salePrice: 635000,
-    role: 'Tối ưu AOV',
-    roleTone: 'gold',
-    note: 'Phù hợp gia đình có bé 2–6 tuổi uống 2 hộp/ngày, đẩy giá trị đơn hàng trung bình lên > 500K.'
+    channel: 'Website / Kênh trực tiếp',
+    pricingStyle: 'Giá ổn định, ưu đãi theo số lượng hoặc chương trình thành viên',
+    diff: '0% đến -5%',
+    note: 'Rõ hóa đơn và chính sách mua sỉ, ít mã trợ giá của sàn.'
   },
   {
-    sku: 'Lon sữa bột 850g / 900g',
-    spec: 'Lon thiếc 850g / 900g',
-    listPrice: 425000,
-    salePrice: 389000,
-    role: 'Khách hàng trung thành',
-    roleTone: 'navy',
-    note: 'Phục vụ thói quen pha sữa ấm buổi tối, kết hợp bán chéo cùng thùng pha sẵn.'
-  },
-  {
-    sku: 'Combo 2 Thùng 110ml + Quà tặng',
-    spec: '96 hộp × 110ml + Balo/Đồ chơi',
-    listPrice: 870000,
-    salePrice: 769000,
-    role: 'Đẩy mạnh Ngày Đôi & Livestream',
-    roleTone: 'emerald',
-    note: 'Chủ lực chốt đơn trong 12 phiên Mega Livestream và Ngày Đôi 8.8 / 9.9 / 10.10.'
+    channel: 'Đại lý ủy quyền / Shop phân phối',
+    pricingStyle: 'Cạnh tranh bằng quà tặng kèm, combo 2–3 lon hoặc chiết khấu cục bộ',
+    diff: '-3% đến -10%',
+    note: 'Tư vấn linh hoạt, cần minh bạch chứng từ để khách xác thực chính hãng.'
   }
 ];
 
 export const PROMO_MECHANICS = [
   {
-    title: 'Voucher Theo Tầng (Tiered Vouchers)',
-    tag: 'Kích thích nâng giỏ hàng',
+    title: 'Định giá neo (Anchor Pricing)',
+    tag: 'Bảo vệ giá trị thương hiệu',
     details: [
-      'Giảm 20.000đ cho đơn từ 350.000đ (áp dụng ngay cho 1 thùng 110ml hoặc 1 lon 850g).',
-      'Giảm 50.000đ cho đơn từ 700.000đ (đẩy mẹ nâng từ 1 thùng lên Combo 2 thùng).'
+      'Hiển thị rõ giá niêm yết (395K–415K/lon) cạnh giá ưu đãi (369K–389K/lon) để khách thấy mức tiết kiệm minh bạch.',
+      'Giữ vững định vị sản phẩm dinh dưỡng chính hãng, không bán phá giá gây nghi ngờ hàng giả.'
     ]
   },
   {
-    title: 'Flash Sale Khung Giờ Vàng',
-    tag: '0h • 12h • 20h hàng ngày',
+    title: 'Phân tầng SKU & Combo 2–3 lon',
+    tag: 'Good – Better – Best',
     details: [
-      '0h – 2h: Săn deal mẹ bỉm thức chăm con, tung số lượng giới hạn Lốc 4 hộp giá 35K.',
-      '12h – 14h & 20h – 22h: Flash Sale Thùng 48 hộp + ghim giỏ hàng TikTok Live.'
+      'Chia rõ mức dùng thử (lốc pha sẵn / 1 lon 900g), mức tối ưu (Combo 2 lon 745K) và mức tiết kiệm (Combo 3 lon 1.105K).',
+      'Điều hướng khách mua nhiều lon để chia sẻ chi phí bao bì (4.000đ/lon) và cước vận chuyển.'
     ]
   },
   {
-    title: 'Mega Sale Ngày Đôi (D-Day)',
-    tag: '8.8 • 9.9 • 10.10 & Lương về 25',
+    title: 'Voucher 3 nấc & Flash Sale giờ vàng',
+    tag: '0h • 12h • 20h giới hạn',
     details: [
-      'Tung mã độc quyền cộng dồn cùng Voucher Xtra của sàn (tổng ưu đãi đến 14%).',
-      'Tổ chức phiên Mega Livestream 4 tiếng có chuyên gia dinh dưỡng tư vấn trực tiếp.'
+      'Chia voucher 3 ngưỡng: giảm 15K–20K cho đơn đầu/1 lon, giảm tốt hơn cho Combo 2 lon và ưu đãi sâu nhất ở Combo 3 lon.',
+      'Kết hợp gói freeship của sàn với Flash Sale ngắn hạn (1–2 giờ) cho lon 850g/900g có tỷ lệ mua lặp lại cao.'
     ]
   },
   {
-    title: 'Quà Tặng Kèm Theo Đơn (GWP)',
-    tag: 'Khuyến khích mua theo thùng',
+    title: 'Cạnh tranh phi giá & kiểm soát kênh',
+    tag: 'Giữ biên ròng bền vững',
     details: [
-      'Thay vì giảm giá sâu làm ảnh hưởng định vị thương hiệu, tặng Balo/Đồ chơi trí tuệ cho đơn từ 750K.',
-      'Tăng giá trị cảm nhận với bé, thúc đẩy mẹ quay lại sưu tầm đủ bộ quà cho con.'
+      'Ưu tiên quà tặng nhỏ, voucher đơn kế tiếp (GROW20K) và tư vấn nhanh thay vì hạ giá sâu liên tục.',
+      'Quy định biên độ giảm tối đa trên Shopee/TikTok Shop/Lazada để tránh bán phá giá chéo giữa các phiên live.'
     ]
   }
 ];
 
 export const LOGISTICS_POLICIES = [
   {
-    title: 'Freeship Xtra & Voucher Xtra',
-    metric: 'Tiết kiệm đến 50K phí ship',
+    title: 'Giao hàng & SLA xử lý đơn',
+    metric: 'Đóng gói ≤ 24h',
     description:
-      'Đăng ký gói Freeship Xtra trên Shopee/TikTok để bù đắp cước vận chuyển nặng (5,5 – 9 kg/thùng), tránh rào cản bỏ giỏ hàng ở bước thanh toán.'
+      'Xác nhận và bàn giao đơn cho đơn vị vận chuyển trong ngày (tối đa 24h); hỗ trợ giao hỏa tốc nội thành cho phụ huynh cần sữa gấp.'
   },
   {
-    title: 'Giao Hỏa Tốc 2H (TP.HCM & Hà Nội)',
-    metric: 'Nhận hàng trong 120 phút',
+    title: 'Đổi trả minh bạch kèm video',
+    metric: 'Bảo vệ 2 chiều',
     description:
-      'Kích hoạt kho nội thành TP.HCM & Hà Nội giao hỏa tốc cho mẹ cần gấp sữa khi bé hết sữa đột ngột hoặc chuẩn bị đi du lịch.'
+      'Áp dụng đổi trả rõ ràng khi lỗi nhà sản xuất, giao sai quy cách hoặc móp méo do vận chuyển; hướng dẫn khách quay video mở hộp để xử lý nhanh.'
   },
   {
-    title: 'Đóng Gói Carton 5 Lớp + Xốp Góc',
-    metric: 'Tỷ lệ móp/rò rỉ < 0,5%',
+    title: 'Bảo quản chuẩn kho sữa bột',
+    metric: 'Thoáng mát, khô ráo',
     description:
-      'Bọc màng co chống thấm và chèn xốp 4 góc cho lon thiếc & thùng giấy, dán tem "Hàng Dễ Móp – Vui Lòng Nhẹ Tay" giảm tối đa hoàn đơn.'
+      'Lưu kho đúng nhiệt độ và độ ẩm khuyến nghị, tránh ánh nắng trực tiếp; đính kèm nhắc nhở bảo quản lon sữa sau khi nhận hàng.'
   },
   {
-    title: 'Cam Kết Date Mới Nhất',
-    metric: 'Tối thiểu 80% hạn sử dụng',
+    title: 'Chính hãng, FEFO & chống giả',
+    metric: 'CO-CQ · VAT · Date mới',
     description:
-      'Áp dụng quy trình xuất kho FEFO nghiêm ngặt, hoàn tiền 100% và tặng voucher xin lỗi nếu sản phẩm giao đến có hạn sử dụng dưới 80%.'
+      'Lưu trữ chứng từ nhập hàng/VAT, chụp cận cảnh lô–date, áp dụng xuất trước hàng hạn gần hơn (FEFO) và quay clip đóng gói tại kho đối soát.'
   }
 ];
+
+/* PHẦN 7 – NGUYỄN HOÀNG HẢI: Kế hoạch bán hàng 3 sàn TMĐT */
+export const PLATFORM_ROLLOUT_PLAN = [
+  {
+    platform: 'Shopee (Kênh chủ lực · 60%)',
+    target: '252 lon · 95,51 Tr VNĐ',
+    steps: [
+      'Đăng ký tài khoản người bán, thiết lập thông tin gian hàng và danh mục ngành sữa.',
+      'Đăng bộ SKU lon 850g/900g chuẩn SEO, gắn voucher mở bán 15K–20K và hỗ trợ freeship.',
+      'Chạy Shopee Search Ads nhóm từ khóa chính kết hợp tham gia Flash Sale sàn.'
+    ]
+  },
+  {
+    platform: 'TikTok Shop (Tăng tốc · 30%)',
+    target: '126 lon · 47,75 Tr VNĐ',
+    steps: [
+      'Đăng ký, xác minh giấy tờ cửa hàng và liên kết kênh TikTok nội dung mẹ & bé.',
+      'Đăng video ngắn giới thiệu/review chân thực, hợp tác KOC gắn giỏ hàng.',
+      'Tổ chức livestream khung giờ vàng 20h–22h kèm deal combo 2–3 lon giới hạn.'
+    ]
+  },
+  {
+    platform: 'Lazada (Mở rộng · 10%)',
+    target: '42 lon · 15,92 Tr VNĐ',
+    steps: [
+      'Tạo tài khoản nhà bán hàng, hoàn thiện hồ sơ xác thực và trang trí gian hàng.',
+      'Đồng bộ hình ảnh, giá bán và mô tả chuẩn hóa tránh chênh lệch giá chéo.',
+      'Đăng ký các đợt khuyến mãi Ngày Đôi nhằm tiếp cận tệp phụ huynh chuộng hàng chính hãng.'
+    ]
+  }
+];
+
+export const PLATFORM_COMPLIANCE_NOTE =
+  'Lưu ý ngành hàng sữa trẻ nhỏ: Trước khi đăng bán trên Shopee, Lazada và TikTok Shop cần kiểm tra kỹ điều kiện kinh doanh, hồ sơ pháp lý và yêu cầu phê duyệt ngành hàng dinh dưỡng trẻ em.';
+
+export const ORDER_WORKFLOW_STEPS = [
+  'Chuẩn bị bộ ảnh lon sữa sắc nét, ảnh date & video ngắn minh họa sản phẩm.',
+  'Đặt tiêu đề chuẩn SEO và viết mô tả đầy đủ thành phần, đối tượng, hướng dẫn pha.',
+  'Cập nhật chính xác giá bán, phân loại (850g/900g/Combo) và số lượng tồn kho.',
+  'Tiếp nhận, xác nhận đơn, đóng gói 2 lớp bóng khí + carton cứng kèm quay video.',
+  'Bàn giao đơn vị vận chuyển, theo dõi hành trình giao và hỗ trợ khiếu nại nếu phát sinh.'
+];
+
+export const CSKH_AND_GROWTH = {
+  cskh: [
+    'Tư vấn nhiệt tình, phản hồi tin nhắn khách hàng nhanh (mục tiêu dưới 5–15 phút).',
+    'Hỗ trợ khách chọn đúng quy cách, áp mã giảm giá và theo dõi đơn hàng.',
+    'Giải quyết minh bạch khiếu nại và đổi trả nếu lon sữa móp méo khi giao.',
+    'Phản hồi lịch sự, cầu thị với cả đánh giá tích cực lẫn đánh giá tiêu cực.',
+    'Ghi nhận góp ý thực tế của phụ huynh để cải thiện dịch vụ và đóng gói.'
+  ],
+  growth: [
+    'Tối ưu từ khóa tìm kiếm trên tiêu đề, mô tả và thuộc tính sản phẩm.',
+    'Đầu tư hình ảnh rõ nét, ảnh date thật và video ngắn mở hộp sản phẩm.',
+    'Triển khai mã giảm giá mở bán, voucher tái mua và combo 2–3 lon.',
+    'Chạy quảng cáo tìm kiếm/khám phá có giới hạn ngân sách ngày trên sàn.',
+    'Tổ chức livestream 20h–22h để giới thiệu, tư vấn dinh dưỡng trực tiếp.',
+    'Tích lũy đánh giá 5 sao kèm hình ảnh thật nhằm nâng điểm uy tín ≥ 4,8/5.'
+  ]
+};
 
 export const VIDEO_STORYBOARD = [
   {
     scene: 'Cảnh 01',
     time: '0 – 3s',
-    phase: 'Mở đầu thu hút mẹ bỉm',
-    visual: 'Cận cảnh bé lắc đầu trước bát cơm nguội, mẹ nhìn bảng theo dõi cân nặng. Chuyển cảnh nhanh hộp sữa GrowPLUS+ Đỏ.',
-    voiceover: 'Mẹ ơi, con biếng ăn chậm tăng cân, hễ đi học lại sụt ký đúng không?',
-    onScreenText: 'Con biếng ăn, chậm lớn? Xem ngay bí quyết',
-    audio: 'Nhạc nền nhịp nhanh kết hợp hiệu ứng chuyển cảnh nhẹ'
+    phase: 'Thu hút đúng phụ huynh',
+    visual: 'Cận cảnh bảng theo dõi cân nặng của bé và chuyển nhanh sang lon GrowPLUS+ Đỏ 900g.',
+    voiceover: 'Ba mẹ có bé trên 1 tuổi biếng ăn, nhẹ cân hay lo mua sữa online sợ móp lon?',
+    onScreenText: 'Bé nhẹ cân? Xem ngay bí quyết chọn sữa',
+    audio: 'Nhạc nền nhịp nhanh, rõ giọng thoại'
   },
   {
     scene: 'Cảnh 02',
     time: '3 – 15s',
-    phase: 'Nỗi đau thường gặp',
-    visual: 'Mẹ loay hoay pha sữa lúc sáng vội đi làm; bé nghỉ học vì ốm vặt. Hiển thị 3 điểm: Hấp thu kém · Đề kháng yếu · Táo bón.',
-    voiceover: 'Bé nhà mình trước đây ốm vặt liên miên, tiêu hóa kém nên ăn nhiều vẫn khó lên cân, sáng đi học mẹ lại tất bật không kịp pha sữa.',
-    onScreenText: 'Hấp thu kém · Hay ốm vặt · Sáng vội đi học',
-    audio: 'Nhạc nền dịu nhẹ đồng cảm cùng mẹ'
+    phase: 'Nỗi lo mua sữa online',
+    visual: 'Hiển thị 3 rào cản: Sợ hàng giả · Sợ cận date · Sợ lon thiếc móp méo khi giao.',
+    voiceover: 'Nhiều phụ huynh rất kỹ khi đặt sữa qua sàn vì lo date ngắn và lon sữa bị móp khi vận chuyển xa.',
+    onScreenText: 'Lo hàng giả · Cận date · Móp lon thiếc',
+    audio: 'Nhạc nền nhẹ đồng cảm cùng phụ huynh'
   },
   {
     scene: 'Cảnh 03',
     time: '15 – 30s',
-    phase: 'Giải pháp Công thức FDI',
-    visual: 'Mẹ mở thùng Nutifood GrowPLUS+ Đỏ 110ml từ Shopee Mall. Minh họa công thức FDI (2\'-FL HMO + FOS) và cảnh bé uống hết hộp.',
-    voiceover: 'Từ ngày chuyển sang GrowPLUS+ Đỏ pha sẵn, bé uống rất hợp tác. Công thức FDI độc quyền từ Viện NNRIS Thụy Điển giúp đề kháng khỏe, tiêu hóa tốt để hấp thu trọn vẹn.',
-    onScreenText: 'Công thức FDI Thụy Điển · Đề kháng khỏe – Tiêu hóa tốt',
-    audio: 'Nhạc tươi sáng cùng âm thanh tự nhiên'
+    phase: 'Giải pháp GrowPLUS+ Đỏ',
+    visual: 'Mở nắp lon NutiFood GrowPLUS+ Đỏ, chiếu bảng thành phần 2\'-FL HMO, FOS/Inulin, MCT, DHA, Kẽm, Canxi.',
+    voiceover: 'GrowPLUS+ Đỏ sở hữu công thức FDI được cấp bằng sáng chế USPTO, hỗ trợ tăng cân, tiêu hóa và đề kháng cho bé.',
+    onScreenText: 'Công thức FDI · 2\'-FL HMO + FOS + MCT + DHA',
+    audio: 'Nhạc tươi sáng, chuyển cảnh mượt'
   },
   {
     scene: 'Cảnh 04',
     time: '30 – 40s',
-    phase: 'Chứng thực & Ưu đãi giỏ hàng',
-    visual: 'Quay quy trình đóng gói Carton 5 lớp chắc chắn, Balo quà tặng và màn hình chốt đơn Mall giá 395K + Voucher 50K.',
-    voiceover: 'Mua nguyên thùng tại Gian hàng Mall được đóng gói 5 lớp chống móp, date mới, chọn combo 2 thùng còn được tặng thêm Balo cho bé đi học.',
-    onScreenText: 'Freeship Xtra · Voucher 50K · Tặng Balo cho bé',
-    audio: 'Nhạc nhịp đều rõ ràng phần ưu đãi'
+    phase: 'Chứng thực đóng gói & giá',
+    visual: 'Quay cận đáy lon date mới, quấn 2 lớp bóng khí đặt vào hộp carton cứng và bảng giá combo 2–3 lon.',
+    voiceover: 'Tại shop luôn quay video đóng gói 2 lớp bóng khí, hộp carton cứng, date mới và có voucher mở bán 15K–20K.',
+    onScreenText: 'Giá TB 379K/lon · Đóng gói 2 lớp bóng khí',
+    audio: 'Nhạc nhịp đều làm nổi bật ưu đãi'
   },
   {
     scene: 'Cảnh 05',
     time: '40 – 45s',
-    phase: 'Lời kêu gọi đặt hàng',
-    visual: 'Mẹ chỉ tay về nút Giỏ hàng góc trái (TikTok/Shopee) hiển thị thông tin Flash Sale khung giờ vàng.',
-    voiceover: 'Mẹ chạm ngay giỏ hàng góc trái để đặt hàng chính hãng cho bé nhé.',
-    onScreenText: 'Chạm giỏ hàng góc trái · Săn deal chính hãng',
-    audio: 'Chốt nhạc gọn và rõ ràng'
+    phase: 'Kêu gọi hành động',
+    visual: 'Chỉ vào giỏ hàng góc trái (TikTok Shop / Shopee), hiển thị khung giờ livestream 20h–22h.',
+    voiceover: 'Ba mẹ bấm giỏ hàng chọn lon 850g/900g hoặc combo tiết kiệm kèm freeship nhé.',
+    onScreenText: 'Chạm giỏ hàng · Xem live 20h–22h',
+    audio: 'Kết nhạc gọn, rõ ràng'
   }
 ];
 
 export const SOCIAL_POSTS = {
   facebook: {
-    pageName: 'Nutifood GrowPLUS+ Chính Hãng',
+    pageName: 'GrowPLUS+ Đỏ · Gian hàng TMĐT Chính hãng',
     time: '2 giờ trước · Công khai',
-    headline: 'Con tăng cân đều, mẹ nhẹ gánh lo với ưu đãi Ngày Đôi tại Gian hàng Mall',
+    headline: 'Sữa bột Nutifood GrowPLUS+ Đỏ (1+ tuổi) – Đóng gói 2 lớp chống móp, date mới mỗi lô',
     body: [
-      'Mẹ đang tìm dòng sữa vừa hỗ trợ bé tăng cân khỏe mạnh, vừa củng cố hàng rào đề kháng khi đi nhà trẻ?',
-      'Nutifood GrowPLUS+ Đỏ với Công thức FDI độc quyền được phát triển bởi Viện Nghiên cứu Dinh dưỡng Nutifood Thụy Điển (NNRIS) là lựa chọn được hàng triệu gia đình Việt tin dùng:',
-      'Đề kháng khỏe: Bổ sung HMO (2\'-FL), Kẽm và Vitamin A-C-E bảo vệ bé trước thời tiết giao mùa.',
-      'Tiêu hóa tốt, hấp thu nhanh: Chất xơ hòa tan FOS/Inulin giúp êm bụng, hạn chế táo bón.',
-      'Tiện lợi linh hoạt: Đủ quy cách Sữa bột pha sẵn 110ml/180ml mang đi học và Lon 850g/900g pha ấm buổi tối.',
-      'Đặc quyền đặt hàng tại Gian hàng Mall hôm nay:',
-      '• Thùng 48 hộp 110ml giá 395.000đ (Áp dụng Voucher 20K đơn từ 350K).',
-      '• Combo 2 Thùng giá 769.000đ, tặng kèm Balo hoặc Bộ đồ chơi phát triển trí tuệ.',
-      '• Giao Hỏa Tốc 2H tại TP.HCM & Hà Nội · Cam kết Date mới tối thiểu 80% HSD · Đóng thùng Carton 5 lớp chống móp.',
-      'Chạm liên kết bên dưới để đặt hàng chính hãng và áp mã Freeship Xtra ngay hôm nay.'
+      'Ba mẹ đang tìm dòng sữa hỗ trợ bé trên 1 tuổi suy dinh dưỡng, thấp còi tăng cân khỏe và đề kháng tốt?',
+      'Nutifood GrowPLUS+ Đỏ nổi bật với công thức FDI được cấp bằng sáng chế tại Mỹ (USPTO), bổ sung 2\'-FL HMO, chất xơ FOS/Inulin, MCT, DHA, Canxi/D3, Sắt, Kẽm và Lysin.',
+      'Ưu đãi khi đặt tại gian hàng trên Shopee & TikTok Shop:',
+      '• Lon 900g: 369.000đ · Lon 850g: 389.000đ (trung bình 379.000đ/lon).',
+      '• Combo 2 lon: 745.000đ · Combo 3 lon: 1.105.000đ kèm quà tặng nhỏ & hỗ trợ freeship.',
+      '• Áp voucher mở bán giảm 15K–20K cho đơn đầu tiên; gửi mã GROW20K tri ân khách mua lại sau 3–4 tuần.',
+      'Cam kết đóng gói 2 lớp bóng khí + hộp carton cứng, quay video đóng hàng đối soát và tư vấn phản hồi dưới 5–15 phút.'
     ],
-    ctaLabel: 'Mua ngay tại Shopee Mall / TikTok Shop',
-    hashtags: '#Nutifood #GrowPLUSDo #SuaBotPhaSan #CongThucFDI #NNRISThuyDien #MeBimSanSale #TangCanKhoeManh',
-    stats: { likes: '2,4K', comments: '386 bình luận', shares: '194 lượt chia sẻ' }
+    ctaLabel: 'Đặt mua trên Shopee / TikTok Shop',
+    hashtags: '#Nutifood #GrowPLUSDo #SuaBot900g #CongThucFDI #SuaChoBeSuyDinhDuong #ShopeeVN #TikTokShop',
+    stats: { likes: '428', comments: '64 bình luận', shares: '31 lượt chia sẻ' }
   },
   tiktok: {
-    handle: '@nutifood.growplus.official',
+    handle: '@growplus.do.shop',
     caption:
-      'Mẹ có con biếng ăn, hay ốm vặt lưu ngay lựa chọn này. Công thức FDI Thụy Điển giúp bé đề kháng khỏe và tiêu hóa tốt để tăng cân đều đặn. Đặt Combo 2 Thùng trên TikTok Shop Mall hôm nay được giảm 50K, Freeship Xtra và tặng Balo cho bé đi học. Chạm giỏ hàng góc trái trong khung giờ Flash Sale 20h.',
-    cartTitle: 'Combo 2 Thùng GrowPLUS+ Đỏ 110ml + Quà',
-    cartPrice: '769.000đ',
-    cartOriginal: '870.000đ',
-    hashtags: '#GrowPLUSDo #NutifoodOfficial #TikTokShopMall #MeVaBe #ReviewSuaChoBe #FDIThuyDien #SanSaleNgayDoi',
-    stats: { views: '185,4K', likes: '14,2K', comments: '642', saves: '1,9K' }
+      'Quay thực tế quy trình đóng gói 2 lớp bóng khí + carton cứng cho lon GrowPLUS+ Đỏ 900g trước khi giao. Hàng date mới, tư vấn nhanh, có combo 2–3 lon tiết kiệm hơn trên giỏ hàng livestream 20h–22h tối nay.',
+    cartTitle: 'Combo 2 Lon GrowPLUS+ Đỏ (850g/900g)',
+    cartPrice: '745.000đ',
+    cartOriginal: '790.000đ',
+    hashtags: '#GrowPLUSDo #Nutifood #ReviewSuaChoBe #MeVaBe #TikTokShopVN #DongGoiChongMop',
+    stats: { views: '24,8K', likes: '1,9K', comments: '148', saves: '312' }
   }
 };
 
 export const ZALO_OA_FLOW = {
-  accountName: 'Nutifood GrowPLUS+ Official OA',
-  triggerTiming: 'Ngày thứ 25 sau khi giao thành công Thùng 48 hộp',
+  accountName: 'GrowPLUS+ Đỏ Shop Official',
+  triggerTiming: 'Ngày thứ 21 – 25 sau khi giao lon 850g/900g (chu kỳ 3–4 tuần/lon)',
   logicExplanation:
-    'Trung bình bé uống 2 hộp/ngày, một thùng 48 hộp dùng hết sau 24 ngày. Tin nhắn ZNS/Broadcast gửi vào Ngày 25 đánh trúng thời điểm tủ sữa sắp cạn, thúc đẩy tỷ lệ mua lại đạt 28%.',
+    'Một lon sữa bột 850g/900g thường được bé dùng hết trong 3–4 tuần. Gửi tin nhắn chăm sóc kèm voucher tri ân đúng thời điểm giúp kéo tỷ lệ khách quay lại đạt ≥ 20% vào Tháng 3 mà không tốn thêm chi phí quảng cáo.',
   customerName: 'Mẹ Minh Anh',
   messageTime: '09:30 · Hôm nay',
   greeting: 'Chào mẹ Minh Anh',
   body:
-    'Thùng GrowPLUS+ Đỏ 48 hộp của bé sắp hết rồi ạ. Mẹ đặt bổ sung sớm để không gián đoạn lộ trình tăng cân và đề kháng FDI từ Thụy Điển của con nhé.',
-  offerBoxTitle: 'Ưu đãi tái mua dành riêng qua Zalo OA',
+    'Lon Nutifood GrowPLUS+ Đỏ (850g/900g) của bé sắp dùng hết rồi ạ. Mẹ đặt sớm hoặc chọn combo 2–3 lon để giữ đều lộ trình dinh dưỡng FDI, cam kết date mới và đóng gói 2 lớp bóng khí chống móp.',
+  offerBoxTitle: 'Ưu đãi tri ân khách đã mua tại shop',
   offerBullets: [
-    'Tặng Voucher 40.000đ cho đơn Thùng 48 hộp hoặc Combo tiếp theo',
-    'Miễn phí vận chuyển Hỏa tốc 2H tại TP.HCM & Hà Nội hoặc Freeship toàn quốc',
-    'Cam kết Date mới nhất xuất trực tiếp từ kho Nutifood Mall'
+    'Tặng Voucher 20.000đ khi đặt lại lon 850g/900g hoặc combo 2–3 lon',
+    'Hỗ trợ kiểm tra hạn sử dụng lô hàng mới trước khi đóng gói',
+    'Đóng gói 2 lớp bóng khí + hộp carton cứng kèm video đối soát'
   ],
-  voucherCode: 'GROW40K',
-  ctaButton: 'Nhận Voucher 40K ngay'
+  voucherCode: 'GROW20K',
+  ctaButton: 'Nhận Voucher 20K tái mua'
 };
 
-export const ESTIMATOR_ITEMS = [
-  {
-    id: 'ads',
-    label: 'Quảng cáo sàn (Shopee & TikTok Ads)',
-    description: 'Đấu thầu từ khóa chính, Discovery Ads & quảng cáo video chuyển đổi',
-    defaultAmount: 176,
-    min: 60,
-    max: 360,
-    step: 10
-  },
-  {
-    id: 'koc',
-    label: 'Booking KOC & Affiliate Mẹ & Bé',
-    description: '65+ KOC mẹ bỉm, bác sĩ nhi khoa review & gắn giỏ hàng TikTok Shop',
-    defaultAmount: 110,
-    min: 40,
-    max: 240,
-    step: 10
-  },
-  {
-    id: 'promo',
-    label: 'Voucher, Quà tặng (GWP) & Flash Sale',
-    description: 'Voucher 20K/50K, quà Balo cho Combo 2 Thùng & trợ giá Ngày Đôi',
-    defaultAmount: 88,
-    min: 30,
-    max: 200,
-    step: 8
-  },
-  {
-    id: 'live',
-    label: 'Sản xuất Nội dung & Vận hành Live',
-    description: '12 phiên Mega Livestream, quay dựng Video 45s & thiết kế gian hàng',
-    defaultAmount: 66,
-    min: 20,
-    max: 160,
-    step: 6
-  }
-];
-
+/* PHẦN 8 – HUỲNH NGHĨA HIẾU: Kế hoạch 3 tháng, ngân sách & P&L */
 export const MONTHLY_FORECAST = [
   {
     month: 'Tháng 1',
-    phase: 'Khởi động & Tối ưu',
-    revenue: 400,
-    marketing: 110,
-    profit: 34,
-    orders: 910,
-    aov: 440000,
-    roas: 3.64,
-    focus: 'Chuẩn hóa Mall, SEO 100% SKU & gom đánh giá 5 sao',
+    phase: 'Khởi tạo & Chuẩn hóa',
+    revenue: 30.32,
+    cogs: 23.6,
+    grossProfit: 6.72,
+    adsMedia: 3.5,
+    feesPromoPack: 2.4,
+    marketing: 5.9,
+    totalCost: 29.5,
+    profit: 0.82,
+    orders: 80,
+    aov: 379000,
+    roas: 8.66,
+    focus: 'Xây dựng gian hàng uy tín, tối ưu hiển thị tự nhiên, có đơn & đánh giá đầu tiên',
+    kpiSummary: '80 lon · Đánh giá ≥ 4,8/5 · 20–30 review kèm ảnh',
     milestones: [
-      'Hoàn thiện Gian hàng Chính hãng trên Shopee Mall, Lazada Mall & TikTok Shop.',
-      'Tối ưu tiêu đề SEO và bộ 5 ảnh sản phẩm cho toàn bộ 5 nhóm SKU chiến lược.',
-      'Chạy Shopee Search Ads nhóm từ khóa chính + booking 15 KOC mẹ bỉm tạo 150+ đánh giá 5 sao đầu tiên.'
+      'Hoàn thiện gian hàng Shopee, TikTok Shop chuẩn SEO (từ khóa, hình ảnh, mô tả & hồ sơ ngành sữa).',
+      'Chạy chương trình mở bán: voucher giảm 15K–20K, hỗ trợ freeship và đăng video giới thiệu.',
+      'Seeding Facebook/Zalo/TikTok, test Shopee Ads ngân sách nhỏ (3,5 Tr Ads & TT) · Mục tiêu: 80 lon, đánh giá ≥ 4,8/5 và 20–30 review kèm ảnh.'
     ]
   },
   {
     month: 'Tháng 2',
-    phase: 'Tăng tốc & Livestream',
-    revenue: 650,
-    marketing: 155,
-    profit: 79,
-    orders: 1355,
-    aov: 480000,
-    roas: 4.19,
-    focus: 'Mở rộng Affiliate 50+ KOC & 12 phiên Mega Livestream',
+    phase: 'Tăng tốc & Chuyển đổi',
+    revenue: 53.06,
+    cogs: 41.3,
+    grossProfit: 11.76,
+    adsMedia: 6.0,
+    feesPromoPack: 4.2,
+    marketing: 10.2,
+    totalCost: 51.5,
+    profit: 1.56,
+    orders: 140,
+    aov: 379000,
+    roas: 8.84,
+    focus: 'Đẩy mạnh lưu lượng truy cập (traffic) và tối ưu tỷ lệ chuyển đổi (CVR)',
+    kpiSummary: '140 lon (+75%) · DT ~53 Tr · Hủy đơn < 3%',
     milestones: [
-      'Kích hoạt mạng lưới 50+ KOC Affiliate chuyên ngành Mẹ & Bé trên TikTok Shop.',
-      'Tổ chức 12 phiên Mega Livestream (3 phiên/tuần) kết hợp Hot Mom & chuyên gia dinh dưỡng.',
-      'Loại bỏ từ khóa tiêu tiền kém hiệu quả, dồn ngân sách cho SKU Thùng 110ml & 180ml.'
+      'Tăng ngân sách quảng cáo (6,0 Tr Ads & TT) vào nhóm từ khóa tìm kiếm có chuyển đổi tốt.',
+      'Triển khai combo 2–3 lon tặng quà nhỏ/giảm giá có kiểm soát, giữ vững biên lợi nhuận.',
+      'Hợp tác KOC mẹ & bé review ngắn trên TikTok, livestream khung 20h–22h, phản hồi chat dưới 5–15 phút · Mục tiêu: 140 lon (+75%), hủy đơn < 3%.'
     ]
   },
   {
     month: 'Tháng 3',
-    phase: 'Bùng nổ & Giữ chân',
-    revenue: 800,
-    marketing: 175,
-    profit: 113,
-    orders: 1589,
-    aov: 503000,
-    roas: 4.57,
-    focus: 'Mega Sale Ngày Đôi, Combo 2 Thùng & Zalo OA Remarketing',
+    phase: 'Giữ chân & Mở rộng',
+    revenue: 75.8,
+    cogs: 59.0,
+    grossProfit: 16.8,
+    adsMedia: 7.5,
+    feesPromoPack: 6.0,
+    marketing: 13.5,
+    totalCost: 72.5,
+    profit: 3.3,
+    orders: 200,
+    aov: 379000,
+    roas: 10.11,
+    focus: 'Tăng tỷ lệ khách mua lại (repeat) và tối ưu lợi nhuận ròng',
+    kpiSummary: '200 lon (+43%) · Khách quay lại ≥ 20% · Lãi 3,30 Tr',
     milestones: [
-      'Dồn lực chiến dịch Mega Sale Ngày Đôi với Combo 2 Thùng + Quà tặng Balo đẩy AOV vượt 500K.',
-      'Kích hoạt chuỗi Zalo OA nhắc tái mua Ngày 25 cho tệp khách hàng Tháng 1 & Tháng 2.',
-      'Đạt tỷ lệ mua lại 28%, ROAS toàn chiến dịch 4,20x và tổng doanh thu 1,85 Tỷ VNĐ.'
+      'Chạy remarketing và gửi voucher tri ân (GROW20K) cho khách T1–T2 đúng chu kỳ hết sữa 3–4 tuần/lon.',
+      'Tổ chức mini-game/tích điểm đổi quà khi đánh giá trung thực; cắt giảm từ khóa tốn tiền ít ra đơn.',
+      'Tổng kết số liệu, kiểm soát tồn kho theo nguyên tắc FEFO · Mục tiêu: 200 lon (+43%), tỷ lệ quay lại ≥ 20%, lãi ròng 3,30 Tr VNĐ.'
     ]
   }
 ];
 
+export const PNL_SUMMARY_ROWS = [
+  { label: 'Sản lượng bán (lon)', m1: '80', m2: '140', m3: '200', total: '420', pct: '—', highlight: false },
+  { label: 'Doanh thu dự kiến (VNĐ)', m1: '30.320.000', m2: '53.060.000', m3: '75.800.000', total: '159.180.000', pct: '100,0%', highlight: 'revenue' },
+  { label: 'Giá vốn hàng bán – COGS (295K/lon)', m1: '23.600.000', m2: '41.300.000', m3: '59.000.000', total: '123.900.000', pct: '77,8%', highlight: false },
+  { label: 'Lợi nhuận gộp (84K/lon)', m1: '6.720.000', m2: '11.760.000', m3: '16.800.000', total: '35.280.000', pct: '22,2%', highlight: false },
+  { label: 'Chi phí Ads & truyền thông', m1: '3.500.000', m2: '6.000.000', m3: '7.500.000', total: '17.000.000', pct: '10,7%', highlight: false },
+  { label: 'Phí sàn, voucher, đóng gói', m1: '2.400.000', m2: '4.200.000', m3: '6.000.000', total: '12.600.000', pct: '7,9%', highlight: false },
+  { label: 'Tổng chi phí (COGS + VH)', m1: '29.500.000', m2: '51.500.000', m3: '72.500.000', total: '153.500.000', pct: '96,4%', highlight: false },
+  { label: 'Lợi nhuận ròng ước tính', m1: '820.000', m2: '1.560.000', m3: '3.300.000', total: '5.680.000', pct: '3,6%', highlight: 'profit' }
+];
+
 export const BUDGET_ALLOCATION = [
-  { name: 'Quảng cáo sàn (Shopee & TikTok Ads)', share: 40, amount: 176, color: '#C8102E' },
-  { name: 'Booking KOC & Affiliate Mẹ & Bé', share: 25, amount: 110, color: '#0F294A' },
-  { name: 'Voucher, Quà tặng (GWP) & Flash Sale', share: 20, amount: 88, color: '#D99B26' },
-  { name: 'Sản xuất Nội dung & Vận hành Live', share: 15, amount: 66, color: '#10B981' }
+  { name: 'Quảng cáo sàn (Shopee/TikTok Ads)', share: 37.2, amount: 11.0, purpose: 'Chạy từ khóa tìm kiếm, quảng cáo khám phá & phiên live' },
+  { name: 'Phí sàn TMĐT & thanh toán (~5% DT)', share: 26.9, amount: 7.96, purpose: 'Phí cố định, phí thanh toán trên đơn hàng thành công' },
+  { name: 'KOC / Video / Seeding truyền thông', share: 20.3, amount: 6.0, purpose: 'Sản xuất video ngắn, hợp tác KOC mẹ & bé review' },
+  { name: 'Voucher / Freeship / Khuyến mãi', share: 10.0, amount: 2.96, purpose: 'Mã giảm giá đơn đầu, combo 2–3 lon, ưu đãi khách quay lại' },
+  { name: 'Đóng gói chống sốc & bao bì (~4K/lon)', share: 5.6, amount: 1.68, purpose: 'Hộp carton, xốp bóng khí bảo vệ lon thiếc' }
 ];
 
 export const CHANNEL_MIX = [
-  { channel: 'Shopee Mall', share: 55, revenue: 1017.5, orders: 2120, color: '#EE4D2D' },
-  { channel: 'TikTok Shop', share: 32, revenue: 592.0, orders: 1233, color: '#0F294A' },
-  { channel: 'Lazada Mall', share: 13, revenue: 240.5, orders: 501, color: '#1A40B8' }
+  { channel: 'Shopee', share: 60, revenue: 95.51, orders: 252, color: '#136F43' },
+  { channel: 'TikTok Shop', share: 30, revenue: 47.75, orders: 126, color: '#2D8A5B' },
+  { channel: 'Lazada', share: 10, revenue: 15.92, orders: 42, color: '#8CCCAE' }
 ];
 
+export const ESTIMATOR_ITEMS = [
+  {
+    id: 'units',
+    label: 'Sản lượng bán dự kiến (3 tháng)',
+    description: 'Mặc định: T1 80 + T2 140 + T3 200 = 420 lon (COGS 295K/lon)',
+    unit: 'lon',
+    defaultAmount: 420,
+    min: 180,
+    max: 900,
+    step: 20
+  },
+  {
+    id: 'ads',
+    label: 'Quảng cáo sàn (Shopee / TikTok Ads)',
+    description: 'Từ khóa tìm kiếm, quảng cáo khám phá & đẩy phiên livestream',
+    unit: 'Tr',
+    defaultAmount: 11,
+    min: 4,
+    max: 24,
+    step: 1
+  },
+  {
+    id: 'koc',
+    label: 'KOC / Video / Seeding truyền thông',
+    description: 'Video ngắn giới thiệu, KOC mẹ & bé review tạo độ tin cậy',
+    unit: 'Tr',
+    defaultAmount: 6,
+    min: 2,
+    max: 14,
+    step: 0.5
+  },
+  {
+    id: 'promo',
+    label: 'Voucher / Freeship / Khuyến mãi',
+    description: 'Mã giảm 15K–20K đơn đầu, combo 2–3 lon & mã khách quay lại',
+    unit: 'Tr',
+    defaultAmount: 2.96,
+    min: 1,
+    max: 8,
+    step: 0.5
+  }
+];
+
+/* PHẦN 9 – NGUYỄN LÊ YẾN TRANG: Rủi ro, đạo đức, tổng kết & tài liệu tham khảo */
 export const RISKS_DATA = [
   {
-    risk: 'Hàng giả, hàng nhái & đại lý phá giá trên sàn',
+    risk: 'Móp lon khi vận chuyển',
     severity: 'Cao',
-    impact: 'Làm giảm uy tín thương hiệu, mất đơn từ khách hàng nhạy cảm về giá.',
+    impact: 'Khách hàng có thể từ chối nhận hoặc hoàn trả sản phẩm khi lon thiếc bị móp méo.',
     mitigation:
-      'Gắn huy hiệu Mall chính hãng nổi bật ở ảnh bìa, dùng tem xác thực QR từng thùng và áp dụng GWP (quà tặng độc quyền) thay vì giảm giá trực tiếp để giữ giá niêm yết.'
+      'Đóng gói hai lớp bóng khí và hộp carton cứng; quay video quá trình đóng hàng để đối chiếu với đơn vị vận chuyển.'
   },
   {
-    risk: 'Sàn TMĐT điều chỉnh tăng phí cố định & phí dịch vụ',
+    risk: 'Cạnh tranh giá với shop lớn / Mall',
     severity: 'Trung bình – Cao',
-    impact: 'Thu hẹp biên lợi nhuận ròng nếu phụ thuộc hoàn toàn vào quảng cáo trả phí.',
+    impact: 'Khó cạnh tranh nếu giảm giá sâu; có thể làm giảm biên lợi nhuận ròng vốn còn mỏng.',
     mitigation:
-      'Đẩy mạnh lưu lượng tự nhiên từ TikTok Video, tăng AOV bằng Combo 2 Thùng để chia sẻ tỷ lệ phí vận chuyển/đơn và kéo khách quay lại qua Zalo OA với chi phí 0đ quảng cáo.'
+      'Không chạy đua giảm giá sâu. Tập trung combo tiện lợi 2–3 lon, tư vấn nhanh, cam kết hạn sử dụng xa (date mới) và chăm sóc hậu mãi.'
   },
   {
-    risk: 'Móp méo lon thiếc hoặc rò rỉ hộp sữa khi vận chuyển xa',
-    severity: 'Trung bình',
-    impact: 'Gây đánh giá 1 sao, tăng tỷ lệ hoàn hàng và chi phí đổi trả.',
+    risk: 'Chi phí quảng cáo vượt ngân sách',
+    severity: 'Cao',
+    impact: 'Chi phí tăng nhưng không tạo đủ đơn hàng, làm giảm mạnh lợi nhuận thực tế.',
     mitigation:
-      'Áp dụng quy chuẩn đóng gói Carton 5 lớp + xốp chống sốc góc; tách tồn kho 2 miền TP.HCM & Hà Nội để ưu tiên giao Hỏa tốc 2H hoặc giao nội vùng.'
+      'Đặt giới hạn ngân sách theo ngày; thường xuyên rà soát ROAS, chi phí trên mỗi đơn (CIR) và tạm dừng ngay nhóm quảng cáo kém hiệu quả.'
   },
   {
-    risk: 'Đối thủ tung khuyến mãi mạnh trong các ngày Mega Sale',
+    risk: 'Khách hàng chưa tin tưởng gian hàng mới',
     severity: 'Trung bình',
-    impact: 'Tăng giá thầu quảng cáo (CPC) và phân tán sự chú ý của mẹ bỉm.',
+    impact: 'Tỷ lệ chuyển đổi thấp, ít đánh giá thực tế và khó tạo đơn tự nhiên ở tháng đầu.',
     mitigation:
-      'Đặt lịch đấu thầu từ khóa từ sớm trước D-Day 5 ngày, giữ chân tệp khách đã thêm giỏ hàng bằng Flash Sale 0h/12h và tận dụng KOC bác sĩ nhi khoa tạo độ tin cậy khác biệt.'
+      'Cung cấp hình ảnh, thông tin sản phẩm rõ ràng (lô/date, hóa đơn); phản hồi nhanh dưới 5–15 phút; khuyến khích khách để lại đánh giá trung thực.'
+  },
+  {
+    risk: 'Tồn kho hoặc sản phẩm gần hết hạn',
+    severity: 'Trung bình',
+    impact: 'Tăng chi phí lưu kho và nguy cơ không bán được hàng đúng thời điểm.',
+    mitigation:
+      'Theo dõi hạn sử dụng theo lô, nhập hàng sát nhu cầu từng tháng (80 → 140 → 200 lon) và xuất kho theo nguyên tắc hàng gần hạn xuất trước (FEFO).'
   }
 ];
 
 export const ETHICS_POINTS = [
   {
-    title: 'Tuân thủ Nghị định về kinh doanh & quảng cáo sản phẩm dinh dưỡng cho trẻ nhỏ',
+    title: 'Tuân thủ Nghị định 100/2014/NĐ-CP về dinh dưỡng trẻ nhỏ',
     detail:
-      'Không quảng cáo sản phẩm thay thế sữa mẹ cho trẻ dưới 24 tháng tuổi; luôn hiển thị khuyến nghị nuôi con bằng sữa mẹ hoàn toàn trong 6 tháng đầu đời.'
+      'Không quảng cáo sản phẩm thay thế sữa mẹ cho trẻ dưới 24 tháng tuổi; trọng tâm truyền thông hướng đến dòng GrowPLUS+ Đỏ cho trẻ trên 1 tuổi (1–10 tuổi) kèm khuyến nghị nuôi con bằng sữa mẹ.'
   },
   {
     title: 'Minh bạch thông tin dinh dưỡng & không phóng đại công dụng',
     detail:
-      'Mọi thông tin về công thức FDI, hàm lượng HMO/FOS/Canxi được trích dẫn trung thực theo công bố chính thức của Nutifood và Viện NNRIS Thụy Điển.'
+      'Công bố đúng thành phần (MCT, DHA, Canxi/D3, Sắt, Kẽm, FOS, 2\'-FL HMO, Lysin) và nêu rõ sản phẩm là thực phẩm dinh dưỡng bổ sung, không thay thế thuốc.'
   },
   {
-    title: 'Trung thực trong đánh giá & nội dung KOC/Affiliate',
+    title: 'Trung thực trong đánh giá & nội dung KOC / Seeding',
     detail:
-      'Yêu cầu KOC sử dụng sản phẩm thực tế, gắn nhãn nội dung hợp tác thương mại rõ ràng theo chuẩn chính sách của TikTok Shop và Shopee.'
+      'Khuyến khích khách hàng để lại đánh giá trung thực kèm hình ảnh thực tế, không mua đánh giá ảo hay đăng thông tin sai lệch về sản phẩm đối thủ.'
   },
   {
-    title: 'Phát triển bền vững & bao bì thân thiện môi trường',
+    title: 'Minh bạch số liệu dự toán học thuật',
     detail:
-      'Sử dụng thùng carton tái chế đạt chuẩn FSC và khuyến khích phụ huynh thu gom vỏ hộp sữa tái chế sau khi sử dụng.'
+      'Mức giá bán TB (379K/lon), giá vốn (295K/lon), sản lượng 420 lon và lợi nhuận ròng 5,68 Tr là giả định dự toán của bài tập nhóm, không phải số liệu kinh doanh thực tế của NutiFood.'
   }
 ];
 
 export const REFERENCES_DATA = [
   {
-    source: 'Nutifood Việt Nam (2025)',
-    title: 'Thông tin sản phẩm Nutifood GrowPLUS+ Đỏ & Công thức FDI phát triển bởi Viện NNRIS Thụy Điển',
-    detail: 'Cổng thông tin chính thức Nutifood (nutifood.com.vn)'
+    source: 'NutiFood Việt Nam',
+    title: 'Thông tin chính thức thương hiệu NutiFood & sản phẩm GrowPLUS+ Đỏ (1+ tuổi)',
+    detail: 'Website chính thức: https://nutifood.com.vn/'
   },
   {
-    source: 'NielsenIQ Việt Nam (2024 – 2025)',
-    title: 'Báo cáo đo lường bán lẻ thị trường Sữa bột pha sẵn trẻ em tại Việt Nam',
-    detail: 'Dữ liệu thị phần sản lượng và doanh thu ngành hàng Sữa trẻ em'
+    source: 'NielsenIQ Việt Nam (2019 – 2024)',
+    title: 'Ghi nhận vị thế dẫn đầu thị phần doanh thu sữa bột & sữa bột pha sẵn trẻ em của GrowPLUS+',
+    detail: 'Dữ liệu trích dẫn trong phân tích SWOT (Phần 4)'
   },
   {
-    source: 'Metric.vn (2025)',
-    title: 'Báo cáo Toàn cảnh Thị trường Sàn Thương mại Điện tử Việt Nam – Ngành hàng Mẹ & Bé',
-    detail: 'Thống kê doanh thu Shopee, TikTok Shop, Lazada nhóm ngành Sữa & Thực phẩm cho bé'
+    source: 'USPTO (Hoa Kỳ)',
+    title: 'Bằng sáng chế bảo hộ Công thức FDI độc quyền của NutiFood',
+    detail: 'Cơ sở khoa học lợi thế cạnh tranh (Phần 4)'
   },
   {
-    source: 'Shopee Seller Education Hub',
-    title: 'Tài liệu tối ưu SEO sản phẩm, Shopee Mall & Chiến lược đấu thầu Shopee Ads hiệu quả',
-    detail: 'Học viện Shopee (banhang.shopee.vn)'
+    source: 'Metric VN',
+    title: 'Số liệu doanh thu ngành sữa công thức & sữa nước trên sàn TMĐT Việt Nam',
+    detail: 'Thị phần Shopee, TikTok Shop, Lazada & xu hướng Shop Mall hóa (Phần 3)'
   },
   {
-    source: 'TikTok Shop Academy Việt Nam',
-    title: 'Cẩm nang Shoppertainment, Livestream chuyển đổi cao & Mạng lưới Tiếp thị Liên kết KOC',
-    detail: 'Trung tâm Đào tạo Nhà bán hàng TikTok Shop'
+    source: 'Dự toán tài chính Phần 8 (Nội bộ nhóm)',
+    title: 'Bảng giả định giá bán, COGS, ngân sách vận hành – marketing 29,6 Tr & P&L 3 tháng',
+    detail: 'Cơ sở thống nhất số liệu Phần 8 và Phần 9'
   },
   {
     source: 'Chính phủ Việt Nam',
-    title: 'Nghị định 100/2014/NĐ-CP quy định về kinh doanh và sử dụng các sản phẩm dinh dưỡng dùng cho trẻ nhỏ',
-    detail: 'Cơ sở pháp lý chuẩn mực đạo đức truyền thông ngành sữa'
+    title: 'Nghị định 100/2014/NĐ-CP về kinh doanh và sử dụng sản phẩm dinh dưỡng cho trẻ nhỏ',
+    detail: 'Cơ sở pháp lý chuẩn mực đạo đức quảng cáo ngành sữa'
   }
 ];
+
+export const ACADEMIC_DISCLAIMER =
+  'Ghi chú: Các mức giá, sản lượng (420 lon), doanh thu (159.180.000đ) và kết quả lợi nhuận ròng (5.680.000đ) là số liệu dự toán theo giả định của bài tập môn Thương mại điện tử, không phải kết quả kinh doanh thực tế của doanh nghiệp.';

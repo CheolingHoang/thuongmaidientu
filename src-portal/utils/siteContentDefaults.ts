@@ -7,81 +7,81 @@ export const DEFAULT_SITE_CONTENT: SiteContentConfig = {
   heroTitleHighlight: 'Nutifood',
   heroTitleAccent: 'GrowPLUS+ Đỏ.',
   heroSubtitle:
-    'Chiến dịch tăng trưởng 3 tháng cho sữa bột pha sẵn 110ml/180ml và sữa bột lon 850g/900g ứng dụng công thức FDI Thụy Điển trên Shopee Mall, TikTok Shop và Lazada Mall.',
-  heroBadgeTop: 'Công thức FDI Thụy Điển',
-  footerAuthor: 'Hoang Trong Tin',
-  footerRightText: 'Chiến dịch 3 tháng trên Shopee Mall, TikTok Shop & Lazada Mall',
+    'Kế hoạch kinh doanh 3 tháng quy mô gian hàng trực tuyến cho sữa bột Nutifood GrowPLUS+ Đỏ (1+ tuổi) lon 850g/900g ứng dụng công thức FDI sáng chế USPTO trên Shopee, TikTok Shop và Lazada.',
+  heroBadgeTop: 'Công thức FDI · Bằng sáng chế USPTO',
+  footerAuthor: 'Nhóm 9 Thành Viên TMĐT',
+  footerRightText: 'Kế hoạch bán hàng 3 tháng · Shopee, TikTok Shop & Lazada',
   academic: {
     school: 'Trường Cao đẳng Bách Khoa Sài Gòn (BKC)',
     faculty: 'Khoa Kinh tế',
     subject: 'Thương mại điện tử',
     academicYear: '2025 – 2028',
     classCode: '',
-    groupName: '',
+    groupName: 'Nhóm 9 thành viên',
     lecturer: ''
   },
   heroKpis: [
     {
-      target: 1.85,
+      target: 159.18,
       decimals: 2,
-      suffix: ' Tỷ',
+      suffix: ' Tr',
       label: 'Doanh thu mục tiêu 3 tháng (VNĐ)'
     },
     {
-      target: 3854,
+      target: 420,
       decimals: 0,
-      suffix: '',
-      label: 'Tổng đơn hàng dự kiến (AOV 480K)'
+      suffix: ' lon',
+      label: 'Tổng sản lượng bán dự kiến (TB 379K/lon)'
     },
     {
-      target: 4.2,
+      target: 29.6,
+      decimals: 1,
+      suffix: ' Tr',
+      label: 'Ngân sách vận hành & MKT (Ads & TT 17 Tr)'
+    },
+    {
+      target: 5.68,
       decimals: 2,
-      suffix: 'x',
-      label: 'ROAS mục tiêu (Ngân sách 440 Tr)'
-    },
-    {
-      target: 28,
-      decimals: 0,
-      suffix: '%',
-      label: 'Tỷ lệ tái mua sau chu kỳ 25 ngày'
+      suffix: ' Tr',
+      label: 'Lợi nhuận ròng ước tính (3,6% DT)'
     }
   ],
   channels: [
     {
-      name: 'Shopee Mall',
-      share: 55,
-      revenue: 1017.5,
-      orders: 2120,
-      detail: 'Kênh chủ lực tìm kiếm từ khóa và Thùng 48 hộp 110ml/180ml.'
+      name: 'Shopee',
+      share: 60,
+      revenue: 95.51,
+      orders: 252,
+      detail: 'Kênh chủ lực: Shopee Ads tìm kiếm, tối ưu tiêu đề SEO và voucher mở bán 15K–20K.'
     },
     {
       name: 'TikTok Shop',
-      share: 32,
-      revenue: 592.0,
-      orders: 1233,
-      detail: 'Bùng nổ qua 12 phiên Mega Livestream và 65+ KOC mẹ bỉm.'
+      share: 30,
+      revenue: 47.75,
+      orders: 126,
+      detail: 'Kéo chuyển đổi qua video ngắn, KOC mẹ & bé và livestream khung giờ 20h–22h.'
     },
     {
-      name: 'Lazada Mall',
-      share: 13,
-      revenue: 240.5,
-      orders: 501,
-      detail: 'Phủ tệp khách hàng trung thành săn deal Ngày Đôi & Lon 850g.'
+      name: 'Lazada',
+      share: 10,
+      revenue: 15.92,
+      orders: 42,
+      detail: 'Kênh mở rộng tiếp cận tệp phụ huynh ưu tiên nguồn gốc chính hãng & ngày đôi.'
     }
   ],
-  overviewTitleLine1: 'Dinh dưỡng chuẩn Thụy Điển.',
-  overviewTitleLine2: 'Dẫn đầu phân khúc trẻ em Việt.',
+  overviewTitleLine1: 'Dinh dưỡng chuyên biệt.',
+  overviewTitleLine2: 'Kế hoạch thực chiến trên sàn TMĐT.',
   overviewChartHeadline:
-    'Shopee Mall và TikTok Shop đóng góp 87% tổng doanh thu mục tiêu 1,85 Tỷ VNĐ.',
+    'Shopee và TikTok Shop đóng góp 90% tổng doanh thu mục tiêu 159,18 Tr VNĐ (420 lon).',
   overviewParagraph1:
-    "Nutifood GrowPLUS+ Đỏ ứng dụng công thức FDI độc quyền từ Viện Nghiên cứu Dinh dưỡng Nutifood Thụy Điển (NNRIS), kết hợp HMO (2'-FL), chất xơ FOS/Inulin cùng Kẽm và Vitamin A-C-E giúp bé đề kháng khỏe, tiêu hóa tốt và tăng cân đều đặn.",
+    "Nutifood GrowPLUS+ Đỏ là dòng sản phẩm dinh dưỡng của Công ty CP Thực phẩm Dinh dưỡng NutiFood (thành lập 29/03/2000), dành cho trẻ suy dinh dưỡng, thấp còi trên 1 tuổi với công thức FDI được USPTO (Mỹ) cấp bằng sáng chế gồm 2'-FL HMO, FOS/Inulin, MCT, DHA, Kẽm và Canxi.",
   overviewParagraph2:
-    'Kế hoạch tập trung vào chân dung Mẹ Bỉm Hiện Đại (24 – 38 tuổi) sinh sống tại TP.HCM, Hà Nội, Đà Nẵng, Cần Thơ & đô thị vệ tinh; ưu tiên gian hàng chính hãng Mall để xóa bỏ lo ngại hàng giả, cận date và móp méo khi giao thùng nặng.',
+    'Ở quy mô gian hàng khởi chạy 3 tháng, nhóm tập trung vào nhóm cha mẹ trẻ 25–38 tuổi mua sữa định kỳ trên Shopee, TikTok Shop và Lazada, giải quyết 3 rào cản lớn nhất: nguồn gốc chính hãng, hạn sử dụng xa và đóng gói chống móp lon thiếc.',
   persona: {
-    name: 'Mẹ Bỉm Hiện Đại (24 – 38 tuổi)',
-    locations: 'TP.HCM, Hà Nội, Đà Nẵng, Cần Thơ & đô thị vệ tinh',
-    income: 'Thu nhập hộ gia đình trung bình – khá (15 – 35 triệu/tháng)',
-    childAge: 'Có con nhỏ từ 1 – 6 tuổi (giai đoạn vàng tăng cân & đi nhà trẻ)'
+    name: 'Cha mẹ trẻ & Người chăm sóc trẻ (25 – 38 tuổi)',
+    locations: 'TP.HCM, Hà Nội, Đà Nẵng, Cần Thơ, Bình Dương & đô thị',
+    income: 'Hộ gia đình trung bình khá (12 – 30 triệu/tháng · chi 15–25% cho sữa)',
+    childAge: 'Con nhỏ 1 – 6 tuổi (tần suất mua lặp lại 1–2 lần/tháng)'
   },
   images: {
     heroFarmUrl: '',
@@ -100,143 +100,150 @@ export const DEFAULT_SITE_CONTENT: SiteContentConfig = {
   },
   skuPricing: [
     {
-      sku: 'Lốc 4 hộp pha sẵn 110ml',
-      spec: '4 hộp × 110ml',
-      listPrice: 48000,
-      salePrice: 42000,
-      role: 'Sản phẩm mồi (Traffic Driver)',
-      roleTone: 'blue',
-      note: 'Giúp khách mới cho bé thử vị với chi phí thấp, kéo lượt truy cập & đánh giá 5 sao đầu tiên.'
-    },
-    {
-      sku: 'Thùng 48 hộp pha sẵn 110ml',
-      spec: '48 hộp × 110ml',
-      listPrice: 435000,
-      salePrice: 395000,
-      role: 'Best-seller chủ lực',
+      sku: 'Sữa bột GrowPLUS+ Đỏ – Lon 900g',
+      spec: 'Lon thiếc 900g (trẻ 1+ tuổi)',
+      listPrice: 395000,
+      salePrice: 369000,
+      role: 'SKU chủ lực hút khách',
       roleTone: 'red',
-      note: 'Chiếm ~45% tổng sản lượng đơn hàng. Dễ áp dụng Voucher 20K và chạy Shopee Search Ads.'
+      note: 'Đầu phễu tham chiếu giá bán thấp hơn TB 379K, tối ưu từ khóa "sữa GrowPLUS+ 900g" trên Shopee.'
     },
     {
-      sku: 'Thùng 48 hộp pha sẵn 180ml',
-      spec: '48 hộp × 180ml',
-      listPrice: 695000,
-      salePrice: 635000,
-      role: 'Tối ưu AOV',
-      roleTone: 'gold',
-      note: 'Phù hợp gia đình có bé 2–6 tuổi uống 2 hộp/ngày, đẩy giá trị đơn hàng trung bình lên > 500K.'
-    },
-    {
-      sku: 'Lon sữa bột 850g / 900g',
-      spec: 'Lon thiếc 850g / 900g',
-      listPrice: 425000,
+      sku: 'Sữa bột GrowPLUS+ Đỏ – Lon 850g',
+      spec: 'Lon thiếc 850g (công thức FDI)',
+      listPrice: 415000,
       salePrice: 389000,
-      role: 'Khách hàng trung thành',
+      role: 'SKU biên lợi nhuận tốt',
       roleTone: 'navy',
-      note: 'Phục vụ thói quen pha sữa ấm buổi tối, kết hợp bán chéo cùng thùng pha sẵn.'
+      note: 'Phối hợp cùng lon 900g để tạo mức giá bán trung bình dự toán 379.000đ/lon (COGS 295.000đ/lon).'
     },
     {
-      sku: 'Combo 2 Thùng 110ml + Quà tặng',
-      spec: '96 hộp × 110ml + Balo/Đồ chơi',
-      listPrice: 870000,
-      salePrice: 769000,
-      role: 'Đẩy mạnh Ngày Đôi & Livestream',
+      sku: 'Combo 2 Lon GrowPLUS+ Đỏ (850g/900g)',
+      spec: '2 lon thiếc + quà tặng nhỏ / freeship',
+      listPrice: 790000,
+      salePrice: 745000,
+      role: 'Nâng giá trị đơn (AOV)',
+      roleTone: 'gold',
+      note: 'Đẩy mạnh từ Tháng 2 giúp tối ưu chi phí đóng gói & phí ship trên mỗi đơn vị lon sữa.'
+    },
+    {
+      sku: 'Combo 3 Lon Tiết Kiệm + Quà',
+      spec: '3 lon thiếc + voucher tái mua',
+      listPrice: 1185000,
+      salePrice: 1105000,
+      role: 'Khách hàng trung thành',
       roleTone: 'emerald',
-      note: 'Chủ lực chốt đơn trong 12 phiên Mega Livestream và Ngày Đôi 8.8 / 9.9 / 10.10.'
+      note: 'Phù hợp gia đình dùng định kỳ 2–3 tháng, giảm chi phí quảng cáo tìm khách mới.'
+    },
+    {
+      sku: 'Sữa pha sẵn 110ml / 180ml (Bán kèm)',
+      spec: 'Lốc 4 hộp giấy 110ml / 180ml',
+      listPrice: 48000,
+      salePrice: 44000,
+      role: 'Sản phẩm dùng thử / chéo',
+      roleTone: 'blue',
+      note: 'Bán kèm giỏ hàng giúp bé mang đi học tiện lợi và kéo đánh giá đầu tiên cho gian hàng mới.'
     }
   ],
   zaloOa: {
-    accountName: 'Nutifood GrowPLUS+ Official OA',
-    triggerTiming: 'Ngày thứ 25 sau khi giao thành công Thùng 48 hộp',
-    voucherCode: 'GROW40K',
+    accountName: 'GrowPLUS+ Đỏ Shop Official',
+    triggerTiming: 'Ngày thứ 21 – 25 sau khi giao lon 850g/900g (chu kỳ 3–4 tuần/lon)',
+    voucherCode: 'GROW20K',
     greeting: 'Chào mẹ Minh Anh',
-    body: 'Thùng GrowPLUS+ Đỏ 48 hộp của bé sắp hết rồi ạ. Mẹ đặt bổ sung sớm để không gián đoạn lộ trình tăng cân và đề kháng FDI từ Thụy Điển của con nhé.',
-    ctaButton: 'Nhận Voucher 40K ngay'
+    body: 'Lon Nutifood GrowPLUS+ Đỏ (850g/900g) của bé sắp dùng hết rồi ạ. Mẹ đặt sớm hoặc chọn combo 2–3 lon để giữ đều lộ trình dinh dưỡng FDI, cam kết date mới và đóng gói 2 lớp bóng khí chống móp.',
+    ctaButton: 'Nhận Voucher 20K tái mua'
   },
   monthlyForecast: [
     {
       month: 'Tháng 1',
-      phase: 'Khởi động & Tối ưu',
-      revenue: 400,
-      marketing: 110,
-      profit: 34,
-      orders: 910,
-      aov: 440000,
-      roas: 3.64,
-      focus: 'Chuẩn hóa Mall, SEO 100% SKU & gom đánh giá 5 sao',
+      phase: 'Khởi tạo & Chuẩn hóa',
+      revenue: 30.32,
+      marketing: 5.9,
+      profit: 0.82,
+      orders: 80,
+      aov: 379000,
+      roas: 8.66,
+      focus: 'Hoàn thiện gian hàng chuẩn SEO, có đơn hàng & đánh giá đầu tiên',
       milestones: [
-        'Hoàn thiện Gian hàng Chính hãng trên Shopee Mall, Lazada Mall & TikTok Shop.',
-        'Tối ưu tiêu đề SEO và bộ 5 ảnh sản phẩm cho toàn bộ 5 nhóm SKU chiến lược.',
-        'Chạy Shopee Search Ads nhóm từ khóa chính + booking 15 KOC mẹ bỉm tạo 150+ đánh giá 5 sao đầu tiên.'
+        'Hoàn thiện gian hàng Shopee, TikTok Shop chuẩn SEO (từ khóa, hình ảnh, mô tả & hồ sơ ngành sữa).',
+        'Chạy chương trình mở bán: voucher giảm 15K–20K, hỗ trợ freeship và đăng video giới thiệu.',
+        'Seeding Facebook/Zalo/TikTok, test Shopee Ads ngân sách nhỏ (3,5 Tr Ads & TT) · Mục tiêu: 80 lon, đánh giá ≥ 4,8/5 và 20–30 review kèm ảnh.'
       ]
     },
     {
       month: 'Tháng 2',
-      phase: 'Tăng tốc & Livestream',
-      revenue: 650,
-      marketing: 155,
-      profit: 79,
-      orders: 1355,
-      aov: 480000,
-      roas: 4.19,
-      focus: 'Mở rộng Affiliate 50+ KOC & 12 phiên Mega Livestream',
+      phase: 'Tăng tốc & Chuyển đổi',
+      revenue: 53.06,
+      marketing: 10.2,
+      profit: 1.56,
+      orders: 140,
+      aov: 379000,
+      roas: 8.84,
+      focus: 'Tăng lưu lượng truy cập (traffic) và tối ưu tỷ lệ chuyển đổi (CVR)',
       milestones: [
-        'Kích hoạt mạng lưới 50+ KOC Affiliate chuyên ngành Mẹ & Bé trên TikTok Shop.',
-        'Tổ chức 12 phiên Mega Livestream (3 phiên/tuần) kết hợp Hot Mom & chuyên gia dinh dưỡng.',
-        'Loại bỏ từ khóa tiêu tiền kém hiệu quả, dồn ngân sách cho SKU Thùng 110ml & 180ml.'
+        'Tăng ngân sách quảng cáo (6,0 Tr Ads & TT) vào nhóm từ khóa tìm kiếm có chuyển đổi tốt.',
+        'Triển khai combo 2–3 lon tặng quà nhỏ/giảm giá có kiểm soát, giữ vững biên lợi nhuận.',
+        'Hợp tác KOC mẹ & bé review ngắn trên TikTok, livestream khung 20h–22h, phản hồi chat dưới 5–15 phút · Mục tiêu: 140 lon (+75%), hủy đơn < 3%.'
       ]
     },
     {
       month: 'Tháng 3',
-      phase: 'Bùng nổ & Giữ chân',
-      revenue: 800,
-      marketing: 175,
-      profit: 113,
-      orders: 1589,
-      aov: 503000,
-      roas: 4.57,
-      focus: 'Mega Sale Ngày Đôi, Combo 2 Thùng & Zalo OA Remarketing',
+      phase: 'Giữ chân & Mở rộng',
+      revenue: 75.8,
+      marketing: 13.5,
+      profit: 3.3,
+      orders: 200,
+      aov: 379000,
+      roas: 10.11,
+      focus: 'Tăng tỷ lệ khách mua lại (repeat) và tối ưu lợi nhuận ròng',
       milestones: [
-        'Dồn lực chiến dịch Mega Sale Ngày Đôi với Combo 2 Thùng + Quà tặng Balo đẩy AOV vượt 500K.',
-        'Kích hoạt chuỗi Zalo OA nhắc tái mua Ngày 25 cho tệp khách hàng Tháng 1 & Tháng 2.',
-        'Đạt tỷ lệ mua lại 28%, ROAS toàn chiến dịch 4,20x và tổng doanh thu 1,85 Tỷ VNĐ.'
+        'Chạy remarketing và gửi voucher tri ân (GROW20K) cho khách T1–T2 đúng chu kỳ hết sữa 3–4 tuần/lon.',
+        'Tổ chức mini-game/tích điểm đổi quà khi đánh giá trung thực; cắt giảm từ khóa tốn tiền ít ra đơn.',
+        'Tổng kết số liệu, kiểm soát tồn kho theo nguyên tắc FEFO · Mục tiêu: 200 lon (+43%), tỷ lệ quay lại ≥ 20%, lãi ròng 3,30 Tr VNĐ.'
       ]
     }
   ],
   risks: [
     {
-      risk: 'Hàng giả, hàng nhái & đại lý phá giá trên sàn',
+      risk: 'Móp lon khi vận chuyển',
       severity: 'Cao',
-      impact: 'Làm giảm uy tín thương hiệu, mất đơn từ khách hàng nhạy cảm về giá.',
+      impact: 'Khách hàng có thể từ chối nhận hoặc hoàn trả sản phẩm khi lon thiếc bị móp méo.',
       mitigation:
-        'Gắn huy hiệu Mall chính hãng nổi bật ở ảnh bìa, dùng tem xác thực QR từng thùng và áp dụng GWP (quà tặng độc quyền) thay vì giảm giá trực tiếp để giữ giá niêm yết.'
+        'Đóng gói hai lớp bóng khí và hộp carton cứng; quay video quá trình đóng hàng để đối chiếu với đơn vị vận chuyển.'
     },
     {
-      risk: 'Sàn TMĐT điều chỉnh tăng phí cố định & phí dịch vụ',
+      risk: 'Cạnh tranh giá với shop lớn / Mall',
       severity: 'Trung bình – Cao',
-      impact: 'Thu hẹp biên lợi nhuận ròng nếu phụ thuộc hoàn toàn vào quảng cáo trả phí.',
+      impact: 'Khó cạnh tranh nếu giảm giá sâu; có thể làm giảm biên lợi nhuận ròng vốn còn mỏng.',
       mitigation:
-        'Đẩy mạnh lưu lượng tự nhiên từ TikTok Video, tăng AOV bằng Combo 2 Thùng để chia sẻ tỷ lệ phí vận chuyển/đơn và kéo khách quay lại qua Zalo OA với chi phí 0đ quảng cáo.'
+        'Không chạy đua giảm giá sâu. Tập trung combo tiện lợi 2–3 lon, tư vấn nhanh, cam kết hạn sử dụng xa (date mới) và chăm sóc hậu mãi.'
     },
     {
-      risk: 'Móp méo lon thiếc hoặc rò rỉ hộp sữa khi vận chuyển xa',
-      severity: 'Trung bình',
-      impact: 'Gây đánh giá 1 sao, tăng tỷ lệ hoàn hàng và chi phí đổi trả.',
+      risk: 'Chi phí quảng cáo vượt ngân sách',
+      severity: 'Cao',
+      impact: 'Chi phí tăng nhưng không tạo đủ đơn hàng, làm giảm mạnh lợi nhuận thực tế.',
       mitigation:
-        'Áp dụng quy chuẩn đóng gói Carton 5 lớp + xốp chống sốc góc; tách tồn kho 2 miền TP.HCM & Hà Nội để ưu tiên giao Hỏa tốc 2H hoặc giao nội vùng.'
+        'Đặt giới hạn ngân sách theo ngày; thường xuyên rà soát ROAS, chi phí trên mỗi đơn (CIR) và tạm dừng ngay nhóm quảng cáo kém hiệu quả.'
     },
     {
-      risk: 'Đối thủ tung khuyến mãi mạnh trong các ngày Mega Sale',
+      risk: 'Khách hàng chưa tin tưởng gian hàng mới',
       severity: 'Trung bình',
-      impact: 'Tăng giá thầu quảng cáo (CPC) và phân tán sự chú ý của mẹ bỉm.',
+      impact: 'Tỷ lệ chuyển đổi thấp, ít đánh giá thực tế và khó tạo đơn tự nhiên ở tháng đầu.',
       mitigation:
-        'Đặt lịch đấu thầu từ khóa từ sớm trước D-Day 5 ngày, giữ chân tệp khách đã thêm giỏ hàng bằng Flash Sale 0h/12h và tận dụng KOC bác sĩ nhi khoa tạo độ tin cậy khác biệt.'
+        'Cung cấp hình ảnh, thông tin sản phẩm rõ ràng (lô/date, hóa đơn); phản hồi nhanh dưới 5–15 phút; khuyến khích khách để lại đánh giá trung thực.'
+    },
+    {
+      risk: 'Tồn kho hoặc sản phẩm gần hết hạn',
+      severity: 'Trung bình',
+      impact: 'Tăng chi phí lưu kho và nguy cơ không bán được hàng đúng thời điểm.',
+      mitigation:
+        'Theo dõi hạn sử dụng theo lô, nhập hàng sát nhu cầu từng tháng (80 → 140 → 200 lon) và xuất kho theo nguyên tắc hàng gần hạn xuất trước (FEFO).'
     }
   ],
-  conclusionTag: 'Tổng kết chiến dịch 90 ngày · Nutifood GrowPLUS+ Đỏ',
-  conclusionTitle: 'Sẵn sàng thuyết trình & triển khai trên 3 sàn TMĐT.',
+  conclusionTag: 'Tổng kết kế hoạch 3 tháng · Quy mô gian hàng TMĐT',
+  conclusionTitle: 'Khả thi, tinh gọn & sẵn sàng triển khai trên 3 sàn.',
   conclusionDescription:
-    'Toàn bộ 6 mô-đun chiến lược từ phân tích Viện NNRIS Thụy Điển, SEO 15 từ khóa, phễu 5 SKU, truyền thông đa kênh đến dự toán ROAS đã hoàn chỉnh.'
+    'Kế hoạch GrowPLUS+ Đỏ 3 tháng theo số liệu Phần 8 đạt mục tiêu 420 lon, doanh thu 159.180.000đ và lợi nhuận ròng 5.680.000đ trên ngân sách vận hành – marketing 29.600.000đ.'
 };
 
 function sanitizeImageUrl(url: unknown): string {

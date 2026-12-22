@@ -28,102 +28,102 @@ export const PRESET_TEAM_ACCOUNTS = [
   },
   {
     uid: 'user-member-01',
-    name: 'Nguyễn Minh Anh',
+    name: 'Nguyễn Đăng Khôi',
     email: 'tv01@nutifood-bkc.vn',
     password: DEFAULT_TEAM_PASSWORD,
-    mssv: '25000102',
-    phone: '0901000102',
+    mssv: '23002305',
+    phone: '',
     role: 'member',
     basePoints: 0,
-    note: 'Thành viên 01'
+    note: 'Phần 1 · Tổng quan đề tài'
   },
   {
     uid: 'user-member-02',
-    name: 'Trần Gia Bảo',
+    name: 'Huỳnh Vũ Uyên Thy',
     email: 'tv02@nutifood-bkc.vn',
     password: DEFAULT_TEAM_PASSWORD,
-    mssv: '25000103',
-    phone: '0901000103',
+    mssv: '23003374',
+    phone: '',
     role: 'member',
     basePoints: 0,
-    note: 'Thành viên 02'
+    note: 'Phần 2 · Thương hiệu & Sản phẩm'
   },
   {
     uid: 'user-member-03',
-    name: 'Lê Thảo Vy',
+    name: 'Nguyễn Lưu Thanh Trúc',
     email: 'tv03@nutifood-bkc.vn',
     password: DEFAULT_TEAM_PASSWORD,
-    mssv: '25000104',
-    phone: '0901000104',
+    mssv: '23000044',
+    phone: '',
     role: 'member',
     basePoints: 0,
-    note: 'Thành viên 03'
+    note: 'Phần 3 · Thị trường & Khách hàng'
   },
   {
     uid: 'user-member-04',
-    name: 'Phạm Quốc Huy',
+    name: 'Nguyễn Trọng Hoàng',
     email: 'tv04@nutifood-bkc.vn',
     password: DEFAULT_TEAM_PASSWORD,
-    mssv: '25000105',
-    phone: '0901000105',
+    mssv: '23002303',
+    phone: '',
     role: 'member',
     basePoints: 0,
-    note: 'Thành viên 04'
+    note: 'Phần 4 · Đối thủ & SWOT'
   },
   {
     uid: 'user-member-05',
-    name: 'Võ Ngọc Hân',
+    name: 'Nguyễn Đình Khoa',
     email: 'tv05@nutifood-bkc.vn',
     password: DEFAULT_TEAM_PASSWORD,
-    mssv: '25000106',
-    phone: '0901000106',
+    mssv: '23001379',
+    phone: '',
     role: 'member',
     basePoints: 0,
-    note: 'Thành viên 05'
+    note: 'Phần 5 · Từ khóa & SEO sàn'
   },
   {
     uid: 'user-member-06',
-    name: 'Đặng Tuấn Kiệt',
+    name: 'Nguyễn Quốc Duy',
     email: 'tv06@nutifood-bkc.vn',
     password: DEFAULT_TEAM_PASSWORD,
-    mssv: '25000107',
-    phone: '0901000107',
+    mssv: '23002304',
+    phone: '',
     role: 'member',
     basePoints: 0,
-    note: 'Thành viên 06'
+    note: 'Phần 6 · Giá, KM & Vận chuyển'
   },
   {
     uid: 'user-member-07',
-    name: 'Huỳnh Phương Linh',
+    name: 'Nguyễn Hoàng Hải',
     email: 'tv07@nutifood-bkc.vn',
     password: DEFAULT_TEAM_PASSWORD,
-    mssv: '25000108',
-    phone: '0901000108',
+    mssv: '23002296',
+    phone: '',
     role: 'member',
     basePoints: 0,
-    note: 'Thành viên 07'
+    note: 'Phần 7 · Kế hoạch bán hàng 3 sàn'
   },
   {
     uid: 'user-member-08',
-    name: 'Bùi Đức Mạnh',
+    name: 'Huỳnh Nghĩa Hiếu',
     email: 'tv08@nutifood-bkc.vn',
     password: DEFAULT_TEAM_PASSWORD,
-    mssv: '25000109',
-    phone: '0901000109',
+    mssv: '23002410',
+    phone: '',
     role: 'member',
     basePoints: 0,
-    note: 'Thành viên 08'
+    note: 'Phần 8 · Kế hoạch 3 tháng & Ngân sách'
   },
   {
     uid: 'user-member-09',
-    name: 'Đỗ Khánh Ngân',
+    name: 'Nguyễn Lê Yến Trang',
     email: 'tv09@nutifood-bkc.vn',
     password: DEFAULT_TEAM_PASSWORD,
-    mssv: '25000110',
-    phone: '0901000110',
+    mssv: '23000023',
+    phone: '',
     role: 'member',
     basePoints: 0,
-    note: 'Thành viên 09'
+    note: 'Phần 9 · Rủi ro, Tổng kết & Tham khảo'
   }
 ];
 

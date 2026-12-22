@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import {
   CalendarCheck,
   Check,
+  CheckCircle2,
   Copy,
   Film,
   Heart,
@@ -12,6 +13,7 @@ import {
   Share2,
   ShoppingBag,
   Sparkles,
+  Store,
   Tag,
   ThumbsUp,
   TrendingUp,
@@ -34,7 +36,12 @@ import {
   useTempoTransition
 } from '@animate-ui/react/utils/motion';
 import {
+  CHANNEL_PRICE_BENCHMARK,
+  CSKH_AND_GROWTH,
   LOGISTICS_POLICIES,
+  ORDER_WORKFLOW_STEPS,
+  PLATFORM_COMPLIANCE_NOTE,
+  PLATFORM_ROLLOUT_PLAN,
   PROMO_MECHANICS,
   SOCIAL_POSTS,
   VIDEO_STORYBOARD,
@@ -113,35 +120,92 @@ export default function PricingCreativeSection() {
               aria-hidden="true"
               className="mx-2.5 inline-block h-px w-5 shrink-0 bg-[#136F43]/35 align-middle"
             />
-            <span>Giá, Vận hành &amp; Truyền thông đa kênh</span>
+            <span>Phần 6 &amp; 7 · Giá, KM, Vận chuyển &amp; Bán hàng 3 sàn</span>
           </div>
 
           <div className="mt-4 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
             <h2 className="max-w-2xl font-display text-[32px] font-semibold leading-[1.08] tracking-[-0.03em] text-[#0C1B14] sm:text-[44px] lg:text-[52px]">
               Phễu giá giữ biên.
               <br />
-              Nội dung chạm đúng nỗi lo mẹ bỉm.
+              Vận hành chuẩn trên 3 sàn TMĐT.
             </h2>
             <p className="max-w-md text-[15px] leading-[1.6] text-[#465950]">
-              Kết hợp ma trận 5 SKU từ mồi dùng thử đến Combo 2 Thùng cùng chuẩn đóng gói Carton 5 lớp và chuỗi chạm đa kênh.
+              Tổng hợp chiến lược giá, khuyến mãi, đóng gói chống móp/FEFO (Nguyễn Quốc Duy) và kế hoạch mở bán, CSKH trên Shopee, TikTok Shop, Lazada (Nguyễn Hoàng Hải).
             </p>
           </div>
         </Reveal>
 
-        <Reveal y={20} className="mt-12">
+        <Reveal y={20} className="mt-10">
+          <LiquidGlassCard interactive={false} className="print-avoid-break overflow-hidden p-0">
+            <div className="flex flex-col justify-between gap-2 px-6 py-5 sm:flex-row sm:items-end sm:px-8">
+              <div>
+                <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#136F43]">
+                  Phần 6 · So sánh mặt bằng giá 4 kênh (Nguyễn Quốc Duy)
+                </div>
+                <h3 className="mt-1 font-display text-lg font-semibold tracking-tight text-[#0C1B14]">
+                  Chênh lệch tham chiếu so với khung giá niêm yết (MSRP)
+                </h3>
+              </div>
+              <span className="text-[11px] font-semibold text-[#136F43] md:hidden">
+                Vuốt ngang xem đủ 4 cột &rarr;
+              </span>
+            </div>
+            <div className="overflow-x-auto" style={{ borderTop: '1px solid var(--hairline)' }}>
+              <table className="w-full min-w-[680px] text-left text-xs">
+                <thead>
+                  <tr
+                    className="bg-white/45 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#465950]"
+                    style={{ borderBottom: '1px solid var(--hairline)' }}
+                  >
+                    <th className="px-6 py-3 sm:px-8">Loại gian hàng</th>
+                    <th className="px-4 py-3">Đặc điểm định giá</th>
+                    <th className="px-4 py-3">Chênh lệch</th>
+                    <th className="px-6 py-3 sm:pr-8">Điểm mạnh / Hạn chế</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {CHANNEL_PRICE_BENCHMARK.map((row) => (
+                    <tr
+                      key={row.channel}
+                      className="bg-white/20"
+                      style={{ borderBottom: '1px solid var(--hairline)' }}
+                    >
+                      <td className="px-6 py-3.5 align-top font-semibold text-[#0C1B14] sm:px-8">
+                        {row.channel}
+                      </td>
+                      <td className="px-4 py-3.5 align-top leading-relaxed text-[#465950]">
+                        {row.pricingStyle}
+                      </td>
+                      <td className="px-4 py-3.5 align-top">
+                        <span className="whitespace-nowrap rounded-full bg-[#EAF5EF] px-2.5 py-0.5 font-semibold text-[#136F43] tabular-nums">
+                          {row.diff}
+                        </span>
+                      </td>
+                      <td className="px-6 py-3.5 align-top leading-relaxed text-[#465950] sm:pr-8">
+                        {row.note}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </LiquidGlassCard>
+        </Reveal>
+
+        <Reveal y={20} className="mt-8">
         <LiquidGlassCard interactive={false} className="print-avoid-break overflow-hidden p-0">
           <div className="flex flex-col justify-between gap-2 px-6 py-6 sm:flex-row sm:items-end sm:px-8">
             <div>
               <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#136F43]">
-                Ma trận giá 5 nhóm SKU
+                Ma trận giá 5 nhóm SKU (Quy mô gian hàng)
               </div>
               <h3 className="mt-1 font-display text-xl font-semibold tracking-tight text-[#0C1B14]">
-                Phễu giá chuyển đổi từ dùng thử đến mua theo thùng
+                Phễu giá chuyển đổi từ lon lẻ đến combo 2–3 lon
               </h3>
             </div>
             <div className="flex flex-col items-start gap-1 sm:items-end">
-              <span className="text-xs text-[#465950] tabular-nums">
-                AOV mục tiêu toàn chiến dịch: 480.000đ
+              <span className="text-xs font-semibold text-[#136F43] tabular-nums">
+                Giá bán TB mục tiêu: 379.000đ/lon (COGS 295.000đ)
               </span>
               <span className="text-[11px] font-semibold text-[#136F43] md:hidden">
                 Vuốt ngang xem đủ 6 cột &rarr;
@@ -262,7 +326,7 @@ export default function PricingCreativeSection() {
             <div className="relative aspect-[16/8] w-full overflow-hidden rounded-[22px] border border-black/[0.07]">
               <img
                 src={fastDeliverySrc}
-                alt="Minh họa giao hàng Hỏa tốc 2H và đóng thùng Carton 5 lớp chống sốc"
+                alt="Minh họa đóng gói 2 lớp bóng khí, hộp carton cứng và vận chuyển lon sữa GrowPLUS+ Đỏ"
                 width={1200}
                 height={896}
                 loading="lazy"
@@ -271,10 +335,10 @@ export default function PricingCreativeSection() {
               />
               <div className="liquid-glass-smoked absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 rounded-xl px-4 py-2.5 text-xs text-white">
                 <span className="font-semibold">
-                  Vận hành Hỏa tốc 2H &amp; Carton 5 lớp chống sốc
+                  Đóng gói 2 lớp bóng khí + hộp carton cứng &middot; Quay video đối soát
                 </span>
                 <span className="rounded-full bg-[#FFCD00] px-2.5 py-0.5 text-[11px] font-semibold text-[#0C1B14] tabular-nums">
-                  Tỷ lệ móp &lt; 0,5%
+                  ~4.000đ/lon
                 </span>
               </div>
             </div>
@@ -315,20 +379,36 @@ export default function PricingCreativeSection() {
 
         <Reveal y={20} className="mt-10">
         <LiquidGlassCard interactive={false} className="print-avoid-break p-6 sm:p-8">
-          <Tabs defaultValue="video">
+          <Tabs defaultValue="platform">
             <div className="flex flex-col gap-4">
               <div>
                 <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#136F43]">
-                  Trung tâm nội dung đa kênh
+                  Phần 7 · Vận hành 3 sàn &amp; Truyền thông (Nguyễn Hoàng Hải)
                 </div>
                 <h3 className="mt-1 font-display text-2xl font-semibold tracking-tight text-[#0C1B14]">
-                  Video 45s, Poster, Mạng xã hội &amp; Zalo OA Ngày 25
+                  Kế hoạch 3 sàn, Video 45s, Poster, Mạng xã hội &amp; Zalo OA
                 </h3>
               </div>
 
               <div className="no-print">
                 <TabsHighlight className="inset-0 rounded-full bg-[#136F43] shadow-sm">
                   <TabsList className="flex w-full items-center gap-1 overflow-x-auto no-scrollbar rounded-full border border-white/75 bg-white/50 p-1 backdrop-blur-md md:inline-flex md:w-auto md:gap-0.5 lg:gap-1">
+                    <TabsHighlightItem value="platform">
+                      <TabsTrigger
+                        value="platform"
+                        onClick={(e) =>
+                          e.currentTarget.scrollIntoView({
+                            behavior: 'smooth',
+                            inline: 'center',
+                            block: 'nearest'
+                          })
+                        }
+                        className="relative z-[1] inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold text-[#465950] transition-colors data-[state=active]:text-white sm:min-h-[36px] md:gap-1 md:px-2.5 md:text-[11px] lg:gap-1.5 lg:px-3.5 lg:text-xs"
+                      >
+                        <Store className="h-3.5 w-3.5" strokeWidth={1.5} />
+                        <span>Kế hoạch 3 Sàn</span>
+                      </TabsTrigger>
+                    </TabsHighlightItem>
                     <TabsHighlightItem value="video">
                       <TabsTrigger
                         value="video"
@@ -390,7 +470,7 @@ export default function PricingCreativeSection() {
                         className="relative z-[1] inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold text-[#465950] transition-colors data-[state=active]:text-white sm:min-h-[36px] md:gap-1 md:px-2.5 md:text-[11px] lg:gap-1.5 lg:px-3.5 lg:text-xs"
                       >
                         <MessageCircle className="h-3.5 w-3.5" strokeWidth={1.5} />
-                        <span>Zalo OA Ngày 25</span>
+                        <span>Zalo OA tái mua</span>
                       </TabsTrigger>
                     </TabsHighlightItem>
                   </TabsList>
@@ -399,6 +479,86 @@ export default function PricingCreativeSection() {
             </div>
 
             <TabsContents className="mt-6">
+              <TabsContent value="platform" className="px-1.5 py-1.5">
+                <div className="grid gap-4 lg:grid-cols-3">
+                  {PLATFORM_ROLLOUT_PLAN.map((pl) => (
+                    <div
+                      key={pl.platform}
+                      className="liquid-glass-inset flex h-full flex-col rounded-2xl p-5"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <h4 className="font-display text-sm font-semibold text-[#0C1B14]">
+                          {pl.platform}
+                        </h4>
+                        <span className="rounded-full bg-[#EAF5EF] px-2.5 py-0.5 text-[10px] font-semibold text-[#136F43] tabular-nums">
+                          {pl.target}
+                        </span>
+                      </div>
+                      <ul className="mt-3 space-y-2 text-xs leading-relaxed text-[#465950]">
+                        {pl.steps.map((step) => (
+                          <li key={step} className="flex items-start gap-2">
+                            <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#136F43]" strokeWidth={1.6} />
+                            <span>{step}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="mt-4 rounded-xl border border-[#C8102E]/20 bg-rose-50/60 px-4 py-3 text-xs leading-relaxed text-[#0C1B14]">
+                  {PLATFORM_COMPLIANCE_NOTE}
+                </div>
+
+                <div className="mt-5 grid gap-5 lg:grid-cols-12">
+                  <div className="rounded-2xl border border-white/80 bg-white/65 p-5 lg:col-span-5">
+                    <div className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#136F43]">
+                      Quy trình đăng sản phẩm &amp; xử lý đơn
+                    </div>
+                    <ol className="mt-3 space-y-2.5 text-xs text-[#0C1B14]">
+                      {ORDER_WORKFLOW_STEPS.map((step, idx) => (
+                        <li key={step} className="flex items-start gap-2.5">
+                          <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#136F43] text-[10px] font-semibold text-white tabular-nums">
+                            {idx + 1}
+                          </span>
+                          <span className="leading-relaxed text-[#465950]">{step}</span>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+
+                  <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
+                    <div className="rounded-2xl border border-white/80 bg-white/65 p-5">
+                      <div className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#136F43]">
+                        Chăm sóc khách hàng &amp; đánh giá
+                      </div>
+                      <ul className="mt-3 space-y-2 text-xs leading-relaxed text-[#465950]">
+                        {CSKH_AND_GROWTH.cskh.map((item) => (
+                          <li key={item} className="flex items-start gap-2">
+                            <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#136F43]" strokeWidth={1.8} />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="rounded-2xl border border-white/80 bg-white/65 p-5">
+                      <div className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#C8102E]">
+                        6 cách tăng traffic &amp; chuyển đổi
+                      </div>
+                      <ul className="mt-3 space-y-2 text-xs leading-relaxed text-[#465950]">
+                        {CSKH_AND_GROWTH.growth.map((item) => (
+                          <li key={item} className="flex items-start gap-2">
+                            <TrendingUp className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#C8102E]" strokeWidth={1.7} />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </TabsContent>
+
               <TabsContent value="video" className="px-1.5 py-1.5">
                 <div className="relative mb-4 hidden lg:grid lg:grid-cols-5 lg:gap-4">
                   <div
@@ -473,19 +633,19 @@ export default function PricingCreativeSection() {
                           Poster 01
                         </span>
                         <span className="text-xs font-semibold text-[#C8102E]">
-                          NNRIS Thụy Điển
+                          Bằng sáng chế USPTO
                         </span>
                       </div>
                     </div>
 
                     <h4 className="mt-4 font-display text-2xl font-semibold leading-tight tracking-tight text-[#0C1B14]">
-                      Công thức FDI độc quyền. Đề kháng khỏe &ndash; Tiêu hóa tốt.
+                      Công thức FDI sáng chế Mỹ. Tăng cân khỏe &ndash; Đề kháng vững.
                     </h4>
 
                     <div className="relative my-5 aspect-[16/10] w-full overflow-hidden rounded-2xl border border-black/[0.07]">
                       <img
                         src={productImageSrc}
-                        alt="Poster Nutifood GrowPLUS+ Đỏ công thức FDI Thụy Điển"
+                        alt="Poster Nutifood GrowPLUS+ Đỏ công thức FDI"
                         width={1200}
                         height={896}
                         loading="lazy"
@@ -493,7 +653,7 @@ export default function PricingCreativeSection() {
                         className="h-full w-full object-cover object-center"
                       />
                       <span className="liquid-glass-frosted absolute bottom-3 left-3 rounded-full px-3 py-1 text-[11px] font-semibold text-[#0C1B14]">
-                        Sữa pha sẵn 110ml/180ml &amp; Lon 850g/900g
+                        Lon 850g/900g &amp; Pha sẵn 110ml/180ml
                       </span>
                     </div>
 
@@ -513,21 +673,21 @@ export default function PricingCreativeSection() {
                   <div className="nutifood-brand-panel overflow-hidden rounded-2xl p-6 text-white">
                     <div className="flex items-center justify-between">
                       <span className="rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold text-white">
-                        Poster 02 &middot; Mega Sale Ngày Đôi
+                        Poster 02 &middot; Ưu đãi mở bán &amp; Live
                       </span>
                       <span className="rounded-full bg-[#FFCD00] px-2.5 py-0.5 text-[11px] font-semibold text-[#0C1B14]">
-                        8.8 &middot; 9.9 &middot; 10.10
+                        20h – 22h
                       </span>
                     </div>
 
                     <h4 className="mt-4 font-display text-2xl font-semibold leading-tight tracking-tight">
-                      Combo 2 Thùng 110ml chỉ 769.000đ &middot; Tặng Balo cho bé.
+                      Combo 2 Lon 745.000đ &middot; Voucher mở bán 15K–20K.
                     </h4>
 
                     <div className="relative my-5 aspect-[16/10] w-full overflow-hidden rounded-2xl border border-white/20">
                       <img
                         src={livestreamImageSrc}
-                        alt="Poster Livestream Mega Sale Nutifood GrowPLUS+ Đỏ"
+                        alt="Poster Livestream Nutifood GrowPLUS+ Đỏ"
                         width={1200}
                         height={896}
                         loading="lazy"
@@ -535,14 +695,14 @@ export default function PricingCreativeSection() {
                         className="h-full w-full object-cover object-center"
                       />
                       <span className="liquid-glass-smoked absolute bottom-3 left-3 rounded-full px-3 py-1 text-[11px] font-semibold text-white">
-                        Mega Livestream 12 phiên &middot; KOC Mẹ Bỉm
+                        Video KOC Mẹ &amp; Bé &middot; Livestream khung 20h–22h
                       </span>
                     </div>
 
                     <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-emerald-100 tabular-nums">
-                      <span>Voucher 50K đơn từ 700K</span>
+                      <span>Combo 3 lon: 1.105.000đ</span>
                       <span className="font-semibold text-white">
-                        Freeship Xtra + Date &ge; 80%
+                        2 lớp bóng khí + date mới
                       </span>
                     </div>
                   </div>
@@ -681,7 +841,7 @@ export default function PricingCreativeSection() {
                     </div>
 
                     <h4 className="mt-4 font-display text-2xl font-semibold tracking-tight text-[#0C1B14]">
-                      Nhắc tủ sữa sắp hết đúng Ngày thứ 25
+                      Nhắc mua lại đúng chu kỳ 3–4 tuần/lon
                     </h4>
                     <p className="mt-2.5 text-sm leading-relaxed text-[#465950]">
                       {ZALO_OA_FLOW.logicExplanation}
@@ -690,26 +850,26 @@ export default function PricingCreativeSection() {
                     <div className="mt-6 grid grid-cols-3 gap-2 text-center sm:gap-3 tabular-nums">
                       <div className="liquid-glass-inset rounded-2xl px-1.5 py-2.5 sm:p-3.5">
                         <div className="whitespace-nowrap font-display text-[13px] font-semibold text-[#136F43] sm:text-xl">
-                          24 ngày
+                          3–4 tuần
                         </div>
                         <div className="mt-1 text-[10px] text-[#465950] sm:text-[11px]">
-                          Chu kỳ 48 hộp
+                          Chu kỳ 1 lon
                         </div>
                       </div>
                       <div className="liquid-glass-inset rounded-2xl px-1.5 py-2.5 sm:p-3.5">
                         <div className="whitespace-nowrap font-display text-[13px] font-semibold text-[#0C1B14] sm:text-xl">
-                          Ngày 25
+                          Ngày 21–25
                         </div>
                         <div className="mt-1 text-[10px] text-[#465950] sm:text-[11px]">
-                          Gửi tin ZNS
+                          Gửi tin chăm sóc
                         </div>
                       </div>
                       <div className="liquid-glass-inset rounded-2xl px-1.5 py-2.5 sm:p-3.5">
                         <div className="whitespace-nowrap font-display text-[13px] font-semibold text-[#C8102E] sm:text-xl">
-                          28%
+                          &ge; 20%
                         </div>
                         <div className="mt-1 text-[10px] text-[#465950] sm:text-[11px]">
-                          Tỷ lệ tái mua
+                          Khách quay lại
                         </div>
                       </div>
                     </div>
@@ -740,10 +900,10 @@ export default function PricingCreativeSection() {
                               <CalendarCheck className="h-3.5 w-3.5" strokeWidth={1.75} />
                             </span>
                             <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#136F43]">
-                              Chu kỳ 25 ngày
+                              Chu kỳ 3–4 tuần
                             </div>
                             <div className="mt-1 text-xs font-semibold leading-snug text-[#0C1B14]">
-                              Nhắc ZNS tự động khi tủ sữa sắp cạn
+                              Nhắc chăm sóc đúng lúc sắp hết lon 850g/900g
                             </div>
                           </LiquidGlassCard>
                         </motion.div>
@@ -832,7 +992,7 @@ export default function PricingCreativeSection() {
                                   <div className="mt-3 flex items-center justify-between gap-2 rounded-xl border border-[#136F43]/25 bg-[#F2F7F4] px-3 py-2">
                                     <div>
                                       <div className="text-[10px] text-[#465950]">
-                                        Mã ưu đãi 40.000đ
+                                        Mã ưu đãi 20.000đ
                                       </div>
                                       <div className="font-display text-sm font-semibold tracking-wide text-[#136F43] tabular-nums">
                                         {zaloOa.voucherCode}
@@ -875,7 +1035,7 @@ export default function PricingCreativeSection() {
                               <TrendingUp className="h-3.5 w-3.5" strokeWidth={1.75} />
                             </span>
                             <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#C8102E]">
-                              Tỷ lệ tái mua 28%
+                              Tỷ lệ quay lại &ge; 20%
                             </div>
                             <div className="mt-1 text-xs font-semibold leading-snug text-[#0C1B14]">
                               Chi phí quảng cáo 0đ qua Zalo OA
@@ -891,10 +1051,10 @@ export default function PricingCreativeSection() {
                           <CalendarCheck className="h-3.5 w-3.5" strokeWidth={1.75} />
                         </span>
                         <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#136F43]">
-                          Chu kỳ 25 ngày
+                          Chu kỳ 3–4 tuần
                         </div>
                         <div className="mt-1 text-xs font-semibold leading-snug text-[#0C1B14]">
-                          Nhắc ZNS tự động khi tủ sữa sắp cạn
+                          Nhắc chăm sóc đúng lúc sắp hết lon 850g/900g
                         </div>
                       </LiquidGlassCard>
 
@@ -903,7 +1063,7 @@ export default function PricingCreativeSection() {
                           <TrendingUp className="h-3.5 w-3.5" strokeWidth={1.75} />
                         </span>
                         <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#C8102E]">
-                          Tỷ lệ tái mua 28%
+                          Tỷ lệ quay lại &ge; 20%
                         </div>
                         <div className="mt-1 text-xs font-semibold leading-snug text-[#0C1B14]">
                           Chi phí quảng cáo 0đ qua Zalo OA

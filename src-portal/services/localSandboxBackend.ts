@@ -17,7 +17,7 @@ import {
   PRESET_TEAM_ACCOUNTS
 } from '../utils/seedData';
 
-const STORAGE_STATE_KEY = 'nutifood_growplus_portal_demo_v1';
+const STORAGE_STATE_KEY = 'nutifood_growplus_portal_demo_v2';
 const STORAGE_SESSION_KEY = 'nutifood_growplus_portal_demo_uid_v1';
 const CHANNEL_NAME = 'nutifood_growplus_portal_sync_v1';
 

@@ -4,7 +4,7 @@ import {
   mergeSiteContent
 } from '../../src-portal/utils/siteContentDefaults';
 
-const LOCAL_PORTAL_STORAGE_KEY = 'nutifood_growplus_portal_demo_v1';
+const LOCAL_PORTAL_STORAGE_KEY = 'nutifood_growplus_portal_demo_v2';
 
 const SiteContentContext = createContext(DEFAULT_SITE_CONTENT);
 

@@ -1,8 +1,31 @@
 import React, { useRef, useState } from 'react';
 import { motion, useInView } from 'motion/react';
-import { Award, Check, ShieldCheck } from 'lucide-react';
+import {
+  Award,
+  Check,
+  CheckCircle2,
+  FlaskConical,
+  Info,
+  Package,
+  ShieldCheck
+} from 'lucide-react';
+import {
+  Tabs,
+  TabsContent,
+  TabsContents,
+  TabsHighlight,
+  TabsHighlightItem,
+  TabsList,
+  TabsTrigger
+} from '@animate-ui/react/primitives/tabs';
 import { useShouldReduceMotion } from '@animate-ui/react/utils/motion';
 import { useSiteContent } from '../../context/SiteContentContext';
+import {
+  BRAND_PROFILE,
+  NUTRITION_TABLE,
+  PRODUCT_FORMATS_COMPARE,
+  PROJECT_OVERVIEW_TABS
+} from '../../data/planData';
 import { formatMillions, formatNumber } from '../../utils/formatters';
 import LiquidGlassCard from '../ui/LiquidGlassCard';
 import {
@@ -80,7 +103,7 @@ export default function OverviewSection() {
               aria-hidden="true"
               className="mx-2.5 inline-block h-px w-5 shrink-0 bg-[#136F43]/35 align-middle"
             />
-            <span>Tổng quan Nutifood</span>
+            <span>Tổng quan đề tài, Thương hiệu &amp; Sản phẩm (Phần 1 &amp; 2)</span>
           </div>
 
           <h2 className="mt-4 max-w-3xl font-display text-[32px] font-semibold leading-[1.08] tracking-[-0.03em] text-[#0C1B14] sm:text-[44px] lg:text-[52px]">
@@ -96,14 +119,14 @@ export default function OverviewSection() {
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#465950]">
-                    Cơ cấu doanh thu dự kiến 3 tháng
+                    Cơ cấu doanh thu dự kiến 3 tháng (Quy mô shop)
                   </span>
                   <p className="mt-2 font-display text-base font-semibold leading-snug text-[#0C1B14] sm:text-lg">
                     {content.overviewChartHeadline}
                   </p>
                 </div>
                 <span className="shrink-0 rounded-full border border-white/90 bg-[#EAF5EF]/90 px-3 py-1 text-xs font-semibold text-[#136F43] tabular-nums">
-                  3 sàn Mall
+                  3 sàn TMĐT
                 </span>
               </div>
 
@@ -112,7 +135,7 @@ export default function OverviewSection() {
                   viewBox="0 0 536 304"
                   className="h-auto w-full"
                   role="img"
-                  aria-label="Biểu đồ khối bậc thang tỷ trọng doanh thu Shopee Mall 55%, TikTok Shop 32%, Lazada Mall 13%"
+                  aria-label="Biểu đồ khối bậc thang tỷ trọng doanh thu Shopee 60%, TikTok Shop 30%, Lazada 10%"
                 >
                   <defs>
                     {chartColumns.map((col, idx) => {
@@ -149,7 +172,7 @@ export default function OverviewSection() {
                         key={col.channel}
                         role="button"
                         tabIndex={0}
-                        aria-label={`${col.channel}: ${col.share}%, ${formatMillions(col.revenue)}, ${formatNumber(col.orders)} đơn`}
+                        aria-label={`${col.channel}: ${col.share}%, ${formatMillions(col.revenue)}, ${formatNumber(col.orders)} lon`}
                         aria-pressed={hoveredColIdx === idx}
                         className="cursor-pointer focus:outline-none"
                         onPointerEnter={(e) => {
@@ -204,7 +227,7 @@ export default function OverviewSection() {
                             x={col.x}
                             y={topY - 28}
                             fill="#465950"
-                            fontSize="12"
+                            fontSize="11.5"
                             fontWeight="400"
                             fontFamily="'Plus Jakarta Sans', sans-serif"
                           >
@@ -248,8 +271,8 @@ export default function OverviewSection() {
 
                         <motion.text
                           x={col.x + 14}
-                          y={baseBottomY - 16}
-                          fill={col.share >= 32 ? '#FFFFFF' : '#0C1B14'}
+                          y={baseBottomY - 12}
+                          fill={col.share >= 25 ? '#FFFFFF' : '#0C1B14'}
                           fontSize="12"
                           fontWeight="600"
                           fontFamily="'Plus Jakarta Sans', sans-serif"
@@ -261,7 +284,7 @@ export default function OverviewSection() {
                             ease: EDITORIAL_EASE
                           }}
                         >
-                          {formatNumber(col.orders)} đơn
+                          {formatNumber(col.orders)} lon
                         </motion.text>
                       </g>
                     );
@@ -273,8 +296,8 @@ export default function OverviewSection() {
                 className="mt-4 flex flex-wrap items-center justify-between gap-2 pt-4 text-xs text-[#465950] tabular-nums"
                 style={{ borderTop: '1px solid var(--hairline)' }}
               >
-                <span>Tổng doanh thu kế hoạch: {formatMillions(totalRevenue)}</span>
-                <span>Tổng đơn: {formatNumber(totalOrders)} đơn</span>
+                <span>Tổng doanh thu dự toán: {formatMillions(totalRevenue)}</span>
+                <span>Tổng sản lượng: {formatNumber(totalOrders)} lon</span>
               </div>
             </LiquidGlassCard>
           </Reveal>
@@ -282,34 +305,34 @@ export default function OverviewSection() {
           <Reveal delay={0.14} y={16} className="lg:col-span-6">
             <StaggerGroup className="grid grid-cols-1 gap-6 sm:grid-cols-3" stagger={0.1}>
               <StaggerItem y={16}>
-                <div className="grid grid-cols-[118px_1fr] items-center gap-3 sm:block">
-                  <div className="whitespace-nowrap font-display text-[36px] font-semibold leading-none tracking-[-0.03em] text-[#C8102E] tabular-nums sm:text-[40px]">
-                    #1
+                <div className="grid grid-cols-[126px_1fr] items-center gap-3 sm:block">
+                  <div className="whitespace-nowrap font-display text-[32px] font-semibold leading-none tracking-[-0.03em] text-[#C8102E] tabular-nums sm:text-[36px]">
+                    2000
                   </div>
                   <div className="text-xs leading-snug text-[#465950] sm:mt-2">
-                    Sữa bột pha sẵn trẻ em tại Việt Nam (NielsenIQ)
+                    Thành lập NutiFood (29/03/2000)
                   </div>
                 </div>
               </StaggerItem>
 
               <StaggerItem y={16}>
-                <div className="grid grid-cols-[118px_1fr] items-center gap-3 sm:block">
-                  <div className="whitespace-nowrap font-display text-[36px] font-semibold leading-none tracking-[-0.03em] text-[#0C1B14] tabular-nums sm:text-[40px]">
-                    50+
+                <div className="grid grid-cols-[126px_1fr] items-center gap-3 sm:block">
+                  <div className="whitespace-nowrap font-display text-[30px] font-semibold leading-none tracking-[-0.03em] text-[#0C1B14] tabular-nums sm:text-[32px]">
+                    2019–24
                   </div>
                   <div className="text-xs leading-snug text-[#465950] sm:mt-2">
-                    Chuyên gia dinh dưỡng Viện NNRIS Thụy Điển
+                    Top đầu doanh thu sữa trẻ em (NielsenIQ)
                   </div>
                 </div>
               </StaggerItem>
 
               <StaggerItem y={16}>
-                <div className="grid grid-cols-[118px_1fr] items-center gap-3 sm:block">
-                  <div className="whitespace-nowrap font-display text-[36px] font-semibold leading-none tracking-[-0.03em] text-[#136F43] tabular-nums sm:text-[40px]">
-                    5 SKU
+                <div className="grid grid-cols-[126px_1fr] items-center gap-3 sm:block">
+                  <div className="whitespace-nowrap font-display text-[32px] font-semibold leading-none tracking-[-0.03em] text-[#136F43] tabular-nums sm:text-[36px]">
+                    8 chất
                   </div>
                   <div className="text-xs leading-snug text-[#465950] sm:mt-2">
-                    Phễu 110ml, 180ml và Lon 850g/900g
+                    Dưỡng chất FDI hỗ trợ tăng cân &amp; đề kháng
                   </div>
                 </div>
               </StaggerItem>
@@ -331,11 +354,11 @@ export default function OverviewSection() {
                       <Award className="h-4 w-4" strokeWidth={1.5} />
                     </span>
                     <span className="text-sm font-semibold text-[#0C1B14]">
-                      Nền tảng FDI Thụy Điển
+                      Công thức FDI (USPTO)
                     </span>
                   </div>
                   <p className="mt-2 text-xs leading-relaxed text-[#465950]">
-                    Giải quyết trực diện nỗi lo trẻ biếng ăn, chậm tăng cân và hay ốm vặt khi đi nhà trẻ.
+                    Hỗ trợ tiêu hóa và miễn dịch cho trẻ suy dinh dưỡng, thấp còi (dòng Đỏ trên 1 tuổi).
                   </p>
                 </LiquidGlassCard>
               </StaggerItem>
@@ -347,11 +370,11 @@ export default function OverviewSection() {
                       <ShieldCheck className="h-4 w-4" strokeWidth={1.5} />
                     </span>
                     <span className="text-sm font-semibold text-[#0C1B14]">
-                      Chính sách bảo chứng Mall
+                      Cam kết vận hành shop
                     </span>
                   </div>
                   <p className="mt-2 text-xs leading-relaxed text-[#465950]">
-                    Date mới tối thiểu 80% HSD, đóng thùng Carton 5 lớp chống sốc góc, giao Hỏa tốc 2H.
+                    Date mới theo FEFO, đóng gói 2 lớp bóng khí + hộp carton cứng, quay video đối soát.
                   </p>
                 </LiquidGlassCard>
               </StaggerItem>
@@ -360,15 +383,264 @@ export default function OverviewSection() {
             <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#465950]">
               <span className="inline-flex items-center gap-1.5">
                 <Check className="h-3.5 w-3.5 text-[#136F43]" strokeWidth={1.5} />
-                <span>Săn sale Ngày Đôi 8.8 / 9.9 / 10.10</span>
+                <span>Giá bán TB: 379.000đ/lon (850g/900g)</span>
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Check className="h-3.5 w-3.5 text-[#136F43]" strokeWidth={1.5} />
-                <span>Review từ KOC &amp; Bác sĩ nhi khoa</span>
+                <span>COGS giả định: 295.000đ/lon</span>
               </span>
             </div>
           </Reveal>
         </div>
+
+        {/* Phần 1 – Đăng Khôi: 4 mục tổng quan đề tài */}
+        <Reveal y={20} className="mt-14">
+          <LiquidGlassCard interactive={false} className="print-avoid-break p-6 sm:p-8">
+            <Tabs defaultValue={PROJECT_OVERVIEW_TABS[0].id}>
+              <div className="flex flex-col gap-4">
+                <div className="flex flex-wrap items-end justify-between gap-3">
+                  <div>
+                    <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#136F43]">
+                      Phần 1 · Tổng quan đề tài (Nguyễn Đăng Khôi)
+                    </div>
+                    <h3 className="mt-1 font-display text-2xl font-semibold tracking-tight text-[#0C1B14]">
+                      Lý do, mục đích, phạm vi &amp; phương pháp nghiên cứu
+                    </h3>
+                  </div>
+                </div>
+
+                <div className="no-print">
+                  <TabsHighlight className="inset-0 rounded-full bg-[#136F43] shadow-sm">
+                    <TabsList className="flex w-full items-center gap-1 overflow-x-auto no-scrollbar rounded-full border border-white/75 bg-white/50 p-1 backdrop-blur-md lg:inline-flex lg:w-auto">
+                      {PROJECT_OVERVIEW_TABS.map((tab) => (
+                        <TabsHighlightItem key={tab.id} value={tab.id}>
+                          <TabsTrigger
+                            value={tab.id}
+                            onClick={(e) =>
+                              e.currentTarget.scrollIntoView({
+                                behavior: 'smooth',
+                                inline: 'center',
+                                block: 'nearest'
+                              })
+                            }
+                            className="relative z-[1] inline-flex min-h-[44px] items-center whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold text-[#465950] transition-colors data-[state=active]:text-white sm:min-h-[34px]"
+                          >
+                            {tab.tabLabel}
+                          </TabsTrigger>
+                        </TabsHighlightItem>
+                      ))}
+                    </TabsList>
+                  </TabsHighlight>
+                </div>
+              </div>
+
+              <TabsContents className="mt-6">
+                {PROJECT_OVERVIEW_TABS.map((tab) => (
+                  <TabsContent key={tab.id} value={tab.id} className="px-1 py-1">
+                    <div className="mb-4">
+                      <h4 className="font-display text-lg font-semibold text-[#0C1B14]">
+                        {tab.title}
+                      </h4>
+                      <p className="mt-1 text-sm text-[#465950]">{tab.summary}</p>
+                    </div>
+                    <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+                      {tab.items.map((item, idx) => (
+                        <div
+                          key={item.heading}
+                          className="liquid-glass-inset flex h-full flex-col rounded-2xl p-4"
+                        >
+                          <div className="flex items-center gap-2">
+                            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#EAF5EF] text-[11px] font-semibold text-[#136F43] tabular-nums">
+                              0{idx + 1}
+                            </span>
+                            <h5 className="text-sm font-semibold text-[#0C1B14]">
+                              {item.heading}
+                            </h5>
+                          </div>
+                          <p className="mt-2 text-xs leading-relaxed text-[#465950]">
+                            {item.detail}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </TabsContent>
+                ))}
+              </TabsContents>
+            </Tabs>
+          </LiquidGlassCard>
+        </Reveal>
+
+        {/* Phần 2 – Uyên Thy: Thương hiệu NutiFood, phân biệt dạng sữa & bảng 8 dưỡng chất */}
+        <Reveal y={20} className="mt-8">
+          <div className="grid items-stretch gap-6 lg:grid-cols-12">
+            <div className="flex flex-col gap-6 lg:col-span-6">
+              <LiquidGlassCard interactive={false} className="print-avoid-break p-6 sm:p-8">
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#136F43]">
+                      Phần 2 · Thương hiệu &amp; Sản phẩm (Huỳnh Vũ Uyên Thy)
+                    </div>
+                    <h3 className="mt-1 font-display text-xl font-semibold tracking-tight text-[#0C1B14]">
+                      {BRAND_PROFILE.companyName}
+                    </h3>
+                  </div>
+                  <span className="shrink-0 rounded-full bg-[#EAF5EF] px-3 py-1 text-[11px] font-semibold text-[#136F43] tabular-nums">
+                    {BRAND_PROFILE.foundedDate}
+                  </span>
+                </div>
+
+                <div className="mt-5 grid gap-3 sm:grid-cols-2">
+                  {BRAND_PROFILE.milestones.map((ms) => (
+                    <div
+                      key={ms.year}
+                      className="liquid-glass-inset rounded-xl p-3.5"
+                    >
+                      <div className="font-display text-xs font-semibold uppercase tracking-[0.08em] text-[#136F43]">
+                        {ms.year}
+                      </div>
+                      <p className="mt-1 text-xs leading-relaxed text-[#465950]">
+                        {ms.label}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-[#C8102E]/20 bg-rose-50/70 p-3.5 text-xs leading-relaxed text-[#0C1B14]">
+                  <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#C8102E]" strokeWidth={1.6} />
+                  <span>
+                    <strong className="font-semibold text-[#C8102E]">Phân biệt đúng dòng sản phẩm: </strong>
+                    {BRAND_PROFILE.distinctionNote}
+                  </span>
+                </div>
+              </LiquidGlassCard>
+
+              <LiquidGlassCard interactive={false} className="print-avoid-break flex-1 p-6 sm:p-8">
+                <div className="flex items-center justify-between gap-2">
+                  <div>
+                    <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#136F43]">
+                      So sánh bao bì &amp; quy cách
+                    </div>
+                    <h3 className="mt-1 font-display text-xl font-semibold tracking-tight text-[#0C1B14]">
+                      Sữa bột (lon thiếc) vs Sữa pha sẵn (hộp giấy)
+                    </h3>
+                  </div>
+                  <Package className="h-5 w-5 text-[#136F43]" strokeWidth={1.5} />
+                </div>
+
+                <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                  {PRODUCT_FORMATS_COMPARE.map((fmt) => (
+                    <div
+                      key={fmt.type}
+                      className={`rounded-2xl border p-4 ${
+                        fmt.isPrimary
+                          ? 'border-[#C8102E]/25 bg-rose-50/45'
+                          : 'border-white/80 bg-white/65'
+                      }`}
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-1.5">
+                        <span className="font-display text-sm font-semibold text-[#0C1B14]">
+                          {fmt.type}
+                        </span>
+                        <span
+                          className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                            fmt.isPrimary
+                              ? 'bg-[#C8102E] text-white'
+                              : 'bg-[#EAF5EF] text-[#136F43]'
+                          }`}
+                        >
+                          {fmt.badge}
+                        </span>
+                      </div>
+                      <ul className="mt-3 space-y-1.5 text-xs leading-relaxed text-[#465950]">
+                        <li>
+                          <strong className="text-[#0C1B14]">Dạng dùng:</strong> {fmt.form}
+                        </li>
+                        <li>
+                          <strong className="text-[#0C1B14]">Bao bì:</strong> {fmt.packaging}
+                        </li>
+                        <li>
+                          <strong className="text-[#0C1B14]">Quy cách:</strong> {fmt.sizes}
+                        </li>
+                        <li>
+                          <strong className="text-[#0C1B14]">Tiện ích:</strong> {fmt.usage}
+                        </li>
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </LiquidGlassCard>
+            </div>
+
+            <div className="lg:col-span-6">
+              <LiquidGlassCard interactive={false} className="print-avoid-break flex h-full flex-col justify-between overflow-hidden p-0">
+                <div className="px-6 py-6 sm:px-8">
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#136F43]">
+                        Thành phần dinh dưỡng chính thức
+                      </div>
+                      <h3 className="mt-1 font-display text-xl font-semibold tracking-tight text-[#0C1B14]">
+                        8 dưỡng chất cốt lõi trong GrowPLUS+ Đỏ
+                      </h3>
+                      <p className="mt-1.5 text-xs text-[#465950]">
+                        Đối tượng: {BRAND_PROFILE.targetGroup}
+                      </p>
+                    </div>
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/90 bg-[#EAF5EF] text-[#136F43]">
+                      <FlaskConical className="h-5 w-5" strokeWidth={1.5} />
+                    </span>
+                  </div>
+                </div>
+
+                <div
+                  className="flex-1 overflow-x-auto"
+                  style={{ borderTop: '1px solid var(--hairline)' }}
+                >
+                  <table className="w-full text-left text-sm">
+                    <thead>
+                      <tr
+                        className="bg-white/45 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#465950]"
+                        style={{ borderBottom: '1px solid var(--hairline)' }}
+                      >
+                        <th className="px-6 py-3 sm:px-8">#</th>
+                        <th className="px-4 py-3">Thành phần</th>
+                        <th className="px-6 py-3 sm:pr-8">Công dụng hỗ trợ</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {NUTRITION_TABLE.map((row, idx) => (
+                        <tr
+                          key={row.nutrient}
+                          className="bg-white/20 transition-colors hover:bg-white/50"
+                          style={{ borderBottom: '1px solid var(--hairline)' }}
+                        >
+                          <td className="px-6 py-3.5 text-xs font-semibold text-[#136F43] tabular-nums sm:px-8">
+                            0{idx + 1}
+                          </td>
+                          <td className="px-4 py-3.5 text-xs font-semibold text-[#0C1B14]">
+                            {row.nutrient}
+                          </td>
+                          <td className="px-6 py-3.5 text-xs leading-relaxed text-[#465950] sm:pr-8">
+                            {row.benefit}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+
+                <div className="bg-[#F4FAF6]/80 px-6 py-4 text-xs text-[#465950] sm:px-8">
+                  <div className="flex items-start gap-2">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#136F43]" strokeWidth={1.6} />
+                    <span>
+                      Sản phẩm là thực phẩm dinh dưỡng bổ sung theo công thức FDI (hỗ trợ tiêu hóa &amp; miễn dịch), không thay thế thuốc chữa bệnh.
+                    </span>
+                  </div>
+                </div>
+              </LiquidGlassCard>
+            </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

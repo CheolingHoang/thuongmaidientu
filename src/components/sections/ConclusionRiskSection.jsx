@@ -12,6 +12,7 @@ import {
 import { Button } from '@animate-ui/react/primitives/buttons/button';
 import { useShouldReduceMotion } from '@animate-ui/react/utils/motion';
 import {
+  ACADEMIC_DISCLAIMER,
   ETHICS_POINTS,
   REFERENCES_DATA
 } from '../../data/planData';
@@ -77,7 +78,7 @@ export default function ConclusionRiskSection({ onOpenRoster, onPrint }) {
               aria-hidden="true"
               className="mx-2.5 inline-block h-px w-5 shrink-0 bg-[#136F43]/35 align-middle"
             />
-            <span>Rủi ro, Đạo đức &amp; Kết luận</span>
+            <span>Phần 9 · Rủi ro, Tổng kết &amp; Tài liệu (Nguyễn Lê Yến Trang)</span>
           </div>
 
           <div className="mt-4 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
@@ -87,14 +88,20 @@ export default function ConclusionRiskSection({ onOpenRoster, onPrint }) {
               Chuẩn mực đạo đức ngành sữa.
             </h2>
             <p className="max-w-md text-[15px] leading-[1.6] text-[#465950]">
-              Phương án ứng phó 4 rủi ro trọng yếu trên sàn TMĐT kết hợp tuân thủ Nghị định 100/2014/NĐ-CP và nguồn tài liệu kiểm chứng.
+              Phương án ứng phó {risks.length} rủi ro trọng yếu trên sàn TMĐT kết hợp tuân thủ Nghị định 100/2014/NĐ-CP và nguồn tài liệu tham khảo đồng bộ Phần 8.
             </p>
           </div>
         </Reveal>
 
         <StaggerGroup className="mt-12 grid gap-5 md:grid-cols-2" stagger={0.1}>
           {risks.map((item, idx) => (
-            <StaggerItem key={`${item.risk}-${idx}`} y={18} className="h-full">
+            <StaggerItem
+              key={`${item.risk}-${idx}`}
+              y={18}
+              className={`h-full ${
+                risks.length % 2 === 1 && idx === risks.length - 1 ? 'md:col-span-2' : ''
+              }`.trim()}
+            >
               <LiquidGlassCard className="print-avoid-break h-full p-6 sm:p-7">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3">
@@ -185,7 +192,7 @@ export default function ConclusionRiskSection({ onOpenRoster, onPrint }) {
                   <span className="font-semibold text-[#136F43]">
                     Quy trình kiểm duyệt nội dung:{' '}
                   </span>
-                  100% kịch bản Livestream, bài đăng KOC và ấn phẩm Gian hàng Mall được rà soát trước khi phát hành theo Nghị định 100/2014/NĐ-CP và công bố từ Viện NNRIS Thụy Điển.
+                  100% kịch bản livestream, video KOC và mô tả gian hàng được rà soát trước khi phát hành theo Nghị định 100/2014/NĐ-CP và công bố chính thức từ NutiFood.
                 </div>
               </div>
             </LiquidGlassCard>
@@ -199,7 +206,7 @@ export default function ConclusionRiskSection({ onOpenRoster, onPrint }) {
                     Nguồn dữ liệu &amp; cơ sở pháp lý
                   </div>
                   <h3 className="mt-1 font-display text-xl font-semibold tracking-tight text-[#0C1B14]">
-                    Tài liệu tham khảo (01 – 06)
+                    Tài liệu tham khảo (01 – {String(REFERENCES_DATA.length).padStart(2, '0')})
                   </h3>
                 </div>
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/90 bg-[#EAF5EF]/90 text-[#136F43]">
@@ -228,6 +235,9 @@ export default function ConclusionRiskSection({ onOpenRoster, onPrint }) {
                     </div>
                   </div>
                 ))}
+              </div>
+              <div className="liquid-glass-inset mt-5 rounded-2xl px-4 py-3 text-[11px] leading-relaxed text-[#465950]">
+                {ACADEMIC_DISCLAIMER}
               </div>
             </LiquidGlassCard>
           </div>

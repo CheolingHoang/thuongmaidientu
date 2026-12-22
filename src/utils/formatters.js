@@ -1,5 +1,12 @@
 const VI_NUMBER_FORMATTER = new Intl.NumberFormat('vi-VN');
 
+export const formatDecimalVi = (value, maxDecimals = 2) => {
+  return new Intl.NumberFormat('vi-VN', {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: maxDecimals
+  }).format(Number(value || 0));
+};
+
 export const formatNumber = (value) => {
   return VI_NUMBER_FORMATTER.format(Math.round(value));
 };
@@ -9,16 +16,14 @@ export const formatVND = (amount) => {
 };
 
 export const formatMillions = (millions) => {
-  if (millions >= 1000) {
-    const billions = (millions / 1000).toFixed(2).replace('.', ',');
+  const num = Number(millions || 0);
+  if (Math.abs(num) >= 1000) {
+    const billions = (num / 1000).toFixed(2).replace('.', ',');
     return `${billions} Tỷ VNĐ`;
   }
-  const formatted = Number.isInteger(millions)
-    ? formatNumber(millions)
-    : millions.toFixed(1).replace('.', ',');
-  return `${formatted} Tr VNĐ`;
+  return `${formatDecimalVi(num, 2)} Tr VNĐ`;
 };
 
 export const formatROAS = (value) => {
-  return `${value.toFixed(2).replace('.', ',')}x`;
+  return `${Number(value || 0).toFixed(2).replace('.', ',')}x`;
 };

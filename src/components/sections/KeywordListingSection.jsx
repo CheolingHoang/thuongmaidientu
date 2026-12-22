@@ -26,6 +26,8 @@ import { useShouldReduceMotion } from '@animate-ui/react/utils/motion';
 import {
   KEYWORDS_DATA,
   LISTING_SLIDES,
+  SEO_QUERY_EXAMPLES,
+  SEO_TITLE_RULES,
   SEO_TITLE_SEGMENTS
 } from '../../data/planData';
 import { useSiteContent } from '../../context/SiteContentContext';
@@ -54,6 +56,12 @@ const SEGMENT_STYLES = [
     softBg: 'rgba(19, 111, 67, 0.1)',
     text: '#136F43',
     border: 'rgba(19, 111, 67, 0.28)'
+  },
+  {
+    bg: '#0F294A',
+    softBg: 'rgba(15, 41, 74, 0.08)',
+    text: '#0F294A',
+    border: 'rgba(15, 41, 74, 0.26)'
   },
   {
     bg: '#0F766E',
@@ -99,18 +107,18 @@ function SlideVisualMockup({ slideId }) {
         />
         <div className="absolute left-3 right-3 top-3 flex flex-wrap items-center justify-between gap-2">
           <span className="rounded-full bg-[#C8102E] px-3 py-1 text-[11px] font-semibold text-white shadow-sm">
-            Shopee Mall Chính Hãng
+            GrowPLUS+ Đỏ · Chính Hãng
           </span>
           <span className="liquid-glass-smoked rounded-full px-3 py-1 text-[11px] font-semibold text-white">
-            FDI Viện NNRIS Thụy Điển
+            FDI Bằng sáng chế USPTO
           </span>
         </div>
         <div className="liquid-glass-frosted absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 rounded-xl px-3.5 py-2.5 text-xs">
           <span className="font-semibold text-[#0C1B14]">
-            Thùng 48 hộp 110ml / 180ml
+            Lon 850g / 900g (1+ tuổi)
           </span>
           <span className="rounded-full bg-[#136F43] px-2.5 py-0.5 text-[11px] font-semibold text-white">
-            Freeship Xtra + Quà tặng
+            Date mới · Bóng khí 2 lớp
           </span>
         </div>
       </div>
@@ -165,25 +173,25 @@ function SlideVisualMockup({ slideId }) {
   if (slideId === 3) {
     const skus = [
       {
-        spec: '110ml Pha sẵn',
-        age: 'Bé 1 – 2 tuổi',
-        use: 'Gọn nhẹ mang đi nhà trẻ & tập uống'
+        spec: 'Lon 900g (Sữa bột)',
+        age: 'Trẻ 1+ tuổi',
+        use: 'SKU chủ lực hút khách · Tham chiếu 369.000đ/lon'
       },
       {
-        spec: '180ml Pha sẵn',
-        age: 'Bé trên 2 tuổi',
-        use: 'Nạp năng lượng dặm sau giờ học'
+        spec: 'Lon 850g (Sữa bột)',
+        age: 'Công thức FDI',
+        use: 'Cân bằng biên lợi nhuận · Tham chiếu 389.000đ/lon'
       },
       {
-        spec: 'Lon 850g / 900g',
-        age: 'Pha ấm tại nhà',
-        use: 'Tiết kiệm chi phí cho bé uống buổi tối'
+        spec: 'Pha sẵn 110ml / 180ml',
+        age: 'Hộp giấy tiện lợi',
+        use: 'Bán kèm mang đi học & kéo đánh giá đơn đầu'
       }
     ];
     return (
       <div className="rounded-2xl border border-white/80 bg-gradient-to-br from-[#F2F7F4]/70 to-white/55 p-5">
         <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.12em] text-[#136F43]">
-          <span>Bảng chọn dung tích theo tuổi</span>
+          <span>Bảng chọn quy cách sản phẩm</span>
           <Layers className="h-4 w-4" strokeWidth={1.5} />
         </div>
         <div className="mt-4 grid gap-3">
@@ -210,34 +218,34 @@ function SlideVisualMockup({ slideId }) {
     return (
       <div className="rounded-2xl border border-white/80 bg-gradient-to-br from-[#FFF5F6]/70 via-white/55 to-[#EAF5EF]/70 p-5">
         <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.12em] text-[#C8102E]">
-          <span>Chiến thuật đẩy AOV Ngày Đôi</span>
+          <span>Chiến thuật Combo tăng giá trị đơn</span>
           <Gift className="h-4 w-4" strokeWidth={1.5} />
         </div>
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           <div className="rounded-xl border border-white/80 bg-white/75 p-4">
-            <div className="text-xs font-semibold text-[#465950]">Mua 1 Thùng 110ml</div>
+            <div className="text-xs font-semibold text-[#465950]">1 Lon lẻ (TB dự toán)</div>
             <div className="mt-1 font-display text-xl font-semibold text-[#0C1B14] tabular-nums">
-              395.000đ
+              379.000đ
             </div>
             <div className="mt-2 text-xs text-[#465950]">
-              Tặng Voucher 20K + Freeship Xtra
+              Voucher mở bán 15K–20K + Hỗ trợ freeship
             </div>
           </div>
 
           <div className="rounded-xl border border-[#136F43]/30 bg-[#EAF5EF]/70 p-4">
             <div className="text-xs font-semibold text-[#136F43]">
-              Combo 2 Thùng 110ml
+              Combo 2 Lon (850g/900g)
             </div>
             <div className="mt-1 font-display text-xl font-semibold text-[#136F43] tabular-nums">
-              769.000đ
+              745.000đ
             </div>
             <div className="mt-2 text-xs font-semibold text-[#0C1B14]">
-              Tặng Balo gấu Nutifood + Voucher 50K
+              Tối ưu phí đóng gói &amp; quà tặng nhỏ
             </div>
           </div>
         </div>
         <div className="mt-3 rounded-xl bg-white/75 px-3.5 py-2.5 text-xs text-[#465950]">
-          Chốt đơn Livestream Ngày Đôi: Tặng thêm 2 hộp dùng thử + Quà bí mật
+          Combo 3 Lon tiết kiệm 1.105.000đ · Gửi mã GROW20K tri ân khách mua lại
         </div>
       </div>
     );
@@ -247,21 +255,21 @@ function SlideVisualMockup({ slideId }) {
     <div className="rounded-2xl border border-white/90 bg-gradient-to-br from-[#0B4D2E] to-[#136F43] p-6 text-white">
       <div className="flex items-center justify-between">
         <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-emerald-100">
-          Bảo chứng niềm tin 100%
+          Bảo chứng niềm tin shop mới
         </span>
         <ShieldCheck className="h-5 w-5 text-[#FFCD00]" strokeWidth={1.5} />
       </div>
       <div className="mt-4 font-display text-xl font-semibold leading-snug">
-        Chính hãng Mall &middot; Date mới &ge; 80% HSD
+        Chính hãng &middot; Date mới theo FEFO
       </div>
       <div className="mt-4 space-y-2.5 text-xs text-emerald-100">
         <div className="flex items-center gap-2 rounded-xl bg-white/10 px-3.5 py-2.5">
           <PackageCheck className="h-4 w-4 shrink-0 text-[#FFCD00]" strokeWidth={1.5} />
-          <span>Đóng thùng Carton 5 lớp + xốp chống sốc 4 góc</span>
+          <span>Đóng gói 2 lớp bóng khí + hộp carton cứng chống móp</span>
         </div>
         <div className="flex items-center gap-2 rounded-xl bg-white/10 px-3.5 py-2.5">
           <CheckCircle2 className="h-4 w-4 shrink-0 text-[#FFCD00]" strokeWidth={1.5} />
-          <span>Đổi trả miễn phí 15 ngày nếu móp méo khi vận chuyển</span>
+          <span>Quay video đóng hàng &middot; Đổi trả minh bạch kèm video mở hộp</span>
         </div>
       </div>
     </div>
@@ -299,10 +307,15 @@ export default function KeywordListingSection() {
     [filteredKeywords]
   );
 
+  const allKeywordsVolume = useMemo(
+    () => KEYWORDS_DATA.reduce((sum, item) => sum + item.volume, 0),
+    []
+  );
+
   const maxKeywordVolume = 49500;
   const content = useSiteContent();
-  const activeSegment = SEO_TITLE_SEGMENTS[activeSegmentIdx];
-  const activeSegmentStyle = SEGMENT_STYLES[activeSegmentIdx];
+  const activeSegment = SEO_TITLE_SEGMENTS[activeSegmentIdx] || SEO_TITLE_SEGMENTS[0];
+  const activeSegmentStyle = SEGMENT_STYLES[activeSegmentIdx] || SEGMENT_STYLES[0];
   const seoAnalyticsSrc =
     content.images.seoAnalyticsUrl ||
     `${import.meta.env.BASE_URL}images/bento-seo-analytics.webp`;
@@ -330,7 +343,7 @@ export default function KeywordListingSection() {
               aria-hidden="true"
               className="mx-2.5 inline-block h-px w-5 shrink-0 bg-[#136F43]/35 align-middle"
             />
-            <span>Từ khóa SEO sàn &amp; Tối ưu Gian hàng</span>
+            <span>Phần 5 · Từ khóa &amp; Tối ưu SEO sản phẩm (Nguyễn Đình Khoa)</span>
           </div>
 
           <div className="mt-4 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
@@ -361,7 +374,7 @@ export default function KeywordListingSection() {
                 />
                 <div className="liquid-glass-smoked absolute bottom-3 left-3 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold text-white tabular-nums">
                   <span className="h-2 w-2 rounded-full bg-[#FFCD00]" />
-                  <span>Phân tích 230.700 lượt tìm kiếm/tháng</span>
+                  <span>Phân tích {formatNumber(allKeywordsVolume)} lượt tìm kiếm/tháng</span>
                 </div>
               </div>
             </div>
@@ -633,10 +646,10 @@ export default function KeywordListingSection() {
           <div className="lg:col-span-7">
             <LiquidGlassCard interactive={false} className="print-avoid-break h-full p-6 sm:p-8">
               <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#136F43]">
-                Công thức tiêu đề chuẩn SEO
+                Công thức đặt tên chuẩn SEO Shopee (Phần 5)
               </div>
               <h3 className="mt-1 font-display text-xl font-semibold tracking-tight text-[#0C1B14]">
-                Cấu trúc 4 mảnh ghép tối đa hiển thị Mall
+                5 mảnh ghép: Tên SP + Dòng + Thương hiệu + Đặc điểm + Khối lượng
               </h3>
 
               <div className="liquid-glass-inset mt-5 flex flex-wrap gap-2 rounded-2xl p-4">
@@ -729,19 +742,19 @@ export default function KeywordListingSection() {
                         <span>Tiêu đề tự phát thiếu chuẩn</span>
                       </div>
                       <p className="mt-2 text-sm font-semibold text-[#0C1B14]">
-                        Sữa GrowPLUS Đỏ 110ml thùng 48 hộp giá rẻ giao nhanh
+                        SỬA GROW PLUS ĐỎ GIÁ RẺ SIÊU HOT 900G!!!
                       </p>
                       <div className="mt-4 grid grid-cols-2 gap-3 border-t border-rose-200/60 pt-3 text-xs tabular-nums">
                         <div>
-                          <div className="text-[#465950]">CTR ước tính</div>
-                          <div className="mt-0.5 font-display text-xl font-semibold text-[#0C1B14]">
-                            1,4%
+                          <div className="text-[#465950]">Hạn chế chính</div>
+                          <div className="mt-0.5 text-xs font-semibold text-[#0C1B14]">
+                            Viết hoa toàn bộ, thiếu tên hãng
                           </div>
                         </div>
                         <div>
-                          <div className="text-[#465950]">Chuyển đổi (CR)</div>
-                          <div className="mt-0.5 font-display text-xl font-semibold text-[#0C1B14]">
-                            1,8%
+                          <div className="text-[#465950]">Độ tin cậy</div>
+                          <div className="mt-0.5 text-xs font-semibold text-[#C8102E]">
+                            Dễ bị nghi ngờ hàng trôi nổi
                           </div>
                         </div>
                       </div>
@@ -752,22 +765,22 @@ export default function KeywordListingSection() {
                     <div className="rounded-2xl border border-[#136F43]/25 bg-[#EAF5EF]/75 p-4">
                       <div className="flex items-center gap-2 text-xs font-semibold text-[#136F43]">
                         <TrendingUp className="h-4 w-4" strokeWidth={1.5} />
-                        <span>Chuẩn hóa Gian hàng Mall + FDI</span>
+                        <span>Ví dụ tiêu đề chuẩn SEO (Lon 900g)</span>
                       </div>
                       <p className="mt-2 text-sm font-semibold text-[#0C1B14]">
-                        [Mall] Thùng 48 Hộp Sữa Bột Pha Sẵn Nutifood GrowPLUS+ Đỏ 110ml/180ml - Công Thức FDI Thụy Điển
+                        Sữa bột GrowPLUS+ Đỏ Nutifood Suy Dinh Dưỡng, Thấp Còi – Lon 900g
                       </p>
                       <div className="mt-4 grid grid-cols-2 gap-3 border-t border-[#136F43]/15 pt-3 text-xs tabular-nums">
                         <div>
-                          <div className="text-[#465950]">CTR mục tiêu</div>
-                          <div className="mt-0.5 font-display text-xl font-semibold text-[#136F43]">
-                            4,6%
+                          <div className="text-[#465950]">Tối ưu tìm kiếm</div>
+                          <div className="mt-0.5 text-xs font-semibold text-[#136F43]">
+                            Đủ từ khóa chính + thương hiệu
                           </div>
                         </div>
                         <div>
-                          <div className="text-[#465950]">Chuyển đổi (CR)</div>
-                          <div className="mt-0.5 font-display text-xl font-semibold text-[#C8102E]">
-                            5,2%
+                          <div className="text-[#465950]">Nhận diện SKU</div>
+                          <div className="mt-0.5 text-xs font-semibold text-[#0C1B14]">
+                            Rõ dòng đỏ &amp; khối lượng 900g
                           </div>
                         </div>
                       </div>
@@ -780,16 +793,60 @@ export default function KeywordListingSection() {
         </div>
         </Reveal>
 
+        <Reveal y={20} className="mt-6">
+          <div className="grid items-stretch gap-6 lg:grid-cols-12">
+            <div className="lg:col-span-6">
+              <LiquidGlassCard interactive={false} className="print-avoid-break h-full p-6 sm:p-7">
+                <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#136F43]">
+                  Nguyên tắc viết tiêu đề chuẩn SEO
+                </div>
+                <h3 className="mt-1 font-display text-lg font-semibold tracking-tight text-[#0C1B14]">
+                  5 quy tắc bắt buộc khi đặt tên sản phẩm
+                </h3>
+                <ul className="mt-4 space-y-2.5">
+                  {SEO_TITLE_RULES.map((rule, idx) => (
+                    <li key={rule} className="flex items-start gap-2.5 text-xs leading-relaxed text-[#0C1B14]">
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#EAF5EF] text-[10px] font-semibold text-[#136F43] tabular-nums">
+                        0{idx + 1}
+                      </span>
+                      <span>{rule}</span>
+                    </li>
+                  ))}
+                </ul>
+              </LiquidGlassCard>
+            </div>
+
+            <div className="lg:col-span-6">
+              <LiquidGlassCard interactive={false} className="print-avoid-break h-full p-6 sm:p-7">
+                <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#136F43]">
+                  Tối ưu theo hành vi tìm kiếm
+                </div>
+                <h3 className="mt-1 font-display text-lg font-semibold tracking-tight text-[#0C1B14]">
+                  3 ví dụ khớp truy vấn thực tế
+                </h3>
+                <div className="mt-4 space-y-3">
+                  {SEO_QUERY_EXAMPLES.map((ex) => (
+                    <div key={ex.query} className="liquid-glass-inset rounded-xl p-3.5 text-xs">
+                      <div className="font-semibold text-[#136F43]">{ex.query}</div>
+                      <p className="mt-1 leading-relaxed text-[#465950]">{ex.action}</p>
+                    </div>
+                  ))}
+                </div>
+              </LiquidGlassCard>
+            </div>
+          </div>
+        </Reveal>
+
         <Reveal y={20} className="mt-8">
         <LiquidGlassCard interactive={false} className="print-avoid-break p-6 sm:p-8">
           <Tabs defaultValue="1">
             <div className="flex flex-col gap-4">
               <div>
                 <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#136F43]">
-                  Bản thiết kế bộ 5 ảnh sản phẩm chuẩn Mall
+                  Định hướng bộ 5 ảnh sản phẩm gian hàng
                 </div>
                 <h3 className="mt-1 font-display text-2xl font-semibold tracking-tight text-[#0C1B14]">
-                  Lộ trình thuyết phục mẹ bỉm qua 5 khung hình
+                  Lộ trình thuyết phục phụ huynh qua 5 khung hình
                 </h3>
               </div>
 

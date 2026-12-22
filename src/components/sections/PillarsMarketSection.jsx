@@ -2,11 +2,11 @@ import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   AlertCircle,
+  BarChart3,
   CheckCircle2,
   FlaskConical,
   Layers,
   MapPin,
-  MessageSquare,
   ShieldCheck,
   ShoppingBag,
   Sparkles,
@@ -18,22 +18,32 @@ import { Highlight, HighlightItem } from '@animate-ui/react/primitives/effects/h
 import { useShouldReduceMotion } from '@animate-ui/react/utils/motion';
 import {
   BRAND_PILLARS,
+  COMPETITOR_NOTE,
   COMPETITORS,
+  PURCHASE_FACTORS,
+  SECONDARY_COMPETITORS,
   SWOT_DATA,
-  TARGET_PERSONA
+  TARGET_PERSONA,
+  TOP_DAIRY_GROUPS
 } from '../../data/planData';
 import { useSiteContent } from '../../context/SiteContentContext';
 import LiquidGlassCard from '../ui/LiquidGlassCard';
 import { EDITORIAL_EASE, Reveal, StaggerGroup, StaggerItem } from '../ui/MotionPrimitives';
 
 const PARTNER_TRUST_STRIP = [
-  { name: 'Shopee Mall', tag: 'Gian hàng Mall', icon: ShoppingBag },
-  { name: 'TikTok Shop Mall', tag: 'Live & KOC', icon: Tv },
-  { name: 'Lazada Mall', tag: 'Sale Ngày Đôi', icon: Layers },
-  { name: 'Viện NNRIS Thụy Điển', tag: 'Công thức FDI', icon: FlaskConical },
-  { name: 'NielsenIQ #1', tag: 'Thị phần #1', icon: Trophy },
-  { name: 'Zalo OA ZNS', tag: 'ZNS Ngày 25', icon: MessageSquare }
+  { name: 'Shopee', tag: '65–69% thị phần', icon: ShoppingBag },
+  { name: 'TikTok Shop', tag: '~40% tỷ trọng', icon: Tv },
+  { name: 'Lazada', tag: 'LazMall chính hãng', icon: Layers },
+  { name: 'Bằng sáng chế FDI', tag: 'USPTO (Mỹ)', icon: FlaskConical },
+  { name: 'NielsenIQ', tag: 'Top đầu 2019–2024', icon: Trophy },
+  { name: 'Metric VN', tag: '+63% TMĐT sữa', icon: BarChart3 }
 ];
+
+const IMPACT_BADGES = {
+  'Rất cao': 'bg-rose-50 text-[#C8102E] border-rose-200',
+  Cao: 'bg-[#EAF5EF] text-[#136F43] border-[#136F43]/25',
+  'Trung bình – Cao': 'bg-amber-50 text-amber-800 border-amber-200'
+};
 
 const SWOT_FILTERS = [
   { key: 'ALL', label: 'Tất cả (4)' },
@@ -110,10 +120,10 @@ export default function PillarsMarketSection() {
         <div className="nutifood-brand-panel rounded-[28px] p-6 text-white sm:p-10">
           <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
             <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#FFCD00]">
-              Hệ sinh thái triển khai
+              Bức tranh thị trường sữa trẻ em &amp; TMĐT Việt Nam
             </div>
             <div className="text-xs text-white/90">
-              Bảo chứng khoa học &amp; 3 sàn Mall chính hãng
+              Tổng hợp dữ liệu Phần 3 (Thanh Trúc) &amp; Phần 4 (Trọng Hoàng)
             </div>
           </div>
 
@@ -156,17 +166,17 @@ export default function PillarsMarketSection() {
                 aria-hidden="true"
                 className="mx-2.5 inline-block h-px w-5 shrink-0 bg-white/35 align-middle"
               />
-              <span>Trụ cột chiến lược &amp; Thị trường</span>
+              <span>Thị trường, Khách hàng, Đối thủ &amp; SWOT (Phần 3 &amp; 4)</span>
             </div>
 
             <div className="mt-4 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
               <h2 className="max-w-2xl font-display text-[32px] font-semibold leading-[1.08] tracking-[-0.03em] text-white sm:text-[44px] lg:text-[52px]">
-                Định vị dẫn đầu.
-                <br />
                 Đọc vị thị trường.
+                <br />
+                Định vị lợi thế cạnh tranh.
               </h2>
               <p className="max-w-md text-[15px] leading-[1.6] text-emerald-50/90">
-                Kết hợp lợi thế công thức FDI từ Viện NNRIS Thụy Điển với bức tranh chân dung Mẹ Bỉm Hiện Đại và bản đồ 5 đối thủ trực diện.
+                Từ quy mô ngành sữa 133.000 tỷ và hành vi phụ huynh 25–38 tuổi đến bản đồ cạnh tranh với Abbott, Vinamilk và ma trận SWOT 4 ô.
               </p>
             </div>
           </Reveal>
@@ -178,7 +188,7 @@ export default function PillarsMarketSection() {
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/25 bg-white/15 text-[#FFCD00]">
-                        <FlaskConical className="h-5 w-5" strokeWidth={1.5} />
+                        <BarChart3 className="h-5 w-5" strokeWidth={1.5} />
                       </span>
                       <span className="rounded-full border border-white/25 bg-white/15 px-3.5 py-1 text-xs font-semibold text-[#FFCD00]">
                         {leadPillar.badge}
@@ -196,7 +206,7 @@ export default function PillarsMarketSection() {
                   <div className="border-t border-white/15 pt-5">
                     <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-white/95">
                       <Users className="h-3.5 w-3.5 text-[#FFCD00]" strokeWidth={1.5} />
-                      <span>Trọng tâm phục vụ: {persona.name}</span>
+                      <span>Khách hàng B2C trọng tâm: {persona.name}</span>
                     </div>
                     <div className="mt-3 flex flex-wrap gap-2">
                       <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-3 py-1 text-xs text-white">
@@ -243,135 +253,284 @@ export default function PillarsMarketSection() {
           </StaggerGroup>
         </div>
 
+        {/* Chân dung khách hàng chi tiết (Phần 3 – Thanh Trúc) */}
         <Reveal y={20} className="mt-10">
           <LiquidGlassCard interactive={false} className="print-avoid-break p-6 sm:p-8">
-          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-            <div>
-              <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#136F43]">
-                Chân dung khách hàng mục tiêu
+            <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+              <div>
+                <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#136F43]">
+                  Phần 3 · Chân dung khách hàng mục tiêu (Nguyễn Lưu Thanh Trúc)
+                </div>
+                <h3 className="mt-1 font-display text-xl font-semibold tracking-tight text-[#0C1B14]">
+                  {persona.name}
+                </h3>
               </div>
-              <h3 className="mt-1 font-display text-xl font-semibold tracking-tight text-[#0C1B14]">
-                {persona.name}
-              </h3>
-            </div>
-            <span className="w-fit rounded-full border border-white/90 bg-[#EAF5EF]/90 px-3.5 py-1 text-xs font-semibold text-[#136F43]">
-              Bé 1 – 6 tuổi &middot; Mua định kỳ 25 ngày
-            </span>
-          </div>
-
-          <div
-            className="mt-6 grid gap-8 pt-6 md:grid-cols-2"
-            style={{ borderTop: '1px solid var(--hairline)' }}
-          >
-            <div>
-              <div className="text-xs font-semibold uppercase tracking-[0.1em] text-[#C8102E]">
-                Nỗi đau lớn nhất (Pain Points)
-              </div>
-              <ul className="mt-4 space-y-3">
-                {TARGET_PERSONA.painPoints.map((point) => (
-                  <li key={point} className="flex items-start gap-3 text-sm leading-relaxed text-[#465950]">
-                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#C8102E]" strokeWidth={1.5} />
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
+              <span className="w-fit rounded-full border border-white/90 bg-[#EAF5EF]/90 px-3.5 py-1 text-xs font-semibold text-[#136F43]">
+                Mô hình B2C &middot; Mua lặp lại 1–2 lần/tháng
+              </span>
             </div>
 
-            <div className="border-t border-black/[0.08] pt-6 md:border-l md:border-t-0 md:pl-8 md:pt-0">
-              <div className="text-xs font-semibold uppercase tracking-[0.1em] text-[#136F43]">
-                Hành vi mua sắm trên sàn TMĐT
-              </div>
-              <ul className="mt-4 space-y-3">
-                {TARGET_PERSONA.shoppingBehaviors.map((behavior) => (
-                  <li key={behavior} className="flex items-start gap-3 text-sm leading-relaxed text-[#465950]">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#136F43]" strokeWidth={1.5} />
-                    <span>{behavior}</span>
-                  </li>
-                ))}
-              </ul>
+            <div
+              className="mt-6 grid gap-4 pt-6 md:grid-cols-3"
+              style={{ borderTop: '1px solid var(--hairline)' }}
+            >
+              {TARGET_PERSONA.demographicsBreakdown.map((demo) => (
+                <div key={demo.group} className="liquid-glass-inset rounded-2xl p-4">
+                  <div className="text-xs font-semibold uppercase tracking-[0.08em] text-[#136F43]">
+                    {demo.group}
+                  </div>
+                  <div className="mt-3 space-y-2.5">
+                    {demo.segments.map((seg) => (
+                      <div key={seg.label} className="text-xs">
+                        <div className="flex items-baseline justify-between gap-2">
+                          <span className="font-semibold text-[#0C1B14]">{seg.label}</span>
+                          <span className="shrink-0 font-semibold text-[#136F43] tabular-nums">
+                            {seg.share}
+                          </span>
+                        </div>
+                        <p className="mt-0.5 leading-relaxed text-[#465950]">{seg.note}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
             </div>
-          </div>
-        </LiquidGlassCard>
+
+            <div
+              className="mt-6 grid gap-8 pt-6 md:grid-cols-3"
+              style={{ borderTop: '1px solid var(--hairline)' }}
+            >
+              <div>
+                <div className="text-xs font-semibold uppercase tracking-[0.1em] text-[#C8102E]">
+                  Nỗi đau lớn nhất (Pain Points)
+                </div>
+                <ul className="mt-3 space-y-2.5">
+                  {TARGET_PERSONA.painPoints.map((point) => (
+                    <li key={point} className="flex items-start gap-2.5 text-xs leading-relaxed text-[#465950]">
+                      <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#C8102E]" strokeWidth={1.6} />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="border-t border-black/[0.08] pt-6 md:border-l md:border-t-0 md:pl-6 md:pt-0">
+                <div className="text-xs font-semibold uppercase tracking-[0.1em] text-[#136F43]">
+                  Hành vi mua sắm số
+                </div>
+                <ul className="mt-3 space-y-2.5">
+                  {TARGET_PERSONA.shoppingBehaviors.map((behavior) => (
+                    <li key={behavior} className="flex items-start gap-2.5 text-xs leading-relaxed text-[#465950]">
+                      <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#136F43]" strokeWidth={1.6} />
+                      <span>{behavior}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="border-t border-black/[0.08] pt-6 md:border-l md:border-t-0 md:pl-6 md:pt-0">
+                <div className="text-xs font-semibold uppercase tracking-[0.1em] text-[#0C1B14]">
+                  Kỳ vọng lợi ích khi đặt hàng
+                </div>
+                <ul className="mt-3 space-y-2.5">
+                  {TARGET_PERSONA.expectations.map((exp) => (
+                    <li key={exp} className="flex items-start gap-2.5 text-xs leading-relaxed text-[#465950]">
+                      <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#D97706]" strokeWidth={1.6} />
+                      <span>{exp}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </LiquidGlassCard>
         </Reveal>
 
+        {/* Bảng 5 yếu tố quyết định mua + 5 tập đoàn lớn */}
         <Reveal y={20} className="mt-8">
-        <LiquidGlassCard interactive={false} className="print-avoid-break overflow-hidden p-0">
-          <div className="flex flex-col justify-between gap-2 px-6 py-6 sm:flex-row sm:items-end sm:px-8">
-            <div>
-              <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#136F43]">
-                So sánh 5 thương hiệu cùng phân khúc
-              </div>
-              <h3 className="mt-1 font-display text-xl font-semibold tracking-tight text-[#0C1B14]">
-                Lợi thế cạnh tranh trực diện trên sàn TMĐT
-              </h3>
+          <div className="grid items-stretch gap-6 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <LiquidGlassCard interactive={false} className="print-avoid-break h-full overflow-hidden p-0">
+                <div className="px-6 py-5 sm:px-8">
+                  <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#136F43]">
+                    Hành vi ra quyết định trên sàn
+                  </div>
+                  <h3 className="mt-1 font-display text-lg font-semibold tracking-tight text-[#0C1B14]">
+                    5 yếu tố ảnh hưởng quyết định mua sữa online
+                  </h3>
+                </div>
+                <div className="overflow-x-auto" style={{ borderTop: '1px solid var(--hairline)' }}>
+                  <table className="w-full min-w-[540px] text-left text-xs">
+                    <thead>
+                      <tr
+                        className="bg-white/45 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#465950]"
+                        style={{ borderBottom: '1px solid var(--hairline)' }}
+                      >
+                        <th className="px-6 py-3">Yếu tố</th>
+                        <th className="px-3 py-3">Mức độ</th>
+                        <th className="px-6 py-3">Tiêu chí khách hàng tìm kiếm</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {PURCHASE_FACTORS.map((row) => (
+                        <tr
+                          key={row.factor}
+                          className="bg-white/20"
+                          style={{ borderBottom: '1px solid var(--hairline)' }}
+                        >
+                          <td className="px-6 py-3 align-top">
+                            <div className="font-semibold text-[#0C1B14]">{row.factor}</div>
+                            <div className="mt-0.5 text-[11px] text-[#465950]">{row.role}</div>
+                          </td>
+                          <td className="px-3 py-3 align-top">
+                            <span
+                              className={`inline-block whitespace-nowrap rounded-full border px-2.5 py-0.5 text-[10px] font-semibold ${
+                                IMPACT_BADGES[row.impact] || ''
+                              }`}
+                            >
+                              {row.impact}
+                            </span>
+                          </td>
+                          <td className="px-6 py-3 align-top leading-relaxed text-[#465950]">
+                            {row.criteria}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </LiquidGlassCard>
             </div>
-            <div className="flex flex-col items-start gap-1 sm:items-end">
-              <span className="text-xs text-[#465950] tabular-nums">
-                5 thương hiệu sữa trẻ em phổ biến
-              </span>
-              <span className="text-[11px] font-semibold text-[#136F43] md:hidden">
-                Vuốt ngang xem đủ 5 cột &rarr;
-              </span>
-            </div>
-          </div>
 
-          <div
-            className="overflow-x-auto"
-            style={{ borderTop: '1px solid var(--hairline)' }}
-          >
-            <table className="w-full min-w-[760px] text-left text-sm">
-              <thead>
-                <tr
-                  className="bg-white/45 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#465950]"
-                  style={{ borderBottom: '1px solid var(--hairline)' }}
-                >
-                  <th className="px-6 py-3.5 sm:px-8">Thương hiệu</th>
-                  <th className="px-4 py-3.5">Phân khúc giá</th>
-                  <th className="px-4 py-3.5">Thế mạnh cốt lõi</th>
-                  <th className="px-4 py-3.5">Kênh sàn trọng tâm</th>
-                  <th className="px-6 py-3.5 sm:pr-8">Lợi thế của Nutifood</th>
-                </tr>
-              </thead>
-              <tbody>
-                {COMPETITORS.map((item) => (
-                  <tr
-                    key={item.brand}
-                    className={item.isHero ? 'bg-[#EAF5EF]/65' : 'bg-white/20'}
-                    style={{ borderBottom: '1px solid var(--hairline)' }}
-                  >
-                    <td className="px-6 py-4 align-top sm:px-8">
+            <div className="lg:col-span-5">
+              <LiquidGlassCard interactive={false} className="print-avoid-break h-full p-6 sm:p-7">
+                <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#136F43]">
+                  Bối cảnh ngành sữa VN
+                </div>
+                <h3 className="mt-1 font-display text-lg font-semibold tracking-tight text-[#0C1B14]">
+                  5 tập đoàn chiếm ~67% thị phần
+                </h3>
+                <div className="mt-4 space-y-2.5">
+                  {TOP_DAIRY_GROUPS.map((item) => (
+                    <div
+                      key={item.group}
+                      className={`rounded-xl border p-3 text-xs ${
+                        item.isHero
+                          ? 'border-[#136F43]/30 bg-[#EAF5EF]/75'
+                          : 'border-white/80 bg-white/60'
+                      }`}
+                    >
                       <div className="flex items-center gap-2 font-semibold text-[#0C1B14]">
                         {item.isHero && (
                           <span className="h-2 w-2 shrink-0 rounded-full bg-[#C8102E]" />
                         )}
-                        <span>{item.brand}</span>
+                        <span>{item.group}</span>
                       </div>
-                    </td>
-                    <td className="px-4 py-4 align-top text-xs text-[#0C1B14] tabular-nums">
-                      {item.priceSegment}
-                    </td>
-                    <td className="px-4 py-4 align-top text-xs leading-relaxed text-[#465950]">
-                      {item.coreStrength}
-                    </td>
-                    <td className="px-4 py-4 align-top text-xs text-[#465950]">
-                      {item.ecommerceChannel}
-                    </td>
-                    <td className="px-6 py-4 align-top text-xs font-semibold leading-relaxed text-[#136F43] sm:pr-8">
-                      {item.competitiveEdge}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+                      <div className="mt-1 text-[11px] text-[#465950]">
+                        {item.positioning} &middot; {item.edge}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </LiquidGlassCard>
+            </div>
           </div>
-        </LiquidGlassCard>
+        </Reveal>
+
+        {/* Bảng so sánh đối thủ trực tiếp (Phần 4 – Trọng Hoàng) */}
+        <Reveal y={20} className="mt-8">
+          <LiquidGlassCard interactive={false} className="print-avoid-break overflow-hidden p-0">
+            <div className="flex flex-col justify-between gap-2 px-6 py-6 sm:flex-row sm:items-end sm:px-8">
+              <div>
+                <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#136F43]">
+                  Phần 4 · Phân tích đối thủ trực tiếp (Nguyễn Trọng Hoàng)
+                </div>
+                <h3 className="mt-1 font-display text-xl font-semibold tracking-tight text-[#0C1B14]">
+                  So sánh GrowPLUS+ Đỏ, PediaSure &amp; Dielac Grow Plus 2+
+                </h3>
+              </div>
+              <span className="text-[11px] font-semibold text-[#136F43] md:hidden">
+                Vuốt ngang xem đủ 6 cột &rarr;
+              </span>
+            </div>
+
+            <div
+              className="overflow-x-auto"
+              style={{ borderTop: '1px solid var(--hairline)' }}
+            >
+              <table className="w-full min-w-[840px] text-left text-sm">
+                <thead>
+                  <tr
+                    className="bg-white/45 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#465950]"
+                    style={{ borderBottom: '1px solid var(--hairline)' }}
+                  >
+                    <th className="px-6 py-3.5 sm:px-8">Thương hiệu</th>
+                    <th className="px-4 py-3.5">Xuất xứ &amp; Định vị</th>
+                    <th className="px-4 py-3.5">Điểm bán hàng</th>
+                    <th className="px-4 py-3.5">Giá tham khảo (~850g)</th>
+                    <th className="px-4 py-3.5">Bao bì</th>
+                    <th className="px-6 py-3.5 sm:pr-8">Kênh phân phối</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {COMPETITORS.map((item) => (
+                    <tr
+                      key={item.brand}
+                      className={item.isHero ? 'bg-[#EAF5EF]/65' : 'bg-white/20'}
+                      style={{ borderBottom: '1px solid var(--hairline)' }}
+                    >
+                      <td className="px-6 py-4 align-top sm:px-8">
+                        <div className="flex items-center gap-2 font-semibold text-[#0C1B14]">
+                          {item.isHero && (
+                            <span className="h-2 w-2 shrink-0 rounded-full bg-[#C8102E]" />
+                          )}
+                          <span>{item.brand}</span>
+                        </div>
+                      </td>
+                      <td className="px-4 py-4 align-top text-xs leading-relaxed text-[#465950]">
+                        {item.origin}
+                      </td>
+                      <td className="px-4 py-4 align-top text-xs leading-relaxed text-[#0C1B14]">
+                        {item.usp}
+                      </td>
+                      <td className="px-4 py-4 align-top text-xs font-semibold text-[#136F43] tabular-nums">
+                        {item.priceRef}
+                      </td>
+                      <td className="px-4 py-4 align-top text-xs leading-relaxed text-[#465950]">
+                        {item.packaging}
+                      </td>
+                      <td className="px-6 py-4 align-top text-xs leading-relaxed text-[#465950] sm:pr-8">
+                        {item.channels}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <div className="flex flex-col gap-3 bg-[#F4FAF6]/75 px-6 py-4 text-xs sm:px-8">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="font-semibold text-[#0C1B14]">Nhóm đối thủ thứ cấp:</span>
+                {SECONDARY_COMPETITORS.map((name) => (
+                  <span
+                    key={name}
+                    className="rounded-full border border-black/10 bg-white px-2.5 py-0.5 text-[11px] font-semibold text-[#465950]"
+                  >
+                    {name}
+                  </span>
+                ))}
+              </div>
+              <p className="text-[11px] leading-relaxed text-[#465950]">
+                {COMPETITOR_NOTE}
+              </p>
+            </div>
+          </LiquidGlassCard>
         </Reveal>
 
         <div className="mt-12">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#136F43]">
-                Ma trận SWOT tương tác
+                Ma trận SWOT tương tác (Phần 4)
               </div>
               <h3 className="mt-1 font-display text-2xl font-semibold tracking-tight text-[#0C1B14]">
                 4 góc nhìn chiến lược Nutifood GrowPLUS+ Đỏ

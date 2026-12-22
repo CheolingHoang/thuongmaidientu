@@ -21,10 +21,13 @@ import { SlidingNumber } from '@animate-ui/react/primitives/texts/sliding-number
 import { useShouldReduceMotion } from '@animate-ui/react/utils/motion';
 import {
   BUDGET_ALLOCATION,
-  ESTIMATOR_ITEMS
+  ESTIMATOR_ITEMS,
+  PNL_SUMMARY_ROWS
 } from '../../data/planData';
 import { useSiteContent } from '../../context/SiteContentContext';
 import {
+  formatDecimalVi,
+  formatMillions,
   formatNumber,
   formatROAS,
   formatVND
@@ -32,83 +35,72 @@ import {
 import LiquidGlassCard from '../ui/LiquidGlassCard';
 import { EDITORIAL_EASE, Reveal, useIsPrinting } from '../ui/MotionPrimitives';
 
-const BUDGET_CHART_PALETTE = ['#136F43', '#1E8C56', '#FFCD00', '#C8102E'];
+const BUDGET_CHART_PALETTE = ['#136F43', '#0F294A', '#1E8C56', '#D99B26', '#C8102E'];
 
-const ITEM_WEIGHTS = {
-  ads: 1.08,
-  koc: 1.04,
-  promo: 0.92,
-  live: 0.85
-};
+const COGS_PER_CAN = 295000;
+const PACKAGING_PER_CAN = 4000;
+const PLATFORM_FEE_RATE = 0.05;
+const BASELINE_AVG_PRICE = 379000;
 
 const BASELINE_AMOUNTS = ESTIMATOR_ITEMS.reduce((acc, item) => {
   acc[item.id] = item.defaultAmount;
   return acc;
 }, {});
 
-const BASELINE_WEIGHTED = ESTIMATOR_ITEMS.reduce(
-  (sum, item) => sum + item.defaultAmount * ITEM_WEIGHTS[item.id],
-  0
-);
-
-const BASELINE_AOV = 480000;
-
 function BudgetSimulatorGrid() {
   const [amounts, setAmounts] = useState(BASELINE_AMOUNTS);
-  const [aov, setAov] = useState(BASELINE_AOV);
+  const [avgPrice, setAvgPrice] = useState(BASELINE_AVG_PRICE);
 
   const simulation = useMemo(() => {
-    const totalBudget = Object.values(amounts).reduce((s, v) => s + v, 0);
-    const currentWeighted = ESTIMATOR_ITEMS.reduce(
-      (sum, item) => sum + (amounts[item.id] ?? 0) * ITEM_WEIGHTS[item.id],
-      0
-    );
-    const projectedRevenue = Math.round(
-      1850 *
-        (currentWeighted / BASELINE_WEIGHTED) *
-        (1 + ((aov - BASELINE_AOV) / BASELINE_AOV) * 0.15)
-    );
-    const projectedOrders = Math.round((projectedRevenue * 1000000) / aov);
-    const projectedProfit = Math.round(projectedRevenue * 0.36 - totalBudget);
-    const projectedRoas = totalBudget > 0 ? projectedRevenue / totalBudget : 0;
+    const units = amounts.units ?? 420;
+    const ads = amounts.ads ?? 11;
+    const koc = amounts.koc ?? 6;
+    const promo = amounts.promo ?? 2.96;
+
+    const revenue = (units * avgPrice) / 1_000_000;
+    const cogs = (units * COGS_PER_CAN) / 1_000_000;
+    const grossProfit = revenue - cogs;
+    const platformFee = revenue * PLATFORM_FEE_RATE;
+    const packagingFee = (units * PACKAGING_PER_CAN) / 1_000_000;
+    const totalBudget = ads + koc + promo + platformFee + packagingFee;
+    const netProfit = grossProfit - totalBudget;
+    const adsAndKoc = ads + koc;
+    const roas = adsAndKoc > 0 ? revenue / adsAndKoc : 0;
 
     return {
+      units,
+      revenue,
+      cogs,
+      grossProfit,
+      platformFee,
+      packagingFee,
       totalBudget,
-      projectedRevenue,
-      projectedOrders,
-      projectedProfit,
-      projectedRoas
+      netProfit,
+      roas
     };
-  }, [amounts, aov]);
+  }, [amounts, avgPrice]);
 
   const handleStepItem = (item, direction) => {
     setAmounts((prev) => {
-      const nextVal = prev[item.id] + direction * item.step;
+      const nextVal = Number((prev[item.id] + direction * item.step).toFixed(2));
       const clamped = Math.min(item.max, Math.max(item.min, nextVal));
       return { ...prev, [item.id]: clamped };
     });
   };
 
-  const handleStepAov = (direction) => {
-    setAov((prev) => Math.min(650000, Math.max(380000, prev + direction * 10000)));
+  const handleStepPrice = (direction) => {
+    setAvgPrice((prev) => Math.min(415000, Math.max(355000, prev + direction * 5000)));
   };
 
   const handleResetEstimator = () => {
     setAmounts(BASELINE_AMOUNTS);
-    setAov(BASELINE_AOV);
+    setAvgPrice(BASELINE_AVG_PRICE);
   };
-
-  const isBillion = simulation.projectedRevenue >= 1000;
-  const revenueDisplayNum = isBillion
-    ? Number((simulation.projectedRevenue / 1000).toFixed(2))
-    : simulation.projectedRevenue;
 
   const isAtBaseline =
     ESTIMATOR_ITEMS.every((item) => amounts[item.id] === item.defaultAmount) &&
-    aov === BASELINE_AOV;
-  const revenueDeltaPct = Math.round(
-    ((simulation.projectedRevenue - 1850) / 1850) * 100
-  );
+    avgPrice === BASELINE_AVG_PRICE;
+  const revenueDeltaPct = Math.round(((simulation.revenue - 159.18) / 159.18) * 100);
 
   return (
     <Reveal y={20} className="mt-10">
@@ -118,10 +110,10 @@ function BudgetSimulatorGrid() {
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#136F43]">
-                  Giả lập ngân sách &amp; ROAS
+                  Giả lập kế hoạch shop &amp; lợi nhuận ròng
                 </div>
                 <h3 className="mt-1 font-display text-xl font-semibold tracking-tight text-[#0C1B14]">
-                  Điều chỉnh phân bổ đầu tư 3 tháng
+                  Thử thay đổi sản lượng, giá bán &amp; ngân sách 3 tháng
                 </h3>
               </div>
 
@@ -171,19 +163,21 @@ function BudgetSimulatorGrid() {
                         onClick={() => handleStepItem(item, -1)}
                         disabled={!canDecrease}
                         aria-label={`Giảm ${item.label}`}
-                        className="no-print flex h-11 w-11 items-center justify-center rounded-full border border-white/80 bg-white/70 text-[#0C1B14] backdrop-blur-sm transition-colors hover:border-[#136F43] hover:bg-[#EAF5EF] hover:text-[#136F43] disabled:opacity-35 disabled:hover:border-white/80 disabled:hover:bg-white/70 disabled:hover:text-[#0C1B14] sm:h-9 sm:w-9"
+                        className="no-print flex h-11 w-11 items-center justify-center rounded-full border border-white/80 bg-white/70 text-[#0C1B14] backdrop-blur-sm transition-colors hover:border-[#136F43] hover:bg-[#EAF5EF] hover:text-[#136F43] disabled:opacity-35 sm:h-9 sm:w-9"
                       >
                         <Minus className="h-3.5 w-3.5" strokeWidth={1.75} />
                       </Button>
                       <div className="w-24 text-center font-display text-base font-semibold text-[#136F43]">
-                        {val} Tr
+                        {item.unit === 'lon'
+                          ? `${formatNumber(val)} lon`
+                          : `${formatDecimalVi(val, 2)} Tr`}
                       </div>
                       <Button
                         type="button"
                         onClick={() => handleStepItem(item, 1)}
                         disabled={!canIncrease}
                         aria-label={`Tăng ${item.label}`}
-                        className="no-print flex h-11 w-11 items-center justify-center rounded-full border border-white/80 bg-white/70 text-[#0C1B14] backdrop-blur-sm transition-colors hover:border-[#136F43] hover:bg-[#EAF5EF] hover:text-[#136F43] disabled:opacity-35 disabled:hover:border-white/80 disabled:hover:bg-white/70 disabled:hover:text-[#0C1B14] sm:h-9 sm:w-9"
+                        className="no-print flex h-11 w-11 items-center justify-center rounded-full border border-white/80 bg-white/70 text-[#0C1B14] backdrop-blur-sm transition-colors hover:border-[#136F43] hover:bg-[#EAF5EF] hover:text-[#136F43] disabled:opacity-35 sm:h-9 sm:w-9"
                       >
                         <Plus className="h-3.5 w-3.5" strokeWidth={1.75} />
                       </Button>
@@ -195,16 +189,16 @@ function BudgetSimulatorGrid() {
               <div className="flex flex-col justify-between gap-3 pt-4 sm:flex-row sm:items-center">
                 <div className="min-w-0 pr-2">
                   <div className="text-sm font-semibold text-[#0C1B14]">
-                    Giá trị đơn hàng trung bình (AOV mục tiêu)
+                    Giá bán trung bình / lon (850g &amp; 900g)
                   </div>
                   <div className="mt-0.5 text-xs text-[#465950]">
-                    Đẩy combo 2 Thùng &amp; Thùng 180ml để nâng AOV vượt 480.000đ
+                    Giữa mức 369.000đ/lon 900g và 389.000đ/lon 850g (COGS cố định 295.000đ)
                   </div>
                   <div className="mt-2 h-[3px] w-full max-w-[220px] overflow-hidden rounded-full bg-black/[0.06]">
                     <div
                       className="h-full w-full origin-left rounded-full bg-[#136F43]/75 transition-transform duration-200"
                       style={{
-                        transform: `scaleX(${Math.max(0, Math.min(1, (aov - 380000) / (650000 - 380000)))})`
+                        transform: `scaleX(${Math.max(0, Math.min(1, (avgPrice - 355000) / (415000 - 355000)))})`
                       }}
                     />
                   </div>
@@ -213,22 +207,22 @@ function BudgetSimulatorGrid() {
                 <div className="flex shrink-0 items-center gap-2.5 tabular-nums">
                   <Button
                     type="button"
-                    onClick={() => handleStepAov(-1)}
-                    disabled={aov <= 380000}
-                    aria-label="Giảm AOV"
-                    className="no-print flex h-11 w-11 items-center justify-center rounded-full border border-white/80 bg-white/70 text-[#0C1B14] backdrop-blur-sm transition-colors hover:border-[#136F43] hover:bg-[#EAF5EF] hover:text-[#136F43] disabled:opacity-35 disabled:hover:border-white/80 disabled:hover:bg-white/70 disabled:hover:text-[#0C1B14] sm:h-9 sm:w-9"
+                    onClick={() => handleStepPrice(-1)}
+                    disabled={avgPrice <= 355000}
+                    aria-label="Giảm giá bán trung bình"
+                    className="no-print flex h-11 w-11 items-center justify-center rounded-full border border-white/80 bg-white/70 text-[#0C1B14] backdrop-blur-sm transition-colors hover:border-[#136F43] hover:bg-[#EAF5EF] hover:text-[#136F43] disabled:opacity-35 sm:h-9 sm:w-9"
                   >
                     <Minus className="h-3.5 w-3.5" strokeWidth={1.75} />
                   </Button>
                   <div className="w-24 text-center font-display text-base font-semibold text-[#0C1B14]">
-                    {formatVND(aov)}
+                    {formatVND(avgPrice)}
                   </div>
                   <Button
                     type="button"
-                    onClick={() => handleStepAov(1)}
-                    disabled={aov >= 650000}
-                    aria-label="Tăng AOV"
-                    className="no-print flex h-11 w-11 items-center justify-center rounded-full border border-white/80 bg-white/70 text-[#0C1B14] backdrop-blur-sm transition-colors hover:border-[#136F43] hover:bg-[#EAF5EF] hover:text-[#136F43] disabled:opacity-35 disabled:hover:border-white/80 disabled:hover:bg-white/70 disabled:hover:text-[#0C1B14] sm:h-9 sm:w-9"
+                    onClick={() => handleStepPrice(1)}
+                    disabled={avgPrice >= 415000}
+                    aria-label="Tăng giá bán trung bình"
+                    className="no-print flex h-11 w-11 items-center justify-center rounded-full border border-white/80 bg-white/70 text-[#0C1B14] backdrop-blur-sm transition-colors hover:border-[#136F43] hover:bg-[#EAF5EF] hover:text-[#136F43] disabled:opacity-35 sm:h-9 sm:w-9"
                   >
                     <Plus className="h-3.5 w-3.5" strokeWidth={1.75} />
                   </Button>
@@ -242,7 +236,7 @@ function BudgetSimulatorGrid() {
           <div className="nutifood-brand-panel print-avoid-break flex h-full flex-col justify-between rounded-[22px] p-6 text-white sm:p-8">
             <div>
               <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.14em] text-emerald-100">
-                <span>Kết quả giả lập tức thì</span>
+                <span>Kết quả giả lập theo công thức Phần 8</span>
                 <TrendingUp className="h-4 w-4 text-[#FFCD00]" strokeWidth={1.5} />
               </div>
 
@@ -252,81 +246,57 @@ function BudgetSimulatorGrid() {
                 </div>
                 <div className="mt-1 flex items-baseline gap-2 font-display text-4xl font-semibold tracking-[-0.03em] text-white tabular-nums">
                   <SlidingNumber
-                    key={isBillion ? 'ty' : 'tr'}
-                    number={revenueDisplayNum}
-                    decimalPlaces={isBillion ? 2 : 0}
+                    number={Number(simulation.revenue.toFixed(2))}
+                    decimalPlaces={2}
                     decimalSeparator=","
                     thousandSeparator="."
                     transition={{ stiffness: 120, damping: 20, mass: 0.6 }}
                     initiallyStable
                   />
-                  <span className="text-xl text-emerald-100">
-                    {isBillion ? 'Tỷ VNĐ' : 'Tr VNĐ'}
-                  </span>
+                  <span className="text-xl text-emerald-100">Tr VNĐ</span>
                 </div>
                 {isAtBaseline ? (
                   <span className="mt-2.5 inline-flex items-center rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[11px] font-semibold text-emerald-100">
-                    Kế hoạch chuẩn mặc định
+                    Đúng bộ số liệu chuẩn Phần 8 &amp; Phần 9
                   </span>
                 ) : (
                   <span className="mt-2.5 inline-flex items-center rounded-full border border-[#FFCD00]/40 bg-[#FFCD00]/20 px-3 py-1 text-[11px] font-semibold text-[#FFCD00] tabular-nums">
                     {revenueDeltaPct >= 0 ? '+' : ''}
-                    {revenueDeltaPct}% so với mục tiêu gốc 1,85 Tỷ
+                    {revenueDeltaPct}% so với kế hoạch gốc 159,18 Tr
                   </span>
                 )}
               </div>
 
               <div className="mt-6 space-y-3">
                 <div className="liquid-glass-dark flex items-center justify-between rounded-2xl px-4 py-3 text-xs tabular-nums">
-                  <span className="text-emerald-100">Tổng ngân sách Marketing</span>
+                  <span className="text-emerald-100">Tổng VH &amp; MKT (tự cộng phí sàn 5% &amp; 4K/lon)</span>
                   <span className="font-display text-base font-semibold text-white">
-                    <SlidingNumber
-                      number={simulation.totalBudget}
-                      thousandSeparator="."
-                      transition={{ stiffness: 120, damping: 20, mass: 0.6 }}
-                      initiallyStable
-                    />{' '}
-                    Tr VNĐ
+                    {formatDecimalVi(simulation.totalBudget, 2)} Tr VNĐ
                   </span>
                 </div>
 
                 <div className="liquid-glass-dark flex items-center justify-between rounded-2xl px-4 py-3 text-xs tabular-nums">
-                  <span className="text-emerald-100">Số đơn hàng dự kiến</span>
+                  <span className="text-emerald-100">Lợi nhuận gộp (sau COGS 295K/lon)</span>
                   <span className="font-display text-base font-semibold text-white">
-                    <SlidingNumber
-                      number={simulation.projectedOrders}
-                      thousandSeparator="."
-                      transition={{ stiffness: 120, damping: 20, mass: 0.6 }}
-                      initiallyStable
-                    />{' '}
-                    đơn
+                    {formatDecimalVi(simulation.grossProfit, 2)} Tr VNĐ
                   </span>
                 </div>
 
                 <div className="liquid-glass-dark flex items-center justify-between rounded-2xl px-4 py-3 text-xs tabular-nums">
-                  <span className="text-emerald-100">Lợi nhuận ròng sau MKT (Biên 36%)</span>
-                  <span className="font-display text-base font-semibold text-white">
-                    <SlidingNumber
-                      number={simulation.projectedProfit}
-                      thousandSeparator="."
-                      transition={{ stiffness: 120, damping: 20, mass: 0.6 }}
-                      initiallyStable
-                    />{' '}
-                    Tr VNĐ
+                  <span className="text-emerald-100">Lợi nhuận ròng ước tính</span>
+                  <span
+                    className={`font-display text-base font-semibold ${
+                      simulation.netProfit >= 0 ? 'text-[#FFCD00]' : 'text-rose-200'
+                    }`}
+                  >
+                    {formatDecimalVi(simulation.netProfit, 2)} Tr VNĐ
                   </span>
                 </div>
 
                 <div className="liquid-glass-dark flex items-center justify-between rounded-2xl px-4 py-3 text-xs tabular-nums">
-                  <span className="text-emerald-100">ROAS toàn chiến dịch</span>
+                  <span className="text-emerald-100">ROAS (Doanh thu / Ads &amp; KOC)</span>
                   <span className="inline-flex items-center gap-1.5 font-display text-base font-semibold text-white">
-                    <SlidingNumber
-                      number={Number(simulation.projectedRoas.toFixed(2))}
-                      decimalPlaces={2}
-                      decimalSeparator=","
-                      transition={{ stiffness: 120, damping: 20, mass: 0.6 }}
-                      initiallyStable
-                    />
-                    <span>x</span>
+                    <span>{formatROAS(simulation.roas)}</span>
                     <span className="h-2.5 w-2.5 rounded-full bg-[#FFCD00]" />
                   </span>
                 </div>
@@ -334,7 +304,7 @@ function BudgetSimulatorGrid() {
             </div>
 
             <div className="mt-6 border-t border-white/15 pt-4 text-[11px] leading-relaxed text-emerald-100">
-              Mức chuẩn kế hoạch: 440 Tr VNĐ &middot; AOV 480.000đ &rarr; 1,85 Tỷ VNĐ &middot; 3.854 đơn &middot; Lãi ròng 226 Tr &middot; ROAS 4,20x.
+              Mặc định: 420 lon &middot; 379.000đ/lon &rarr; 159,18 Tr VNĐ &middot; VH &amp; MKT 29,60 Tr &middot; Lãi ròng 5,68 Tr VNĐ (ROAS 9,36x).
             </div>
           </div>
         </div>
@@ -367,16 +337,23 @@ export default function FinancialRoadmapSection() {
   const showRevBars = isRevInView || skipMotion;
   const showDonut = isBudgetInView || skipMotion;
 
-  const maxRev = Math.max(
-    800,
-    ...monthlyForecast.map((m) => Math.max(m.revenue || 0, m.marketing || 0, m.profit || 0))
+  const rawMaxVal = Math.max(
+    80,
+    ...monthlyForecast.map((m) =>
+      Math.max(Number(m.revenue) || 0, Number(m.marketing) || 0, Number(m.profit) || 0)
+    )
   );
+  const maxRev = Math.ceil(rawMaxVal / 20) * 20;
   const chartBaseY = 230;
   const maxBarH = 166;
   const monthCenters = [112, 294, 476];
-  const tickStep = Math.round(maxRev / 4);
+  const tickStep = maxRev / 4;
   const gridTicks = [tickStep, tickStep * 2, tickStep * 3, maxRev];
   const totalProfit = monthlyForecast.reduce((s, m) => s + (Number(m.profit) || 0), 0);
+  const totalRevenue = monthlyForecast.reduce((s, m) => s + (Number(m.revenue) || 0), 0);
+  const totalBudget = BUDGET_ALLOCATION.reduce((s, item) => s + item.amount, 0);
+  const adsKocTotal = BUDGET_ALLOCATION[0].amount + BUDGET_ALLOCATION[2].amount;
+  const adsKocShare = totalBudget > 0 ? (adsKocTotal / totalBudget) * 100 : 0;
 
   const donutRadius = 66;
   const donutCircumference = 2 * Math.PI * donutRadius;
@@ -386,7 +363,7 @@ export default function FinancialRoadmapSection() {
     runningShare += item.share;
     const segLen = (item.share / 100) * donutCircumference;
     const angle = -90 + startPct * 3.6;
-    const strokeColor = BUDGET_CHART_PALETTE[idx] || '#136F43';
+    const strokeColor = BUDGET_CHART_PALETTE[idx % BUDGET_CHART_PALETTE.length];
     return {
       ...item,
       segLen,
@@ -425,17 +402,17 @@ export default function FinancialRoadmapSection() {
               aria-hidden="true"
               className="mx-2.5 inline-block h-px w-5 shrink-0 bg-[#136F43]/35 align-middle"
             />
-            <span>Lộ trình &amp; Tài chính 3 tháng</span>
+            <span>Phần 8 · Kế hoạch 3 tháng &amp; Ngân sách (Huỳnh Nghĩa Hiếu)</span>
           </div>
 
           <div className="mt-4 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
             <h2 className="max-w-2xl font-display text-[32px] font-semibold leading-[1.08] tracking-[-0.03em] text-[#0C1B14] sm:text-[44px] lg:text-[52px]">
-              Tăng tốc từng tháng.
+              Tăng trưởng từng tháng.
               <br />
               Minh bạch từng đồng ngân sách.
             </h2>
             <p className="max-w-md text-[15px] leading-[1.6] text-[#465950]">
-              Kế hoạch 90 ngày chia thành 3 chặng tối ưu hóa ROAS, tổng hợp dòng tiền dự kiến 1,85 Tỷ VNĐ cùng công cụ giả lập ngân sách trực tiếp.
+              Lộ trình 3 tháng từ 80 &rarr; 140 &rarr; 200 lon (tổng 420 lon, doanh thu 159,18 Tr VNĐ, lãi ròng 5,68 Tr VNĐ) đồng bộ giữa Phần 8 và Phần 9.
             </p>
           </div>
         </Reveal>
@@ -498,25 +475,25 @@ export default function FinancialRoadmapSection() {
                           <div>
                             <div className="text-[11px] text-[#465950]">Doanh thu</div>
                             <div className="mt-0.5 font-display text-xl font-semibold text-[#136F43]">
-                              {m.revenue} Tr
+                              {formatDecimalVi(m.revenue, 2)} Tr
                             </div>
                           </div>
                           <div>
-                            <div className="text-[11px] text-[#465950]">Đơn hàng</div>
+                            <div className="text-[11px] text-[#465950]">Sản lượng</div>
                             <div className="mt-0.5 font-display text-xl font-semibold text-[#0C1B14]">
-                              {formatNumber(m.orders)}
+                              {formatNumber(m.orders)} lon
                             </div>
                           </div>
                           <div>
-                            <div className="text-[11px] text-[#465950]">Giá trị đơn (AOV)</div>
+                            <div className="text-[11px] text-[#465950]">Giá bán TB / lon</div>
                             <div className="mt-0.5 font-display text-xl font-semibold text-[#0C1B14]">
                               {formatVND(m.aov)}
                             </div>
                           </div>
                           <div>
-                            <div className="text-[11px] text-[#465950]">ROAS / Lãi ròng</div>
+                            <div className="text-[11px] text-[#465950]">Lãi ròng</div>
                             <div className="mt-0.5 font-display text-xl font-semibold text-[#C8102E]">
-                              {formatROAS(m.roas)} &middot; {m.profit} Tr
+                              {formatDecimalVi(m.profit, 2)} Tr
                             </div>
                           </div>
                         </div>
@@ -549,9 +526,9 @@ export default function FinancialRoadmapSection() {
                           className="mt-5 flex flex-wrap items-center justify-between gap-2 pt-3 text-xs text-[#465950] tabular-nums"
                           style={{ borderTop: '1px solid var(--hairline)' }}
                         >
-                          <span>Ngân sách MKT: {m.marketing} Tr VNĐ</span>
+                          <span>Tổng VH &amp; MKT: {formatMillions(m.marketing)}</span>
                           <span className="font-semibold text-[#136F43]">
-                            Biên lợi nhuận gộp trước MKT: 36%
+                            Biên lợi nhuận gộp trước MKT: 22,2%
                           </span>
                         </div>
                       </div>
@@ -571,10 +548,10 @@ export default function FinancialRoadmapSection() {
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#465950]">
-                    Tăng trưởng doanh thu &amp; hiệu quả 3 tháng
+                    Tăng trưởng doanh thu &amp; lợi nhuận ròng 3 tháng
                   </div>
                   <p className="mt-2 font-display text-base font-semibold leading-snug text-[#0C1B14] sm:text-lg">
-                    Doanh thu tăng gấp đôi từ 400 Tr lên 800 Tr VNĐ, đồng thời ROAS cải thiện từ 3,64x lên 4,57x.
+                    Doanh thu tăng từ 30,32 Tr lên 75,80 Tr VNĐ, lợi nhuận ròng tăng 4 lần từ 0,82 Tr lên 3,30 Tr VNĐ.
                   </p>
                 </div>
                 <span className="shrink-0 rounded-full border border-white/90 bg-[#EAF5EF]/90 px-3 py-1 text-xs font-semibold text-[#136F43]">
@@ -589,13 +566,13 @@ export default function FinancialRoadmapSection() {
                     {activeChartMonth.month}
                   </span>
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[#0C1B14]">
-                    <span>Doanh thu {activeChartMonth.revenue} Tr</span>
-                    <span>MKT {activeChartMonth.marketing} Tr</span>
+                    <span>DT {formatDecimalVi(activeChartMonth.revenue, 2)} Tr</span>
+                    <span>VH &amp; MKT {formatDecimalVi(activeChartMonth.marketing, 2)} Tr</span>
                     <span className="font-semibold text-[#C8102E]">
-                      Lãi ròng {activeChartMonth.profit} Tr
+                      Lãi ròng {formatDecimalVi(activeChartMonth.profit, 2)} Tr
                     </span>
                     <span className="font-semibold text-[#136F43]">
-                      ROAS {formatROAS(activeChartMonth.roas)}
+                      {formatNumber(activeChartMonth.orders)} lon
                     </span>
                   </div>
                 </div>
@@ -604,19 +581,19 @@ export default function FinancialRoadmapSection() {
                   viewBox="0 0 572 282"
                   className="h-auto w-full"
                   role="img"
-                  aria-label="Biểu đồ doanh thu, ngân sách marketing và lợi nhuận ròng theo 3 tháng"
+                  aria-label="Biểu đồ doanh thu, chi phí vận hành và lợi nhuận ròng theo 3 tháng"
                 >
                   <defs>
                     {monthlyForecast.map((m, idx) => {
                       const cx = monthCenters[idx];
-                      const revH = Math.round((m.revenue / maxRev) * maxBarH);
+                      const revH = Math.round(((Number(m.revenue) || 0) / maxRev) * maxBarH);
                       const mktH = Math.max(
-                        18,
-                        Math.round((m.marketing / maxRev) * maxBarH)
+                        12,
+                        Math.round(((Number(m.marketing) || 0) / maxRev) * maxBarH)
                       );
                       const profH = Math.max(
-                        14,
-                        Math.round((m.profit / maxRev) * maxBarH)
+                        8,
+                        Math.round(((Number(m.profit) || 0) / maxRev) * maxBarH)
                       );
                       return (
                         <React.Fragment key={m.month}>
@@ -673,7 +650,7 @@ export default function FinancialRoadmapSection() {
                           fontWeight="400"
                           fontFamily="'Plus Jakarta Sans', sans-serif"
                         >
-                          {tick}
+                          {formatDecimalVi(tick, 0)}
                         </text>
                       </g>
                     );
@@ -690,14 +667,14 @@ export default function FinancialRoadmapSection() {
 
                   {monthlyForecast.map((m, idx) => {
                     const cx = monthCenters[idx];
-                    const revH = Math.round((m.revenue / maxRev) * maxBarH);
+                    const revH = Math.round(((Number(m.revenue) || 0) / maxRev) * maxBarH);
                     const mktH = Math.max(
-                      18,
-                      Math.round((m.marketing / maxRev) * maxBarH)
+                      12,
+                      Math.round(((Number(m.marketing) || 0) / maxRev) * maxBarH)
                     );
                     const profH = Math.max(
-                      14,
-                      Math.round((m.profit / maxRev) * maxBarH)
+                      8,
+                      Math.round(((Number(m.profit) || 0) / maxRev) * maxBarH)
                     );
                     const isDimmed =
                       hoveredMonthIdx !== null && hoveredMonthIdx !== idx;
@@ -737,7 +714,7 @@ export default function FinancialRoadmapSection() {
                         key={m.month}
                         role="button"
                         tabIndex={0}
-                        aria-label={`${m.month}: Doanh thu ${m.revenue} triệu, MKT ${m.marketing} triệu, Lãi ròng ${m.profit} triệu, ROAS ${formatROAS(m.roas)}`}
+                        aria-label={`${m.month}: Doanh thu ${formatDecimalVi(m.revenue, 2)} triệu, VH & MKT ${formatDecimalVi(m.marketing, 2)} triệu, Lãi ròng ${formatDecimalVi(m.profit, 2)} triệu`}
                         aria-pressed={hoveredMonthIdx === idx}
                         className="cursor-pointer focus:outline-none"
                         style={{
@@ -810,7 +787,7 @@ export default function FinancialRoadmapSection() {
                               y={chartBaseY - bar.h - 8}
                               textAnchor="middle"
                               fill={bar.labelFill}
-                              fontSize="11"
+                              fontSize="10.5"
                               fontWeight="600"
                               fontFamily="'Plus Jakarta Sans', sans-serif"
                               initial={{ opacity: skipMotion ? 1 : 0 }}
@@ -821,7 +798,7 @@ export default function FinancialRoadmapSection() {
                                 ease: EDITORIAL_EASE
                               }}
                             >
-                              {bar.val}
+                              {formatDecimalVi(bar.val, 2)}
                             </motion.text>
                           </React.Fragment>
                         ))}
@@ -846,7 +823,7 @@ export default function FinancialRoadmapSection() {
                           fontWeight="400"
                           fontFamily="'Plus Jakarta Sans', sans-serif"
                         >
-                          ROAS {formatROAS(m.roas)} &middot; {formatNumber(m.orders)} đơn
+                          {formatNumber(m.orders)} lon &middot; ROAS {formatROAS(m.roas)}
                         </text>
                       </g>
                     );
@@ -865,7 +842,7 @@ export default function FinancialRoadmapSection() {
                   </span>
                   <span className="inline-flex items-center gap-1.5">
                     <span className="h-2.5 w-2.5 rounded-sm bg-[#8CCCAE]" />
-                    <span>Chi phí MKT</span>
+                    <span>Tổng VH &amp; MKT</span>
                   </span>
                   <span className="inline-flex items-center gap-1.5">
                     <span className="h-2.5 w-2.5 rounded-sm bg-[#C8102E]" />
@@ -873,7 +850,7 @@ export default function FinancialRoadmapSection() {
                   </span>
                 </div>
                 <span className="font-semibold text-[#0C1B14] tabular-nums">
-                  Tổng lãi ròng: {totalProfit} Tr VNĐ
+                  Tổng lãi ròng: {formatMillions(totalProfit)}
                 </span>
               </div>
             </LiquidGlassCard>
@@ -883,18 +860,18 @@ export default function FinancialRoadmapSection() {
             <LiquidGlassCard interactive={false} className="print-avoid-break flex h-full flex-col justify-between p-6 sm:p-8">
               <div>
                 <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#465950]">
-                  Phân bổ ngân sách Marketing
+                  Phân bổ ngân sách VH &amp; Marketing (chưa tính COGS)
                 </div>
                 <p className="mt-2 font-display text-base font-semibold leading-snug text-[#0C1B14]">
-                  Ưu tiên 65% ngân sách (286 Tr VNĐ) cho Quảng cáo sàn và KOC Affiliate tạo đơn trực tiếp.
+                  Ưu tiên {formatDecimalVi(adsKocShare, 1)}% ngân sách ({formatDecimalVi(adsKocTotal, 1)} Tr VNĐ) cho Quảng cáo sàn và KOC/Video tạo đơn trực tiếp.
                 </p>
 
-                <div ref={budgetChartRef} className="mt-6 flex justify-center">
+                <div ref={budgetChartRef} className="mt-5 flex justify-center">
                   <svg
                     viewBox="0 0 190 190"
                     className="h-44 w-44"
                     role="img"
-                    aria-label="Biểu đồ tròn phân bổ ngân sách marketing 440 triệu VNĐ"
+                    aria-label="Biểu đồ tròn phân bổ ngân sách vận hành và marketing 29,6 triệu VNĐ"
                   >
                     <circle
                       cx="95"
@@ -942,7 +919,7 @@ export default function FinancialRoadmapSection() {
                           }}
                           transition={{
                             ...donutTransition,
-                            delay: skipMotion ? 0 : idx * 0.18
+                            delay: skipMotion ? 0 : idx * 0.16
                           }}
                         />
                       );
@@ -953,11 +930,13 @@ export default function FinancialRoadmapSection() {
                       y="91"
                       textAnchor="middle"
                       fill="#0C1B14"
-                      fontSize="22"
+                      fontSize="21"
                       fontWeight="600"
                       fontFamily="'Plus Jakarta Sans', sans-serif"
                     >
-                      {activeDonutSlice ? `${activeDonutSlice.amount} Tr` : '440 Tr'}
+                      {activeDonutSlice
+                        ? `${formatDecimalVi(activeDonutSlice.amount, 2)} Tr`
+                        : `${formatDecimalVi(totalBudget, 1)} Tr`}
                     </text>
                     <text
                       x="95"
@@ -969,8 +948,8 @@ export default function FinancialRoadmapSection() {
                       fontFamily="'Plus Jakarta Sans', sans-serif"
                     >
                       {activeDonutSlice
-                        ? `${activeDonutSlice.share}% ngân sách`
-                        : '23,8% doanh thu'}
+                        ? `${formatDecimalVi(activeDonutSlice.share, 1)}% ngân sách`
+                        : `${formatDecimalVi(totalRevenue > 0 ? (totalBudget / totalRevenue) * 100 : 0, 1)}% doanh thu`}
                     </text>
                   </svg>
                 </div>
@@ -1001,7 +980,7 @@ export default function FinancialRoadmapSection() {
                         setHoveredSliceIdx((prev) => (prev === idx ? null : idx));
                       }
                     }}
-                    className={`-mx-2.5 flex min-h-[44px] cursor-pointer items-center justify-between gap-2 rounded-xl px-2.5 py-2.5 text-xs transition-colors sm:min-h-0 ${
+                    className={`-mx-2.5 flex min-h-[44px] cursor-pointer items-center justify-between gap-2 rounded-xl px-2.5 py-2 text-xs transition-colors sm:min-h-0 ${
                       hoveredSliceIdx === idx ? 'bg-[#EAF5EF]/75' : ''
                     }`}
                   >
@@ -1013,7 +992,7 @@ export default function FinancialRoadmapSection() {
                       <span>{item.name}</span>
                     </div>
                     <div className="shrink-0 font-semibold text-[#0C1B14] tabular-nums">
-                      {item.share}% &middot; {item.amount} Tr
+                      {formatDecimalVi(item.share, 1)}% &middot; {formatDecimalVi(item.amount, 2)} Tr
                     </div>
                   </div>
                 ))}
@@ -1021,6 +1000,65 @@ export default function FinancialRoadmapSection() {
             </LiquidGlassCard>
           </div>
         </div>
+        </Reveal>
+
+        {/* Bảng dự toán P&L chi tiết 3 tháng (Phần 8 & 9.4) */}
+        <Reveal y={20} className="mt-8">
+          <LiquidGlassCard interactive={false} className="print-avoid-break overflow-hidden p-0">
+            <div className="flex flex-col justify-between gap-2 px-6 py-6 sm:flex-row sm:items-end sm:px-8">
+              <div>
+                <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#136F43]">
+                  Dự toán kết quả kinh doanh (P&amp;L) · Phần 8 &amp; 9.4
+                </div>
+                <h3 className="mt-1 font-display text-xl font-semibold tracking-tight text-[#0C1B14]">
+                  Chi tiết doanh thu, giá vốn, chi phí vận hành &amp; lợi nhuận ròng
+                </h3>
+              </div>
+              <span className="text-xs text-[#465950]">Đơn vị: VNĐ (TB 379.000đ/lon)</span>
+            </div>
+            <div className="overflow-x-auto" style={{ borderTop: '1px solid var(--hairline)' }}>
+              <table className="w-full min-w-[700px] text-left text-xs tabular-nums">
+                <thead>
+                  <tr
+                    className="bg-white/45 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#465950]"
+                    style={{ borderBottom: '1px solid var(--hairline)' }}
+                  >
+                    <th className="px-6 py-3 sm:px-8">Hạng mục</th>
+                    <th className="px-4 py-3 text-right">Tháng 1</th>
+                    <th className="px-4 py-3 text-right">Tháng 2</th>
+                    <th className="px-4 py-3 text-right">Tháng 3</th>
+                    <th className="px-4 py-3 text-right">Tổng 3 tháng</th>
+                    <th className="px-6 py-3 text-right sm:pr-8">% Doanh thu</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {PNL_SUMMARY_ROWS.map((row) => (
+                    <tr
+                      key={row.label}
+                      className={
+                        row.highlight === 'profit'
+                          ? 'bg-[#EAF5EF]/80 font-semibold text-[#136F43]'
+                          : row.highlight === 'revenue'
+                            ? 'bg-white/60 font-semibold text-[#0C1B14]'
+                            : 'bg-white/20 text-[#465950]'
+                      }
+                      style={{ borderBottom: '1px solid var(--hairline)' }}
+                    >
+                      <td className="px-6 py-3 text-[#0C1B14] sm:px-8">{row.label}</td>
+                      <td className="px-4 py-3 text-right">{row.m1}</td>
+                      <td className="px-4 py-3 text-right">{row.m2}</td>
+                      <td className="px-4 py-3 text-right">{row.m3}</td>
+                      <td className="px-4 py-3 text-right font-semibold">{row.total}</td>
+                      <td className="px-6 py-3 text-right sm:pr-8">{row.pct}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <div className="bg-[#F4FAF6]/80 px-6 py-4 text-xs leading-relaxed text-[#465950] sm:px-8">
+              <strong className="font-semibold text-[#0C1B14]">Nhận xét:</strong> Tháng 1 lợi nhuận ròng còn mỏng (820.000đ) vì gian hàng mới ưu tiên chi phí quảng cáo và voucher kéo khách, tạo đánh giá. Sang Tháng 2–3, khi đã có độ tin cậy và khách mua lại theo chu kỳ dùng sữa 3–4 tuần/lon, lợi nhuận ròng tăng mạnh lên 3.300.000đ vào Tháng 3.
+            </div>
+          </LiquidGlassCard>
         </Reveal>
 
         <BudgetSimulatorGrid />
