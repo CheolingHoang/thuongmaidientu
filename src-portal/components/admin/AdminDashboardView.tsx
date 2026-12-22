@@ -136,7 +136,7 @@ export function AdminDashboardView({
     rawVal: string
   ) => {
     const parsed = Math.max(0, Number(rawVal) || 0);
-    const bounded = field === 'bonusPoints' ? Math.min(20, parsed) : parsed;
+    const bounded = field === 'bonusPoints' ? Math.min(1, parsed) : Math.min(10, parsed);
     try {
       await updateMemberScoring(mode, uid, { [field]: bounded });
       onNotify('success', 'Đã cập nhật ghi nhận đóng góp.');
@@ -521,7 +521,8 @@ export function AdminDashboardView({
                         key={`${entry.uid}-base-${entry.user.basePoints}`}
                         type="number"
                         min={0}
-                        max={100}
+                        max={10}
+                        step="0.5"
                         defaultValue={entry.user.basePoints}
                         onBlur={(e) =>
                           void handleScoreChange(entry.uid, 'basePoints', e.target.value)
@@ -536,7 +537,8 @@ export function AdminDashboardView({
                         key={`${entry.uid}-bonus-${entry.user.bonusPoints}`}
                         type="number"
                         min={0}
-                        max={20}
+                        max={1}
+                        step="0.5"
                         defaultValue={entry.user.bonusPoints}
                         onBlur={(e) =>
                           void handleScoreChange(entry.uid, 'bonusPoints', e.target.value)
@@ -664,6 +666,7 @@ export function AdminDashboardView({
                       <input
                         type="number"
                         min={0}
+                        step="0.5"
                         value={weightsDraft.taskClaimed}
                         onChange={(e) =>
                           setWeightsDraft((prev) => ({
@@ -679,6 +682,7 @@ export function AdminDashboardView({
                       <input
                         type="number"
                         min={0}
+                        step="0.5"
                         value={weightsDraft.submissionItem}
                         onChange={(e) =>
                           setWeightsDraft((prev) => ({
@@ -694,6 +698,7 @@ export function AdminDashboardView({
                       <input
                         type="number"
                         min={0}
+                        step="0.5"
                         value={weightsDraft.taskApproved}
                         onChange={(e) =>
                           setWeightsDraft((prev) => ({
@@ -709,6 +714,7 @@ export function AdminDashboardView({
                       <input
                         type="number"
                         min={0}
+                        step="0.5"
                         value={weightsDraft.feedbackReply}
                         onChange={(e) =>
                           setWeightsDraft((prev) => ({
@@ -724,6 +730,7 @@ export function AdminDashboardView({
                       <input
                         type="number"
                         min={0}
+                        step="0.5"
                         value={weightsDraft.revisionResolved}
                         onChange={(e) =>
                           setWeightsDraft((prev) => ({

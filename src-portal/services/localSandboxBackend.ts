@@ -10,6 +10,7 @@ import {
   UserRole
 } from '../types/portal';
 import {
+  createInitialFeedbacks,
   createInitialTasks,
   createInitialUserProfiles,
   DEFAULT_SCORING_SETTINGS,
@@ -17,7 +18,7 @@ import {
   PRESET_TEAM_ACCOUNTS
 } from '../utils/seedData';
 
-const STORAGE_STATE_KEY = 'nutifood_growplus_portal_demo_v3';
+const STORAGE_STATE_KEY = 'nutifood_growplus_portal_demo_v4';
 const STORAGE_SESSION_KEY = 'nutifood_growplus_portal_demo_uid_v1';
 const CHANNEL_NAME = 'nutifood_growplus_portal_sync_v1';
 
@@ -55,7 +56,7 @@ function buildInitialDemoState(): DemoState {
   return {
     users: createInitialUserProfiles(now),
     tasks: createInitialTasks(now),
-    feedbacksByTask: {},
+    feedbacksByTask: createInitialFeedbacks(now),
     scoring: DEFAULT_SCORING_SETTINGS,
     passwords
   };

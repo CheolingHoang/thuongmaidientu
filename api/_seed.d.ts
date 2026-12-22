@@ -1,4 +1,5 @@
 import type {
+  FeedbackItem,
   PortalTask,
   PresetAccountCredential,
   ScoringSettings,
@@ -12,3 +13,4 @@ export declare const DEFAULT_SCORING_SETTINGS: ScoringSettings;
 export declare const PRESET_TEAM_ACCOUNTS: PresetAccountCredential[];
 export declare function createInitialUserProfiles(nowIso: string): UserProfile[];
 export declare function createInitialTasks(nowIso: string): PortalTask[];
+export declare function createInitialFeedbacks(nowIso: string): Record<string, FeedbackItem[]>;

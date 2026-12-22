@@ -12,6 +12,7 @@ import type {
   UserRole
 } from '../src-portal/types/portal';
 import {
+  createInitialFeedbacks,
   createInitialTasks,
   createInitialUserProfiles,
   DEFAULT_SCORING_SETTINGS,
@@ -89,15 +90,22 @@ function buildSeedState(): PersistedPortalState {
     version: 1,
     users: createInitialUserProfiles(now),
     tasks: createInitialTasks(now),
-    feedbacksByTask: {},
+    feedbacksByTask: createInitialFeedbacks(now),
     scoring: DEFAULT_SCORING_SETTINGS,
     passwordHashes
   };
 }
 
 async function readState(): Promise<PersistedPortalState> {
-  const { blobs } = await list({ prefix: SNAPSHOT_PREFIX, limit: 100 });
-  const sorted = [...blobs].sort((a, b) => a.pathname.localeCompare(b.pathname));
+  let sorted;
+  try {
+    const { blobs } = await list({ prefix: SNAPSHOT_PREFIX, limit: 100 });
+    sorted = [...blobs].sort((a, b) => a.pathname.localeCompare(b.pathname));
+  } catch {
+    throw new Error(
+      'Kho lưu trữ đám mây (Vercel Blob) đang tạm ngưng hoặc vượt hạn mức — vui lòng kiểm tra Vercel Storage hoặc cấu hình Firebase.'
+    );
+  }
   if (sorted.length === 0) {
     const seeded = buildSeedState();
     await writeState(seeded);
@@ -106,7 +114,9 @@ async function readState(): Promise<PersistedPortalState> {
   const latest = sorted[sorted.length - 1];
   const resp = await fetch(`${latest.url}?t=${Date.now()}`, { cache: 'no-store' });
   if (!resp.ok) {
-    throw new Error('Không thể đọc dữ liệu trạng thái từ kho lưu trữ.');
+    throw new Error(
+      'Kho lưu trữ đám mây (Vercel Blob) đang tạm ngưng hoặc vượt hạn mức — vui lòng kiểm tra Vercel Storage hoặc cấu hình Firebase.'
+    );
   }
   const parsed = (await resp.json()) as PersistedPortalState;
   if (!parsed.passwordHashes) {

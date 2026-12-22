@@ -187,7 +187,7 @@ export function subscribeCloudData(
     if (document.visibilityState === 'visible') {
       void fetchLatest();
     }
-  }, 4000);
+  }, 60000);
 
   const onVisible = () => {
     if (document.visibilityState === 'visible') {

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 
-const LOCAL_PORTAL_STORAGE_KEY = 'nutifood_growplus_portal_demo_v3';
+const LOCAL_PORTAL_STORAGE_KEY = 'nutifood_growplus_portal_demo_v4';
+const PORTAL_SYNC_CHANNEL = 'nutifood_growplus_portal_sync_v1';
 
 export const ACADEMIC_INFO = {
   school: 'Trường Cao đẳng Bách Khoa Sài Gòn (BKC)',
@@ -68,10 +69,10 @@ export const FALLBACK_MEMBERS = [
     ],
     completedDeliverables: 3,
     totalDeliverables: 3,
-    baseCredit: 4,
-    taskClaimPoints: 1,
-    submissionPoints: 2,
-    approvalPoints: 1,
+    baseCredit: 8,
+    taskClaimPoints: 0,
+    submissionPoints: 0,
+    approvalPoints: 0,
     feedbackReplyCount: 2,
     feedbackPoints: 1,
     resolvedRevisionCount: 0,
@@ -762,13 +763,33 @@ export function useTeamContributions(isOpen) {
         loading: true
       });
       fetchCloudPortalSummary();
-      const cloudIntervalId = window.setInterval(fetchCloudPortalSummary, 15000);
+
+      const syncFromLocalPortal = () => {
+        if (cancelled) return;
+        setState({
+          ...getDefaultSnapshot(),
+          loading: false
+        });
+      };
+      const handleStorage = (event) => {
+        if (!event.key || event.key === LOCAL_PORTAL_STORAGE_KEY) {
+          syncFromLocalPortal();
+        }
+      };
+      window.addEventListener('storage', handleStorage);
+      let channel = null;
+      if (typeof window !== 'undefined' && 'BroadcastChannel' in window) {
+        channel = new BroadcastChannel(PORTAL_SYNC_CHANNEL);
+        channel.onmessage = () => syncFromLocalPortal();
+      }
+
       return () => {
         cancelled = true;
         if (activeController) {
           activeController.abort();
         }
-        window.clearInterval(cloudIntervalId);
+        window.removeEventListener('storage', handleStorage);
+        channel?.close();
       };
     }
 

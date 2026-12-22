@@ -139,10 +139,10 @@ export function ContributionChartView({
                       {selectedMember.user.name}
                     </span>
                     <span className="mt-1 text-2xl font-bold text-[#0F5E3C] tabular-nums">
-                      {formatNumberVi(selectedMember.percentage, 1)}%
+                      {formatNumberVi(selectedMember.totalPoints, 1)} / 10 đ
                     </span>
-                    <span className="mt-0.5 text-[11px] text-slate-400">
-                      Đóng góp nhóm
+                    <span className="mt-0.5 text-[11px] text-slate-400 tabular-nums">
+                      Đóng góp {formatNumberVi(selectedMember.percentage, 1)}%
                     </span>
                   </>
                 )}
