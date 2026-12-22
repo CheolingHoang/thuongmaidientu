@@ -9,7 +9,7 @@ export const DEFAULT_SITE_CONTENT: SiteContentConfig = {
   heroSubtitle:
     'Kế hoạch kinh doanh 3 tháng quy mô gian hàng trực tuyến cho sữa bột Nutifood GrowPLUS+ Đỏ (1+ tuổi) lon 850g/900g ứng dụng công thức FDI sáng chế USPTO trên Shopee, TikTok Shop và Lazada.',
   heroBadgeTop: 'Công thức FDI · Bằng sáng chế USPTO',
-  footerAuthor: 'Nhóm 9 Thành Viên TMĐT',
+  footerAuthor: 'Hoàng Trọng Tín',
   footerRightText: 'Kế hoạch bán hàng 3 tháng · Shopee, TikTok Shop & Lazada',
   academic: {
     school: 'Trường Cao đẳng Bách Khoa Sài Gòn (BKC)',
@@ -17,7 +17,7 @@ export const DEFAULT_SITE_CONTENT: SiteContentConfig = {
     subject: 'Thương mại điện tử',
     academicYear: '2025 – 2028',
     classCode: '',
-    groupName: 'Nhóm 9 thành viên',
+    groupName: 'Nhóm 10 thành viên',
     lecturer: ''
   },
   heroKpis: [

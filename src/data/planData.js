@@ -11,7 +11,7 @@ export const DEFAULT_GROUP_INFO = {
   school: 'Trường Cao đẳng Bách Khoa Sài Gòn (BKC)',
   faculty: 'Khoa Kinh tế',
   subject: 'Thương mại điện tử',
-  classCode: 'Nhóm thực hiện: 9 thành viên',
+  classCode: 'Nhóm thực hiện: 10 thành viên',
   groupName: 'Đề tài: Kế hoạch bán hàng Nutifood GrowPLUS+ Đỏ trên sàn TMĐT',
   academicYear: 'Niên khóa: 2025 – 2028',
   members: [
@@ -77,6 +77,13 @@ export const DEFAULT_GROUP_INFO = {
       mssv: '23000023',
       role: 'Phần 9 · Rủi ro, Tổng kết & Tham khảo',
       tasks: 'Bảng 5 rủi ro & phương án kiểm soát, tổng kết kế hoạch theo Phần 8 và tài liệu tham khảo'
+    },
+    {
+      id: 10,
+      name: 'Hoàng Trọng Tín',
+      mssv: '23000063',
+      role: 'Nhóm trưởng · Thiết kế Website Báo cáo & Điều phối tổng thể',
+      tasks: 'Tổng hợp 9 chuyên đề, xây dựng website báo cáo và đồng bộ số liệu quy mô shop (159,18 Tr / 420 lon)'
     }
   ]
 };

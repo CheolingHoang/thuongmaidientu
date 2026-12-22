@@ -20,8 +20,8 @@ export const PRESET_TEAM_ACCOUNTS = [
     name: 'Hoàng Trọng Tín',
     email: 'admin.tin@nutifood-bkc.vn',
     password: DEFAULT_ADMIN_PASSWORD,
-    mssv: '25000101',
-    phone: '0901000101',
+    mssv: '23000063',
+    phone: '',
     role: 'admin',
     basePoints: 20,
     note: 'Nhóm trưởng · Đã hoàn thành trang web báo cáo chính & điều phối 9 nhiệm vụ'

@@ -7,7 +7,7 @@ export const ACADEMIC_INFO = {
   faculty: 'Khoa Kinh tế',
   subject: 'Thương mại điện tử',
   academicYear: '2025 – 2028',
-  teamScale: '9 thành viên · 9 chuyên đề kế hoạch TMĐT'
+  teamScale: '10 thành viên · 1 Nhóm trưởng & 9 chuyên đề kế hoạch TMĐT'
 };
 
 export const CONTRIBUTION_PALETTE = [
@@ -32,6 +32,7 @@ export const DEFAULT_WEIGHTS = {
 };
 
 const ROLE_LABELS_BY_UID = {
+  'user-admin-tin': 'Nhóm trưởng & Thiết kế Website Báo cáo',
   'user-member-01': 'Tổng quan đề tài',
   'user-member-02': 'Thương hiệu & Sản phẩm',
   'user-member-03': 'Phân tích thị trường & Khách hàng',
@@ -44,6 +45,40 @@ const ROLE_LABELS_BY_UID = {
 };
 
 export const FALLBACK_MEMBERS = [
+  {
+    uid: 'user-admin-tin',
+    name: 'Hoàng Trọng Tín',
+    mssv: '23000063',
+    avatarUrl: '',
+    role: 'admin',
+    roleLabel: 'Nhóm trưởng & Thiết kế Website Báo cáo',
+    taskId: 'lead-coordination',
+    taskOrder: 0,
+    taskCode: 'ĐP 00',
+    taskTitle: 'Thiết kế Website Báo cáo & Điều phối tổng thể 9 chuyên đề',
+    taskDescription:
+      'Tổng hợp nội dung 9 chuyên đề, xây dựng website báo cáo TMĐT Nutifood GrowPLUS+ Đỏ và đồng bộ toàn bộ số liệu quy mô shop (159,18 Tr VNĐ, 420 lon, ngân sách 29,6 Tr).',
+    taskType: 'hybrid',
+    taskStatus: 'approved',
+    taskDeadline: '',
+    deliverableLabels: [
+      'Website Báo cáo TMĐT 6 section tương tác đầy đủ 9 phần',
+      'Đồng bộ mô hình tài chính quy mô shop (159,18 Tr · 420 lon · 29,6 Tr)',
+      'Điều phối tiến độ & rà soát chất lượng 9 chuyên đề nhóm'
+    ],
+    completedDeliverables: 3,
+    totalDeliverables: 3,
+    baseCredit: 20,
+    taskClaimPoints: 0,
+    submissionPoints: 0,
+    approvalPoints: 0,
+    feedbackReplyCount: 9,
+    feedbackPoints: 18,
+    resolvedRevisionCount: 0,
+    revisionPoints: 0,
+    bonusPoints: 10,
+    totalPoints: 48
+  },
   {
     uid: 'user-member-01',
     name: 'Nguyễn Đăng Khôi',

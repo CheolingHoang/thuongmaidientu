@@ -73,7 +73,7 @@ const SOURCE_BADGES = {
     badgeClass: 'border-white/30 bg-white/20 text-white'
   },
   fallback: {
-    label: 'Danh sách chính thức 9 thành viên · Chế độ chỉ xem',
+    label: 'Danh sách chính thức 10 thành viên · Chế độ chỉ xem',
     badgeClass: 'border-white/25 bg-white/15 text-emerald-50'
   }
 };
@@ -320,7 +320,7 @@ export default function GroupRosterModal({ isOpen, onClose }) {
                   <div className="rounded-xl border border-black/10 bg-white/80 px-3.5 py-2.5">
                     <div className="text-[11px] text-[#465950]">Cơ cấu nhân sự</div>
                     <div className="mt-0.5 text-xs font-semibold leading-snug text-[#0C1B14] tabular-nums">
-                      {members.length} thành viên &middot; 9 chuyên đề nghiên cứu &amp; triển khai
+                      {members.length} thành viên &middot; 1 Nhóm trưởng &amp; 9 chuyên đề
                     </div>
                   </div>
                 </div>
