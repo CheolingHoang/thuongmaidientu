@@ -8,18 +8,23 @@ import {
   useShouldReduceMotion,
   useTempoTransition
 } from '@animate-ui/react/utils/motion';
+import { useSiteContent } from '../context/SiteContentContext';
 
 const NAV_LINKS = [
   { id: 'section-hero', href: '#section-hero', label: 'Mở đầu' },
-  { id: 'section-01', href: '#section-01', label: 'Tổng quan' },
-  { id: 'section-02', href: '#section-02', label: 'Chiến lược' },
-  { id: 'section-03', href: '#section-03', label: 'SEO & Mall' },
-  { id: 'section-04', href: '#section-04', label: 'Giá & Kênh' },
-  { id: 'section-05', href: '#section-05', label: 'Tài chính' },
-  { id: 'section-06', href: '#section-06', label: 'Kết luận' }
+  { id: 'section-01', href: '#section-01', label: 'Tổng quan', sectionKey: 'overview' },
+  { id: 'section-02', href: '#section-02', label: 'Chiến lược', sectionKey: 'pillarsMarket' },
+  { id: 'section-03', href: '#section-03', label: 'SEO & Mall', sectionKey: 'keywordListing' },
+  { id: 'section-04', href: '#section-04', label: 'Giá & Kênh', sectionKey: 'pricingCreative' },
+  { id: 'section-05', href: '#section-05', label: 'Tài chính', sectionKey: 'financialRoadmap' },
+  { id: 'section-06', href: '#section-06', label: 'Kết luận', sectionKey: 'conclusionRisk' }
 ];
 
 export default function Navbar({ onOpenRoster, onPrint }) {
+  const content = useSiteContent();
+  const visibleNavLinks = NAV_LINKS.filter(
+    (item) => !item.sectionKey || content.visibleSections[item.sectionKey]
+  );
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeId, setActiveId] = useState('section-hero');
   const [isScrolled, setIsScrolled] = useState(false);
@@ -246,7 +251,7 @@ export default function Navbar({ onOpenRoster, onPrint }) {
             className="hidden h-5 w-px bg-black/10 sm:inline-block"
           />
           <span className="hidden text-[11px] font-semibold tracking-tight text-[#465950] sm:inline-block">
-            GrowPLUS+ Đỏ
+            {content.brandLabel}
           </span>
         </a>
 
@@ -261,7 +266,7 @@ export default function Navbar({ onOpenRoster, onPrint }) {
               aria-label="Điều hướng chính"
               className="flex items-center gap-0.5"
             >
-              {NAV_LINKS.map((item) => {
+              {visibleNavLinks.map((item) => {
                 const isActive = activeId === item.id;
                 return (
                   <HighlightItem key={item.id} value={item.id}>
@@ -352,7 +357,7 @@ export default function Navbar({ onOpenRoster, onPrint }) {
             style={{ borderTop: '1px solid var(--hairline)' }}
           >
             <div className="flex flex-col gap-1.5 px-5 py-4">
-              {NAV_LINKS.map((item, idx) => {
+              {visibleNavLinks.map((item, idx) => {
                 const isActive = activeId === item.id;
                 return (
                   <a

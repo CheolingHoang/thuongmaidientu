@@ -1,6 +1,7 @@
 import { AlertCircle, ArrowRight, CheckCircle2, LogOut, ShieldCheck, Users, X } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { AdminDashboardView } from './components/admin/AdminDashboardView';
+import { SiteContentManagerView } from './components/admin/SiteContentManagerView';
 import { LoginScreen } from './components/auth/LoginScreen';
 import { ContributionChartView } from './components/contributions/ContributionChartView';
 import { Header } from './components/layout/Header';
@@ -30,6 +31,7 @@ export default function App() {
     feedbacksByTask,
     contributions,
     scoringSettings,
+    siteContent,
     dataError,
     switchToDemoMode,
     refreshSessionUid
@@ -67,7 +69,11 @@ export default function App() {
       if (activeTab === 'my_work' || activeTab === 'team_tasks') {
         setActiveTab('admin_tasks');
       }
-    } else if (activeTab === 'admin_tasks' || activeTab === 'admin_members') {
+    } else if (
+      activeTab === 'admin_tasks' ||
+      activeTab === 'admin_members' ||
+      activeTab === 'admin_site'
+    ) {
       setActiveTab('my_work');
     }
   }, [currentUser, activeTab, surface]);
@@ -247,6 +253,14 @@ export default function App() {
             feedbacksByTask={feedbacksByTask}
             scoringSettings={scoringSettings}
             contributions={contributions}
+            onNotify={notify}
+          />
+        )}
+
+        {isLeaderSurface && activeTab === 'admin_site' && (
+          <SiteContentManagerView
+            mode={mode}
+            siteContent={siteContent}
             onNotify={notify}
           />
         )}

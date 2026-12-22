@@ -1,10 +1,12 @@
 import { isFirebaseConfigured } from '../lib/firebase';
 import {
+  AdminMemberUpdatePatch,
   BackendMode,
   FeedbackItem,
   PortalSurface,
   PortalTask,
   ScoringSettings,
+  SiteContentOverrides,
   TaskStatus,
   TaskSubmissions,
   UserProfile,
@@ -15,6 +17,8 @@ import {
   cloudAddFeedback,
   cloudClaimTask,
   cloudCreateMemberAccount,
+  cloudDeleteMemberAccount,
+  cloudFetchPublicUsers,
   cloudGetSessionUid,
   cloudResolveFeedback,
   cloudSaveTaskSubmissions,
@@ -22,9 +26,11 @@ import {
   cloudSignIn,
   cloudSignOut,
   cloudUnlockOrReassignTask,
+  cloudUpdateMemberAccount,
   cloudUpdateMemberScoring,
   cloudUpdateProfile,
   cloudUpdateScoringSettings,
+  cloudUpdateSiteContent,
   cloudUpdateTaskMeta,
   cloudUpdateTaskStatus,
   cloudUploadImage,
@@ -35,6 +41,7 @@ import {
   firebaseAddFeedback,
   firebaseClaimTask,
   firebaseCreateMemberAccount,
+  firebaseDeleteMemberAccount,
   firebaseDeleteStorageFile,
   firebaseResolveFeedback,
   firebaseSaveTaskSubmissions,
@@ -42,9 +49,11 @@ import {
   firebaseSignIn,
   firebaseSignOut,
   firebaseUnlockOrReassignTask,
+  firebaseUpdateMemberAccount,
   firebaseUpdateMemberScoring,
   firebaseUpdateProfile,
   firebaseUpdateScoringSettings,
+  firebaseUpdateSiteContent,
   firebaseUpdateTaskMeta,
   firebaseUpdateTaskStatus,
   firebaseUploadImage,
@@ -55,15 +64,19 @@ import {
   demoAddFeedback,
   demoClaimTask,
   demoCreateMemberAccount,
+  demoDeleteMemberAccount,
+  demoGetUsers,
   demoResetSeed,
   demoResolveFeedback,
   demoSaveTaskSubmissions,
   demoSignIn,
   demoSignOut,
   demoUnlockOrReassignTask,
+  demoUpdateMemberAccount,
   demoUpdateMemberScoring,
   demoUpdateProfile,
   demoUpdateScoringSettings,
+  demoUpdateSiteContent,
   demoUpdateTaskMeta,
   demoUpdateTaskStatus,
   demoUploadImage,
@@ -112,6 +125,7 @@ export function subscribePortalCollections(
     onTasks: (tasks: PortalTask[]) => void;
     onFeedbacks: (taskId: string, list: FeedbackItem[]) => void;
     onScoring: (settings: ScoringSettings) => void;
+    onSiteContent?: (content: SiteContentOverrides) => void;
     onError: (err: Error) => void;
   },
   surface: PortalSurface = getPortalSurface()
@@ -378,6 +392,61 @@ export async function createMemberAccount(
     return cloudCreateMemberAccount(surface, params);
   }
   return demoCreateMemberAccount(params);
+}
+
+export async function updateMemberAccount(
+  mode: BackendMode,
+  uid: string,
+  patch: AdminMemberUpdatePatch,
+  surface: PortalSurface = getPortalSurface()
+): Promise<void> {
+  if (mode === 'firebase' && isFirebaseConfigured) {
+    return firebaseUpdateMemberAccount(uid, patch);
+  }
+  if (mode === 'cloud') {
+    return cloudUpdateMemberAccount(surface, uid, patch);
+  }
+  return demoUpdateMemberAccount(uid, patch);
+}
+
+export async function deleteMemberAccount(
+  mode: BackendMode,
+  uid: string,
+  surface: PortalSurface = getPortalSurface()
+): Promise<void> {
+  if (mode === 'firebase' && isFirebaseConfigured) {
+    return firebaseDeleteMemberAccount(uid);
+  }
+  if (mode === 'cloud') {
+    return cloudDeleteMemberAccount(surface, uid);
+  }
+  return demoDeleteMemberAccount(uid);
+}
+
+export async function updateSiteContent(
+  mode: BackendMode,
+  siteContent: SiteContentOverrides | null,
+  surface: PortalSurface = getPortalSurface()
+): Promise<void> {
+  if (mode === 'firebase' && isFirebaseConfigured) {
+    return firebaseUpdateSiteContent(siteContent);
+  }
+  if (mode === 'cloud') {
+    return cloudUpdateSiteContent(surface, siteContent);
+  }
+  return demoUpdateSiteContent(siteContent);
+}
+
+export async function fetchPublicMemberDirectory(
+  mode: BackendMode
+): Promise<UserProfile[]> {
+  if (mode === 'cloud') {
+    return cloudFetchPublicUsers();
+  }
+  if (mode === 'demo') {
+    return demoGetUsers();
+  }
+  return [];
 }
 
 export async function seedFullTeamAndTasks(

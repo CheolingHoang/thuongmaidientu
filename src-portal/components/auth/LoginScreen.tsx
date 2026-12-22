@@ -10,7 +10,11 @@ import {
   Users
 } from 'lucide-react';
 import { FormEvent, useEffect, useState } from 'react';
-import { enterQuickDemoAsUid, signInPortal } from '../../services/portalService';
+import {
+  enterQuickDemoAsUid,
+  fetchPublicMemberDirectory,
+  signInPortal
+} from '../../services/portalService';
 import { BackendMode, PortalSurface } from '../../types/portal';
 import { buildMemberPortalUrl } from '../../utils/routing';
 import {
@@ -41,6 +45,14 @@ export function LoginScreen({
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errorText, setErrorText] = useState<string | null>(null);
+  const [memberOptions, setMemberOptions] = useState(() =>
+    PRESET_TEAM_ACCOUNTS.filter((acc) => acc.role === 'member').map((acc) => ({
+      uid: acc.uid,
+      name: acc.name,
+      email: acc.email,
+      mssv: acc.mssv
+    }))
+  );
 
   useEffect(() => {
     document.title = isAdminSurface
@@ -55,7 +67,22 @@ export function LoginScreen({
     }
   }, [isAdminSurface]);
 
-  const memberOptions = PRESET_TEAM_ACCOUNTS.filter((acc) => acc.role === 'member');
+  useEffect(() => {
+    if (isAdminSurface) return undefined;
+    let active = true;
+    void fetchPublicMemberDirectory(mode).then((users) => {
+      if (!active || users.length === 0) return;
+      const members = users
+        .filter((u) => u.role === 'member')
+        .map((u) => ({ uid: u.uid, name: u.name, email: u.email, mssv: u.mssv }));
+      if (members.length > 0) {
+        setMemberOptions(members);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [isAdminSurface, mode]);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();

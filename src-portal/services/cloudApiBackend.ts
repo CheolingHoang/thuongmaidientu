@@ -1,8 +1,10 @@
 import {
+  AdminMemberUpdatePatch,
   FeedbackItem,
   PortalSurface,
   PortalTask,
   ScoringSettings,
+  SiteContentOverrides,
   TaskStatus,
   TaskSubmissions,
   UserProfile,
@@ -16,6 +18,7 @@ interface CloudPayload {
   tasks: PortalTask[];
   feedbacksByTask: Record<string, FeedbackItem[]>;
   scoring: ScoringSettings;
+  siteContent?: SiteContentOverrides;
   currentUser: UserProfile | null;
   token?: string;
   user?: UserProfile;
@@ -135,6 +138,7 @@ export function subscribeCloudData(
     onTasks: (tasks: PortalTask[]) => void;
     onFeedbacks: (taskId: string, list: FeedbackItem[]) => void;
     onScoring: (settings: ScoringSettings) => void;
+    onSiteContent?: (content: SiteContentOverrides) => void;
     onError: (err: Error) => void;
   }
 ): () => void {
@@ -142,6 +146,7 @@ export function subscribeCloudData(
     callbacks.onUsers(data.users || []);
     callbacks.onTasks(data.tasks || []);
     callbacks.onScoring(data.scoring);
+    callbacks.onSiteContent?.(data.siteContent || {});
     for (const task of data.tasks || []) {
       callbacks.onFeedbacks(task.id, data.feedbacksByTask[task.id] || []);
     }
@@ -342,6 +347,42 @@ export async function cloudCreateMemberAccount(
     throw new Error('Không thể tạo thành viên.');
   }
   return data.created;
+}
+
+export async function cloudUpdateMemberAccount(
+  surface: PortalSurface,
+  uid: string,
+  patch: AdminMemberUpdatePatch
+): Promise<void> {
+  await callPortalPost(surface, { action: 'update_member', uid, patch });
+}
+
+export async function cloudDeleteMemberAccount(
+  surface: PortalSurface,
+  uid: string
+): Promise<void> {
+  await callPortalPost(surface, { action: 'delete_member', uid });
+}
+
+export async function cloudUpdateSiteContent(
+  surface: PortalSurface,
+  siteContent: SiteContentOverrides | null
+): Promise<void> {
+  await callPortalPost(surface, { action: 'update_site_content', siteContent });
+}
+
+export async function cloudFetchPublicUsers(): Promise<UserProfile[]> {
+  try {
+    const resp = await fetch('/api/portal', { cache: 'no-store' });
+    if (!resp.ok) return [];
+    const data = (await resp.json()) as CloudPayload;
+    if (data && data.ok && Array.isArray(data.users)) {
+      return data.users;
+    }
+    return [];
+  } catch {
+    return [];
+  }
 }
 
 export async function cloudSeedFullTeamAndTasks(

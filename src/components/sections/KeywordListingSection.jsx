@@ -28,6 +28,7 @@ import {
   LISTING_SLIDES,
   SEO_TITLE_SEGMENTS
 } from '../../data/planData';
+import { useSiteContent } from '../../context/SiteContentContext';
 import { formatNumber } from '../../utils/formatters';
 import LiquidGlassCard from '../ui/LiquidGlassCard';
 import { EDITORIAL_EASE, Reveal, useIsPrinting } from '../ui/MotionPrimitives';
@@ -75,7 +76,10 @@ const COMPETITION_BADGE = {
 };
 
 function SlideVisualMockup({ slideId }) {
-  const productImageSrc = `${import.meta.env.BASE_URL}images/product-studio-showcase.webp`;
+  const content = useSiteContent();
+  const productImageSrc =
+    content.images.productShowcaseUrl ||
+    `${import.meta.env.BASE_URL}images/product-studio-showcase.webp`;
 
   if (slideId === 1) {
     return (
@@ -296,9 +300,12 @@ export default function KeywordListingSection() {
   );
 
   const maxKeywordVolume = 49500;
+  const content = useSiteContent();
   const activeSegment = SEO_TITLE_SEGMENTS[activeSegmentIdx];
   const activeSegmentStyle = SEGMENT_STYLES[activeSegmentIdx];
-  const seoAnalyticsSrc = `${import.meta.env.BASE_URL}images/bento-seo-analytics.webp`;
+  const seoAnalyticsSrc =
+    content.images.seoAnalyticsUrl ||
+    `${import.meta.env.BASE_URL}images/bento-seo-analytics.webp`;
 
   return (
     <section

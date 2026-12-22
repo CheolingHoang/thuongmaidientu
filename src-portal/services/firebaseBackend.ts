@@ -8,6 +8,7 @@ import {
 import {
   addDoc,
   collection,
+  deleteDoc,
   doc,
   getDoc,
   getDocs,
@@ -25,10 +26,12 @@ import {
 } from 'firebase/storage';
 import { auth, db, getSecondaryAuth, storage } from '../lib/firebase';
 import {
+  AdminMemberUpdatePatch,
   FeedbackItem,
   MemberContributionBreakdown,
   PortalTask,
   ScoringSettings,
+  SiteContentOverrides,
   TaskStatus,
   TaskSubmissions,
   UserProfile,
@@ -173,6 +176,7 @@ export function subscribeFirebasePortalData(
     onTasks: (tasks: PortalTask[]) => void;
     onFeedbacks: (taskId: string, list: FeedbackItem[]) => void;
     onScoring: (settings: ScoringSettings) => void;
+    onSiteContent?: (content: SiteContentOverrides) => void;
     onError: (err: Error) => void;
   }
 ): () => void {
@@ -266,6 +270,22 @@ export function subscribeFirebasePortalData(
       (err) => callbacks.onError(err)
     )
   );
+
+  if (callbacks.onSiteContent) {
+    unsubscribers.push(
+      onSnapshot(
+        doc(fbDb, 'settings', 'siteContent'),
+        (snap) => {
+          callbacks.onSiteContent?.(
+            snap.exists() ? (snap.data() as SiteContentOverrides) : {}
+          );
+        },
+        () => {
+          // Keep existing content when siteContent rules or doc are not yet deployed
+        }
+      )
+    );
+  }
 
   return () => {
     for (const unsub of unsubscribers) unsub();
@@ -544,6 +564,88 @@ export async function firebaseUpdateScoringSettings(
 ): Promise<void> {
   const { db: fbDb } = assertFirebase();
   await setDoc(doc(fbDb, 'settings', 'scoring'), stripUndefined(settings));
+}
+
+export async function firebaseUpdateMemberAccount(
+  uid: string,
+  patch: AdminMemberUpdatePatch
+): Promise<void> {
+  const { db: fbDb } = assertFirebase();
+  const nextName = patch.name.trim();
+  if (!nextName) {
+    throw new Error('Họ và tên không được để trống.');
+  }
+  const now = new Date().toISOString();
+  const userRef = doc(fbDb, 'users', uid);
+  const userSnap = await getDoc(userRef);
+  if (!userSnap.exists()) {
+    throw new Error('Không tìm thấy tài khoản thành viên.');
+  }
+  const existingData = userSnap.data() as Record<string, unknown>;
+  const claimedTaskId = existingData.claimedTaskId ? String(existingData.claimedTaskId) : null;
+
+  await updateDoc(
+    userRef,
+    stripUndefined({
+      name: nextName,
+      mssv: patch.mssv.trim(),
+      phone: patch.phone.trim(),
+      role: patch.role === 'admin' ? 'admin' : 'member',
+      basePoints: Math.max(0, Number(patch.basePoints) || 0),
+      bonusPoints: Math.min(20, Math.max(0, Number(patch.bonusPoints) || 0)),
+      updatedAt: now
+    })
+  );
+
+  if (claimedTaskId) {
+    const taskSnap = await getDoc(doc(fbDb, 'tasks', claimedTaskId));
+    if (taskSnap.exists() && taskSnap.data()?.claimedBy === uid) {
+      await updateDoc(doc(fbDb, 'tasks', claimedTaskId), {
+        claimedByName: nextName,
+        updatedAt: now
+      });
+    }
+  }
+}
+
+export async function firebaseDeleteMemberAccount(uid: string): Promise<void> {
+  const { db: fbDb, auth: fbAuth } = assertFirebase();
+  if (fbAuth.currentUser?.uid === uid) {
+    throw new Error('Không thể tự xóa tài khoản đang đăng nhập.');
+  }
+  const userRef = doc(fbDb, 'users', uid);
+  const userSnap = await getDoc(userRef);
+  if (!userSnap.exists()) {
+    throw new Error('Không tìm thấy tài khoản thành viên.');
+  }
+  const existingData = userSnap.data() as Record<string, unknown>;
+  const claimedTaskId = existingData.claimedTaskId ? String(existingData.claimedTaskId) : null;
+  const now = new Date().toISOString();
+
+  if (claimedTaskId) {
+    const taskRef = doc(fbDb, 'tasks', claimedTaskId);
+    const taskSnap = await getDoc(taskRef);
+    if (taskSnap.exists() && taskSnap.data()?.claimedBy === uid) {
+      await updateDoc(taskRef, {
+        claimedBy: null,
+        claimedByName: null,
+        claimedAt: null,
+        status: 'available',
+        updatedAt: now
+      });
+    }
+  }
+  await deleteDoc(userRef);
+}
+
+export async function firebaseUpdateSiteContent(
+  siteContent: SiteContentOverrides | null
+): Promise<void> {
+  const { db: fbDb } = assertFirebase();
+  const payload = siteContent
+    ? { ...siteContent, updatedAt: new Date().toISOString() }
+    : { updatedAt: new Date().toISOString() };
+  await setDoc(doc(fbDb, 'settings', 'siteContent'), stripUndefined(payload));
 }
 
 export function firebaseUploadImage(

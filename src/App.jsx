@@ -13,8 +13,11 @@ import ConclusionRiskSection from './components/sections/ConclusionRiskSection';
 import GroupRosterModal from './components/GroupRosterModal';
 import BrandBackdrop from './components/BrandBackdrop';
 import { PrintModeContext } from './components/ui/MotionPrimitives';
+import { SiteContentProvider, useSiteContent } from './context/SiteContentContext';
 
 function ReportContent() {
+  const content = useSiteContent();
+  const vis = content.visibleSections;
   const [isRosterOpen, setIsRosterOpen] = useState(false);
   const [isPrinting, setIsPrinting] = useState(false);
 
@@ -64,15 +67,17 @@ function ReportContent() {
 
           <main>
             <HeroSection onOpenRoster={handleOpenRoster} />
-            <OverviewSection />
-            <PillarsMarketSection />
-            <KeywordListingSection />
-            <PricingCreativeSection />
-            <FinancialRoadmapSection />
-            <ConclusionRiskSection
-              onOpenRoster={handleOpenRoster}
-              onPrint={handlePrint}
-            />
+            {vis.overview && <OverviewSection />}
+            {vis.pillarsMarket && <PillarsMarketSection />}
+            {vis.keywordListing && <KeywordListingSection />}
+            {vis.pricingCreative && <PricingCreativeSection />}
+            {vis.financialRoadmap && <FinancialRoadmapSection />}
+            {vis.conclusionRisk && (
+              <ConclusionRiskSection
+                onOpenRoster={handleOpenRoster}
+                onPrint={handlePrint}
+              />
+            )}
           </main>
 
           <footer
@@ -93,16 +98,16 @@ function ReportContent() {
                 <span>
                   &middot;{' '}
                   <span className="font-semibold text-[#0C1B14]">
-                    GrowPLUS+ Đỏ
+                    {content.brandLabel}
                   </span>{' '}
                   &middot; Designed by{' '}
                   <span className="font-semibold text-[#0C1B14]">
-                    Hoang Trong Tin
+                    {content.footerAuthor}
                   </span>
                 </span>
               </div>
               <div>
-                Chiến dịch 3 tháng trên Shopee Mall, TikTok Shop &amp; Lazada Mall
+                {content.footerRightText}
               </div>
             </div>
           </footer>
@@ -121,7 +126,9 @@ export default function App() {
   return (
     <AnimateUIProvider tempo={1}>
       <ReducedMotionConfig>
-        <ReportContent />
+        <SiteContentProvider>
+          <ReportContent />
+        </SiteContentProvider>
       </ReducedMotionConfig>
     </AnimateUIProvider>
   );

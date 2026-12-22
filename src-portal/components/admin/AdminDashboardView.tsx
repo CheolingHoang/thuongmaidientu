@@ -7,6 +7,7 @@ import {
   FileJson,
   FileSpreadsheet,
   Link2,
+  Pencil,
   Sliders,
   UserPlus
 } from 'lucide-react';
@@ -35,6 +36,7 @@ import { countTaskDeliverables } from '../../utils/scoring';
 import { DEFAULT_TEAM_PASSWORD, PRESET_TEAM_ACCOUNTS } from '../../utils/seedData';
 import { AvatarBadge, TaskStatusBadge } from '../common/StatusBadges';
 import { AdminReviewDrawer } from './AdminReviewDrawer';
+import { MemberEditModal } from './MemberEditModal';
 import { TaskEditModal } from './TaskEditModal';
 import { TaskReassignModal } from './TaskReassignModal';
 
@@ -67,6 +69,7 @@ export function AdminDashboardView({
   const [reviewTaskId, setReviewTaskId] = useState<string | null>(null);
   const [editingTask, setEditingTask] = useState<PortalTask | null>(null);
   const [reassigningTask, setReassigningTask] = useState<PortalTask | null>(null);
+  const [editingMember, setEditingMember] = useState<UserProfile | null>(null);
   const [showAdvanced, setShowAdvanced] = useState(false);
 
   const [weightsDraft, setWeightsDraft] = useState(scoringSettings.weights);
@@ -486,12 +489,28 @@ export function AdminDashboardView({
                       isAdmin={entry.user.role === 'admin'}
                     />
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-semibold text-[#0C1B14]">
-                        {entry.user.name}
-                      </p>
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <p className="truncate text-sm font-semibold text-[#0C1B14]">
+                          {entry.user.name}
+                        </p>
+                        <span
+                          className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                            entry.user.role === 'admin'
+                              ? 'bg-[#0F5E3C] text-white'
+                              : 'bg-[#EAF5EE] text-[#0F5E3C]'
+                          }`}
+                        >
+                          {entry.user.role === 'admin' ? 'Nhóm trưởng' : 'Thành viên'}
+                        </span>
+                      </div>
                       <p className="truncate text-xs text-slate-500">
-                        {entry.user.email} · {formatNumberVi(entry.percentage, 1)}% đóng góp
+                        {entry.user.mssv} · {entry.user.email} · {formatNumberVi(entry.percentage, 1)}% đóng góp
                       </p>
+                      {entry.assignedTask && (
+                        <p className="mt-0.5 truncate text-[11px] font-medium text-[#0F5E3C]">
+                          Đang phụ trách: {entry.assignedTask.title}
+                        </p>
+                      )}
                     </div>
                   </div>
 
@@ -499,6 +518,7 @@ export function AdminDashboardView({
                     <label className="flex items-center gap-1.5 rounded-xl bg-white px-3 py-2 text-xs shadow-sm">
                       <span className="text-slate-500">Nền tảng:</span>
                       <input
+                        key={`${entry.uid}-base-${entry.user.basePoints}`}
                         type="number"
                         min={0}
                         max={100}
@@ -513,6 +533,7 @@ export function AdminDashboardView({
                     <label className="flex items-center gap-1.5 rounded-xl bg-white px-3 py-2 text-xs shadow-sm">
                       <span className="text-slate-500">Thưởng thêm:</span>
                       <input
+                        key={`${entry.uid}-bonus-${entry.user.bonusPoints}`}
                         type="number"
                         min={0}
                         max={20}
@@ -523,6 +544,15 @@ export function AdminDashboardView({
                         className="w-12 text-right font-semibold text-[#0F5E3C] tabular-nums focus:outline-none"
                       />
                     </label>
+
+                    <button
+                      type="button"
+                      onClick={() => setEditingMember(entry.user)}
+                      className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl bg-[#0F5E3C] px-3 py-2 text-xs font-semibold text-white hover:bg-[#157347]"
+                    >
+                      <Pencil className="h-3.5 w-3.5" strokeWidth={1.6} />
+                      <span>Sửa</span>
+                    </button>
 
                     <button
                       type="button"
@@ -742,6 +772,14 @@ export function AdminDashboardView({
         task={reassigningTask}
         users={users}
         onClose={() => setReassigningTask(null)}
+        onNotify={onNotify}
+      />
+
+      <MemberEditModal
+        mode={mode}
+        member={editingMember}
+        currentUser={currentUser}
+        onClose={() => setEditingMember(null)}
         onNotify={onNotify}
       />
     </div>

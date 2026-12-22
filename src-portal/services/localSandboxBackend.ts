@@ -1,7 +1,9 @@
 import {
+  AdminMemberUpdatePatch,
   FeedbackItem,
   PortalTask,
   ScoringSettings,
+  SiteContentOverrides,
   TaskStatus,
   TaskSubmissions,
   UserProfile,
@@ -25,6 +27,7 @@ interface DemoState {
   feedbacksByTask: Record<string, FeedbackItem[]>;
   scoring: ScoringSettings;
   passwords: Record<string, string>;
+  siteContent?: SiteContentOverrides;
 }
 
 const listeners = new Set<() => void>();
@@ -106,6 +109,7 @@ export function subscribeDemoData(
     onTasks: (tasks: PortalTask[]) => void;
     onFeedbacks: (taskId: string, list: FeedbackItem[]) => void;
     onScoring: (settings: ScoringSettings) => void;
+    onSiteContent?: (content: SiteContentOverrides) => void;
   }
 ): () => void {
   const emit = () => {
@@ -113,6 +117,7 @@ export function subscribeDemoData(
     callbacks.onUsers(state.users);
     callbacks.onTasks([...state.tasks].sort((a, b) => a.order - b.order));
     callbacks.onScoring(state.scoring);
+    callbacks.onSiteContent?.(state.siteContent || {});
     for (const task of state.tasks) {
       callbacks.onFeedbacks(task.id, state.feedbacksByTask[task.id] || []);
     }
@@ -498,6 +503,135 @@ export async function demoCreateMemberAccount(params: {
     }
   });
   return created;
+}
+
+export async function demoUpdateMemberAccount(
+  uid: string,
+  patch: AdminMemberUpdatePatch
+): Promise<void> {
+  const state = readDemoState();
+  const target = state.users.find((u) => u.uid === uid);
+  if (!target) {
+    throw new Error('Không tìm thấy tài khoản thành viên.');
+  }
+  const nextName = patch.name.trim();
+  const nextEmail = patch.email.trim();
+  const normalizedNewEmail = nextEmail.toLowerCase();
+  const oldEmailNormalized = target.email.toLowerCase();
+
+  if (!nextName) {
+    throw new Error('Họ và tên không được để trống.');
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(nextEmail)) {
+    throw new Error('Email đăng nhập không hợp lệ.');
+  }
+  if (
+    normalizedNewEmail !== oldEmailNormalized &&
+    state.users.some((u) => u.uid !== uid && u.email.toLowerCase() === normalizedNewEmail)
+  ) {
+    throw new Error('Email này đã được dùng bởi tài khoản khác.');
+  }
+
+  const nextRole: UserRole = patch.role === 'admin' ? 'admin' : 'member';
+  if (target.role === 'admin' && nextRole === 'member') {
+    const adminCount = state.users.filter((u) => u.role === 'admin').length;
+    if (adminCount <= 1) {
+      throw new Error('Không thể hạ quyền Nhóm trưởng duy nhất.');
+    }
+  }
+
+  const rawNewPassword =
+    typeof patch.newPassword === 'string' ? patch.newPassword.trim() : '';
+  if (rawNewPassword.length > 0 && rawNewPassword.length < 4) {
+    throw new Error('Mật khẩu mới phải có ít nhất 4 ký tự.');
+  }
+
+  const nextPasswords = { ...state.passwords };
+  if (normalizedNewEmail !== oldEmailNormalized) {
+    nextPasswords[normalizedNewEmail] =
+      nextPasswords[oldEmailNormalized] || DEFAULT_TEAM_PASSWORD;
+    delete nextPasswords[oldEmailNormalized];
+  }
+  if (rawNewPassword.length >= 4) {
+    nextPasswords[normalizedNewEmail] = rawNewPassword;
+  }
+
+  const now = new Date().toISOString();
+  writeDemoState({
+    ...state,
+    users: state.users.map((u) =>
+      u.uid === uid
+        ? {
+            ...u,
+            name: nextName,
+            email: nextEmail,
+            mssv: patch.mssv.trim(),
+            phone: patch.phone.trim(),
+            role: nextRole,
+            basePoints: Math.max(0, Number(patch.basePoints) || 0),
+            bonusPoints: Math.min(20, Math.max(0, Number(patch.bonusPoints) || 0)),
+            updatedAt: now
+          }
+        : u
+    ),
+    tasks: state.tasks.map((t) =>
+      t.claimedBy === uid ? { ...t, claimedByName: nextName, updatedAt: now } : t
+    ),
+    passwords: nextPasswords
+  });
+}
+
+export async function demoDeleteMemberAccount(uid: string): Promise<void> {
+  const state = readDemoState();
+  const target = state.users.find((u) => u.uid === uid);
+  if (!target) {
+    throw new Error('Không tìm thấy tài khoản thành viên.');
+  }
+  if (getDemoSessionUid() === uid) {
+    throw new Error('Không thể tự xóa tài khoản đang đăng nhập.');
+  }
+  if (target.role === 'admin') {
+    const adminCount = state.users.filter((u) => u.role === 'admin').length;
+    if (adminCount <= 1) {
+      throw new Error('Không thể xóa Nhóm trưởng duy nhất.');
+    }
+  }
+  const nextPasswords = { ...state.passwords };
+  delete nextPasswords[target.email.toLowerCase()];
+  const now = new Date().toISOString();
+
+  writeDemoState({
+    ...state,
+    users: state.users.filter((u) => u.uid !== uid),
+    tasks: state.tasks.map((t) =>
+      t.claimedBy === uid
+        ? {
+            ...t,
+            claimedBy: null,
+            claimedByName: null,
+            claimedAt: null,
+            status: 'available',
+            updatedAt: now
+          }
+        : t
+    ),
+    passwords: nextPasswords
+  });
+}
+
+export async function demoUpdateSiteContent(
+  siteContent: SiteContentOverrides | null
+): Promise<void> {
+  const state = readDemoState();
+  const now = new Date().toISOString();
+  writeDemoState({
+    ...state,
+    siteContent: siteContent ? { ...siteContent, updatedAt: now } : {}
+  });
+}
+
+export function demoGetUsers(): UserProfile[] {
+  return readDemoState().users;
 }
 
 export function demoResetSeed(): void {

@@ -22,6 +22,7 @@ import {
   SWOT_DATA,
   TARGET_PERSONA
 } from '../../data/planData';
+import { useSiteContent } from '../../context/SiteContentContext';
 import LiquidGlassCard from '../ui/LiquidGlassCard';
 import { EDITORIAL_EASE, Reveal, StaggerGroup, StaggerItem } from '../ui/MotionPrimitives';
 
@@ -66,6 +67,8 @@ const SWOT_BADGE_STYLES = {
 };
 
 export default function PillarsMarketSection() {
+  const content = useSiteContent();
+  const persona = { ...TARGET_PERSONA, ...content.persona };
   const [swotFilter, setSwotFilter] = useState('ALL');
   const reduce = useShouldReduceMotion();
 
@@ -193,19 +196,19 @@ export default function PillarsMarketSection() {
                   <div className="border-t border-white/15 pt-5">
                     <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-white/95">
                       <Users className="h-3.5 w-3.5 text-[#FFCD00]" strokeWidth={1.5} />
-                      <span>Trọng tâm phục vụ: {TARGET_PERSONA.name}</span>
+                      <span>Trọng tâm phục vụ: {persona.name}</span>
                     </div>
                     <div className="mt-3 flex flex-wrap gap-2">
                       <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-3 py-1 text-xs text-white">
                         <Sparkles className="h-3.5 w-3.5 text-[#FFCD00]" strokeWidth={1.5} />
-                        <span>{TARGET_PERSONA.childAge}</span>
+                        <span>{persona.childAge}</span>
                       </span>
                       <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-3 py-1 text-xs text-white">
                         <MapPin className="h-3.5 w-3.5 text-[#FFCD00]" strokeWidth={1.5} />
-                        <span>{TARGET_PERSONA.locations}</span>
+                        <span>{persona.locations}</span>
                       </span>
                       <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-3 py-1 text-xs text-white tabular-nums">
-                        <span>{TARGET_PERSONA.income}</span>
+                        <span>{persona.income}</span>
                       </span>
                     </div>
                   </div>
@@ -248,7 +251,7 @@ export default function PillarsMarketSection() {
                 Chân dung khách hàng mục tiêu
               </div>
               <h3 className="mt-1 font-display text-xl font-semibold tracking-tight text-[#0C1B14]">
-                {TARGET_PERSONA.name}
+                {persona.name}
               </h3>
             </div>
             <span className="w-fit rounded-full border border-white/90 bg-[#EAF5EF]/90 px-3.5 py-1 text-xs font-semibold text-[#136F43]">

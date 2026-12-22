@@ -13,9 +13,9 @@ import { Button } from '@animate-ui/react/primitives/buttons/button';
 import { useShouldReduceMotion } from '@animate-ui/react/utils/motion';
 import {
   ETHICS_POINTS,
-  REFERENCES_DATA,
-  RISKS_DATA
+  REFERENCES_DATA
 } from '../../data/planData';
+import { useSiteContent } from '../../context/SiteContentContext';
 import LiquidGlassCard from '../ui/LiquidGlassCard';
 import { Reveal, StaggerGroup, StaggerItem } from '../ui/MotionPrimitives';
 
@@ -25,14 +25,25 @@ const SEVERITY_STYLES = {
   'Trung bình': 'bg-[#EAF5EF] text-[#136F43] border-[#136F43]/20'
 };
 
-const SUMMARY_KPI_TILES = [
-  { label: 'Mục tiêu doanh thu 3 tháng', value: '1,85 Tỷ VNĐ', dot: '#136F43' },
-  { label: 'Tổng đơn hàng dự kiến', value: '3.854 đơn', dot: '#1E8C56' },
-  { label: 'ROAS toàn chiến dịch', value: '4,20x', dot: '#FFCD00' },
-  { label: 'Tỷ lệ tái mua Ngày 25', value: '28%', dot: '#C8102E' }
-];
+const SUMMARY_DOT_COLORS = ['#136F43', '#1E8C56', '#FFCD00', '#C8102E'];
+
+function formatSummaryKpi(kpi) {
+  const num = Number(kpi.target || 0);
+  const formatted = num.toLocaleString('vi-VN', {
+    minimumFractionDigits: kpi.decimals || 0,
+    maximumFractionDigits: kpi.decimals || 0
+  });
+  return `${formatted}${kpi.suffix || ''}`;
+}
 
 export default function ConclusionRiskSection({ onOpenRoster, onPrint }) {
+  const content = useSiteContent();
+  const risks = content.risks;
+  const summaryKpiTiles = content.heroKpis.map((kpi, idx) => ({
+    label: kpi.label,
+    value: formatSummaryKpi(kpi),
+    dot: SUMMARY_DOT_COLORS[idx % SUMMARY_DOT_COLORS.length]
+  }));
   const reduce = useShouldReduceMotion();
   const scrollToTop = () => {
     const hero = document.getElementById('section-hero');
@@ -82,8 +93,8 @@ export default function ConclusionRiskSection({ onOpenRoster, onPrint }) {
         </Reveal>
 
         <StaggerGroup className="mt-12 grid gap-5 md:grid-cols-2" stagger={0.1}>
-          {RISKS_DATA.map((item, idx) => (
-            <StaggerItem key={item.risk} y={18} className="h-full">
+          {risks.map((item, idx) => (
+            <StaggerItem key={`${item.risk}-${idx}`} y={18} className="h-full">
               <LiquidGlassCard className="print-avoid-break h-full p-6 sm:p-7">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3">
@@ -243,13 +254,13 @@ export default function ConclusionRiskSection({ onOpenRoster, onPrint }) {
               <div className="lg:col-span-6">
                 <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-emerald-50">
                   <span className="inline-block h-2 w-2 rounded-full bg-[#FFCD00]" />
-                  <span>Tổng kết chiến dịch 90 ngày &middot; Nutifood GrowPLUS+ Đỏ</span>
+                  <span>{content.conclusionTag}</span>
                 </div>
                 <h2 className="mt-3 font-display text-[28px] font-semibold leading-[1.1] tracking-[-0.025em] sm:text-[38px]">
-                  Sẵn sàng thuyết trình &amp; triển khai trên 3 sàn TMĐT.
+                  {content.conclusionTitle}
                 </h2>
                 <p className="mt-3 max-w-lg text-sm leading-relaxed text-emerald-50/90">
-                  Toàn bộ 6 mô-đun chiến lược từ phân tích Viện NNRIS Thụy Điển, SEO 15 từ khóa, phễu 5 SKU, truyền thông đa kênh đến dự toán ROAS đã hoàn chỉnh.
+                  {content.conclusionDescription}
                 </p>
 
                 <div className="no-print mt-6 flex flex-wrap items-center gap-3">
@@ -288,7 +299,7 @@ export default function ConclusionRiskSection({ onOpenRoster, onPrint }) {
                 className="grid gap-3 sm:grid-cols-2 lg:col-span-6"
                 stagger={0.08}
               >
-                {SUMMARY_KPI_TILES.map((tile, idx) => (
+                {summaryKpiTiles.map((tile, idx) => (
                   <StaggerItem key={tile.label} y={16}>
                     <motion.div
                       whileHover={reduce ? undefined : { y: -4 }}

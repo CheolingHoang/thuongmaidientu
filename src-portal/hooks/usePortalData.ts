@@ -12,6 +12,7 @@ import {
   PortalSurface,
   PortalTask,
   ScoringSettings,
+  SiteContentOverrides,
   UserProfile
 } from '../types/portal';
 import { getPortalSurface } from '../utils/routing';
@@ -30,6 +31,7 @@ export function usePortalData() {
   const [scoringSettings, setScoringSettings] = useState<ScoringSettings>(
     DEFAULT_SCORING_SETTINGS
   );
+  const [siteContent, setSiteContent] = useState<SiteContentOverrides>({});
   const [dataError, setDataError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -80,6 +82,7 @@ export function usePortalData() {
           }));
         },
         onScoring: (settings) => setScoringSettings(settings),
+        onSiteContent: (content) => setSiteContent(content),
         onError: (err) => setDataError(err.message)
       },
       surface
@@ -118,6 +121,7 @@ export function usePortalData() {
     tasks,
     feedbacksByTask,
     scoringSettings,
+    siteContent,
     contributions,
     dataError,
     switchToDemoMode,

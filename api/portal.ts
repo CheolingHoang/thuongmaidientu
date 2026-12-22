@@ -1,9 +1,11 @@
 import { del, list, put } from '@vercel/blob';
 import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
 import type {
+  AdminMemberUpdatePatch,
   FeedbackItem,
   PortalTask,
   ScoringSettings,
+  SiteContentOverrides,
   TaskStatus,
   TaskSubmissions,
   UserProfile,
@@ -24,6 +26,7 @@ interface PersistedPortalState {
   feedbacksByTask: Record<string, FeedbackItem[]>;
   scoring: ScoringSettings;
   passwordHashes: Record<string, string>;
+  siteContent?: SiteContentOverrides;
 }
 
 interface TokenClaims {
@@ -136,6 +139,7 @@ function toPublicPayload(state: PersistedPortalState, currentUser: UserProfile |
     tasks: [...state.tasks].sort((a, b) => a.order - b.order),
     feedbacksByTask: state.feedbacksByTask,
     scoring: state.scoring,
+    siteContent: state.siteContent || {},
     currentUser
   };
 }
@@ -599,6 +603,186 @@ export async function POST(request: Request): Promise<Response> {
       };
       await writeState(nextState);
       return jsonResponse({ ...toPublicPayload(nextState, actor), created });
+    }
+
+    if (action === 'update_member') {
+      if (actor.role !== 'admin') {
+        return jsonResponse(
+          { ok: false, error: 'Chỉ Nhóm trưởng được chỉnh sửa tài khoản thành viên.' },
+          403
+        );
+      }
+      const targetUid = String(body.uid || '');
+      const patch = body.patch as AdminMemberUpdatePatch | undefined;
+      if (!patch || typeof patch !== 'object') {
+        return jsonResponse({ ok: false, error: 'Thiếu dữ liệu cập nhật.' }, 400);
+      }
+      const target = state.users.find((u) => u.uid === targetUid);
+      if (!target) {
+        return jsonResponse({ ok: false, error: 'Không tìm thấy tài khoản thành viên.' }, 404);
+      }
+      const nextName = String(patch.name ?? '').trim();
+      const nextEmail = String(patch.email ?? '').trim();
+      const normalizedNewEmail = nextEmail.toLowerCase();
+      const oldEmailNormalized = target.email.toLowerCase();
+
+      if (!nextName) {
+        return jsonResponse({ ok: false, error: 'Họ và tên không được để trống.' }, 400);
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(nextEmail)) {
+        return jsonResponse({ ok: false, error: 'Email đăng nhập không hợp lệ.' }, 400);
+      }
+      if (
+        normalizedNewEmail !== oldEmailNormalized &&
+        state.users.some(
+          (u) => u.uid !== targetUid && u.email.toLowerCase() === normalizedNewEmail
+        )
+      ) {
+        return jsonResponse({ ok: false, error: 'Email này đã được dùng bởi tài khoản khác.' }, 409);
+      }
+
+      const nextRole: UserRole = patch.role === 'admin' ? 'admin' : 'member';
+      if (target.role === 'admin' && nextRole === 'member') {
+        const adminCount = state.users.filter((u) => u.role === 'admin').length;
+        if (adminCount <= 1) {
+          return jsonResponse(
+            { ok: false, error: 'Không thể hạ quyền Nhóm trưởng duy nhất.' },
+            400
+          );
+        }
+      }
+
+      const rawNewPassword =
+        typeof patch.newPassword === 'string' ? patch.newPassword.trim() : '';
+      if (rawNewPassword.length > 0 && rawNewPassword.length < 4) {
+        return jsonResponse(
+          { ok: false, error: 'Mật khẩu mới phải có ít nhất 4 ký tự.' },
+          400
+        );
+      }
+
+      const nextHashes = { ...state.passwordHashes };
+      if (normalizedNewEmail !== oldEmailNormalized) {
+        const existingHash =
+          nextHashes[oldEmailNormalized] || hashPassword(DEFAULT_TEAM_PASSWORD);
+        nextHashes[normalizedNewEmail] = existingHash;
+        delete nextHashes[oldEmailNormalized];
+      }
+      if (rawNewPassword.length >= 4) {
+        nextHashes[normalizedNewEmail] = hashPassword(rawNewPassword);
+      }
+
+      const nextBasePoints = Math.max(0, Number(patch.basePoints) || 0);
+      const nextBonusPoints = Math.min(20, Math.max(0, Number(patch.bonusPoints) || 0));
+
+      const nextState: PersistedPortalState = {
+        ...state,
+        version: state.version + 1,
+        users: state.users.map((u) =>
+          u.uid === targetUid
+            ? {
+                ...u,
+                name: nextName,
+                email: nextEmail,
+                mssv: String(patch.mssv ?? '').trim(),
+                phone: String(patch.phone ?? '').trim(),
+                role: nextRole,
+                basePoints: nextBasePoints,
+                bonusPoints: nextBonusPoints,
+                updatedAt: now
+              }
+            : u
+        ),
+        tasks: state.tasks.map((t) =>
+          t.claimedBy === targetUid ? { ...t, claimedByName: nextName, updatedAt: now } : t
+        ),
+        passwordHashes: nextHashes
+      };
+      await writeState(nextState);
+      const updatedActor = nextState.users.find((u) => u.uid === actor.uid) || null;
+      return jsonResponse(toPublicPayload(nextState, updatedActor));
+    }
+
+    if (action === 'delete_member') {
+      if (actor.role !== 'admin') {
+        return jsonResponse(
+          { ok: false, error: 'Chỉ Nhóm trưởng được xóa tài khoản thành viên.' },
+          403
+        );
+      }
+      const targetUid = String(body.uid || '');
+      const target = state.users.find((u) => u.uid === targetUid);
+      if (!target) {
+        return jsonResponse({ ok: false, error: 'Không tìm thấy tài khoản thành viên.' }, 404);
+      }
+      if (target.uid === actor.uid) {
+        return jsonResponse(
+          { ok: false, error: 'Không thể tự xóa tài khoản đang đăng nhập.' },
+          400
+        );
+      }
+      if (target.role === 'admin') {
+        const adminCount = state.users.filter((u) => u.role === 'admin').length;
+        if (adminCount <= 1) {
+          return jsonResponse(
+            { ok: false, error: 'Không thể xóa Nhóm trưởng duy nhất.' },
+            400
+          );
+        }
+      }
+
+      const nextHashes = { ...state.passwordHashes };
+      delete nextHashes[target.email.toLowerCase()];
+
+      const nextState: PersistedPortalState = {
+        ...state,
+        version: state.version + 1,
+        users: state.users.filter((u) => u.uid !== targetUid),
+        tasks: state.tasks.map((t) =>
+          t.claimedBy === targetUid
+            ? {
+                ...t,
+                claimedBy: null,
+                claimedByName: null,
+                claimedAt: null,
+                status: 'available',
+                updatedAt: now
+              }
+            : t
+        ),
+        passwordHashes: nextHashes
+      };
+      await writeState(nextState);
+      return jsonResponse(toPublicPayload(nextState, actor));
+    }
+
+    if (action === 'update_site_content') {
+      if (actor.role !== 'admin') {
+        return jsonResponse(
+          { ok: false, error: 'Chỉ Nhóm trưởng được chỉnh sửa nội dung trang chính.' },
+          403
+        );
+      }
+      const rawContent = body.siteContent;
+      let nextSiteContent: SiteContentOverrides;
+      if (rawContent === null) {
+        nextSiteContent = {};
+      } else if (rawContent && typeof rawContent === 'object' && !Array.isArray(rawContent)) {
+        nextSiteContent = {
+          ...(rawContent as SiteContentOverrides),
+          updatedAt: now
+        };
+      } else {
+        return jsonResponse({ ok: false, error: 'Dữ liệu trang chính không hợp lệ.' }, 400);
+      }
+
+      const nextState: PersistedPortalState = {
+        ...state,
+        version: state.version + 1,
+        siteContent: nextSiteContent
+      };
+      await writeState(nextState);
+      return jsonResponse(toPublicPayload(nextState, actor));
     }
 
     if (action === 'reset_seed') {

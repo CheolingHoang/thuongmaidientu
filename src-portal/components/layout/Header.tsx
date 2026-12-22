@@ -1,6 +1,7 @@
 import {
   ClipboardCheck,
   ExternalLink,
+  Globe,
   LayoutGrid,
   LogOut,
   PieChart,
@@ -38,6 +39,7 @@ export function Header({
   }> = isLeader
     ? [
         { id: 'admin_tasks', label: 'Duyệt bài (9 việc)', shortLabel: 'Duyệt bài', icon: ShieldCheck },
+        { id: 'admin_site', label: 'Trang chính', shortLabel: 'Trang chính', icon: Globe },
         { id: 'contributions', label: 'Đóng góp', shortLabel: 'Đóng góp', icon: PieChart },
         { id: 'admin_members', label: 'Thành viên & Dữ liệu', shortLabel: 'Thành viên', icon: Users }
       ]
@@ -106,7 +108,9 @@ export function Header({
 
         <nav
           aria-label="Điều hướng chính"
-          className="no-scrollbar grid grid-cols-3 gap-1 rounded-full bg-[#F4FAF6] p-1 md:flex md:items-center"
+          className={`no-scrollbar grid gap-1 rounded-full bg-[#F4FAF6] p-1 md:flex md:items-center ${
+            isLeader ? 'grid-cols-4' : 'grid-cols-3'
+          }`}
         >
           {navItems.map((item) => {
             const Icon = item.icon;

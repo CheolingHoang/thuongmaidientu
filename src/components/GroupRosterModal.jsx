@@ -21,6 +21,7 @@ import {
   useTempoTransition
 } from '@animate-ui/react/utils/motion';
 import { formatNumber } from '../utils/formatters';
+import { useSiteContent } from '../context/SiteContentContext';
 import {
   ACADEMIC_INFO,
   formatPercentVi,
@@ -78,6 +79,16 @@ const SOURCE_BADGES = {
 };
 
 export default function GroupRosterModal({ isOpen, onClose }) {
+  const content = useSiteContent();
+  const academic = {
+    school: content.academic?.school || ACADEMIC_INFO.school,
+    faculty: content.academic?.faculty || ACADEMIC_INFO.faculty,
+    subject: content.academic?.subject || ACADEMIC_INFO.subject,
+    academicYear: content.academic?.academicYear || ACADEMIC_INFO.academicYear,
+    classCode: content.academic?.classCode || '',
+    groupName: content.academic?.groupName || '',
+    lecturer: content.academic?.lecturer || ''
+  };
   const reduce = useShouldReduceMotion();
   const { transition } = useMotionTokens();
   const overlayTransition = useTempoTransition(transition.overlay);
@@ -297,13 +308,13 @@ export default function GroupRosterModal({ isOpen, onClose }) {
                   <div className="rounded-xl border border-black/10 bg-white/80 px-3.5 py-2.5">
                     <div className="text-[11px] text-[#465950]">Đơn vị đào tạo</div>
                     <div className="mt-0.5 text-xs font-semibold leading-snug text-[#0C1B14]">
-                      {ACADEMIC_INFO.school} &middot; {ACADEMIC_INFO.faculty}
+                      {academic.school} &middot; {academic.faculty}
                     </div>
                   </div>
                   <div className="rounded-xl border border-black/10 bg-white/80 px-3.5 py-2.5">
                     <div className="text-[11px] text-[#465950]">Học phần &amp; Niên khóa</div>
                     <div className="mt-0.5 text-xs font-semibold leading-snug text-[#0C1B14]">
-                      {ACADEMIC_INFO.subject} &middot; {ACADEMIC_INFO.academicYear}
+                      {academic.subject} &middot; {academic.academicYear}
                     </div>
                   </div>
                   <div className="rounded-xl border border-black/10 bg-white/80 px-3.5 py-2.5">
@@ -313,6 +324,13 @@ export default function GroupRosterModal({ isOpen, onClose }) {
                     </div>
                   </div>
                 </div>
+                {(academic.classCode || academic.groupName || academic.lecturer) && (
+                  <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-[#465950]">
+                    {academic.classCode && <span>Lớp: <strong className="text-[#0C1B14]">{academic.classCode}</strong></span>}
+                    {academic.groupName && <span>Nhóm: <strong className="text-[#0C1B14]">{academic.groupName}</strong></span>}
+                    {academic.lecturer && <span>GVHD: <strong className="text-[#0C1B14]">{academic.lecturer}</strong></span>}
+                  </div>
+                )}
               </div>
 
               <div className="grid gap-5 lg:grid-cols-12">

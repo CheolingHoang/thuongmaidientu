@@ -135,8 +135,131 @@ export type PortalTab =
   | 'team_tasks'
   | 'contributions'
   | 'admin_tasks'
-  | 'admin_members';
+  | 'admin_members'
+  | 'admin_site';
 
 export type PortalSurface = 'admin' | 'member';
 
 export type BackendMode = 'firebase' | 'cloud' | 'demo';
+
+export interface SiteKpiItem {
+  target: number;
+  decimals: number;
+  suffix: string;
+  label: string;
+}
+
+export interface SiteChannelItem {
+  name: string;
+  share: number;
+  revenue: number;
+  orders: number;
+  detail: string;
+}
+
+export interface SiteSkuItem {
+  sku: string;
+  spec: string;
+  listPrice: number;
+  salePrice: number;
+  role: string;
+  roleTone: 'blue' | 'red' | 'gold' | 'navy' | 'emerald';
+  note: string;
+}
+
+export interface SiteMonthlyItem {
+  month: string;
+  phase: string;
+  revenue: number;
+  marketing: number;
+  profit: number;
+  orders: number;
+  aov: number;
+  roas: number;
+  focus: string;
+  milestones: string[];
+}
+
+export interface SiteRiskItem {
+  risk: string;
+  severity: 'Cao' | 'Trung bình – Cao' | 'Trung bình';
+  impact: string;
+  mitigation: string;
+}
+
+export interface SiteContentConfig {
+  brandLabel: string;
+  heroEyebrow: string;
+  heroTitlePrefix: string;
+  heroTitleHighlight: string;
+  heroTitleAccent: string;
+  heroSubtitle: string;
+  heroBadgeTop: string;
+  footerAuthor: string;
+  footerRightText: string;
+  academic: {
+    school: string;
+    faculty: string;
+    subject: string;
+    academicYear: string;
+    classCode: string;
+    groupName: string;
+    lecturer: string;
+  };
+  heroKpis: SiteKpiItem[];
+  channels: SiteChannelItem[];
+  overviewTitleLine1: string;
+  overviewTitleLine2: string;
+  overviewChartHeadline: string;
+  overviewParagraph1: string;
+  overviewParagraph2: string;
+  persona: {
+    name: string;
+    locations: string;
+    income: string;
+    childAge: string;
+  };
+  images: {
+    heroFarmUrl: string;
+    productShowcaseUrl: string;
+    seoAnalyticsUrl: string;
+    livestreamUrl: string;
+    fastDeliveryUrl: string;
+  };
+  visibleSections: {
+    overview: boolean;
+    pillarsMarket: boolean;
+    keywordListing: boolean;
+    pricingCreative: boolean;
+    financialRoadmap: boolean;
+    conclusionRisk: boolean;
+  };
+  skuPricing: SiteSkuItem[];
+  zaloOa: {
+    accountName: string;
+    triggerTiming: string;
+    voucherCode: string;
+    greeting: string;
+    body: string;
+    ctaButton: string;
+  };
+  monthlyForecast: SiteMonthlyItem[];
+  risks: SiteRiskItem[];
+  conclusionTag: string;
+  conclusionTitle: string;
+  conclusionDescription: string;
+  updatedAt?: string;
+}
+
+export type SiteContentOverrides = Partial<SiteContentConfig>;
+
+export interface AdminMemberUpdatePatch {
+  name: string;
+  email: string;
+  mssv: string;
+  phone: string;
+  role: UserRole;
+  basePoints: number;
+  bonusPoints: number;
+  newPassword?: string;
+}

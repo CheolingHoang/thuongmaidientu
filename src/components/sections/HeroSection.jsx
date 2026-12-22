@@ -13,6 +13,8 @@ import { CountingNumber } from '@animate-ui/react/primitives/texts/counting-numb
 import { useShouldReduceMotion } from '@animate-ui/react/utils/motion';
 import LiquidGlassCard from '../ui/LiquidGlassCard';
 import { EDITORIAL_EASE, StaggerGroup, StaggerItem } from '../ui/MotionPrimitives';
+import { useSiteContent } from '../../context/SiteContentContext';
+import { formatMillions, formatNumber } from '../../utils/formatters';
 
 function HeroStatItem({
   target,
@@ -58,40 +60,27 @@ function HeroStatItem({
   );
 }
 
-const OVERLAP_CHANNELS = [
-  {
-    name: 'Shopee Mall',
-    share: '55% doanh thu',
-    figure: '1.017,5 Tr VNĐ · 2.120 đơn',
-    detail: 'Kênh chủ lực tìm kiếm từ khóa và Thùng 48 hộp 110ml/180ml.',
-    icon: ShoppingBag,
-    isLead: true
-  },
-  {
-    name: 'TikTok Shop',
-    share: '32% doanh thu',
-    figure: '592,0 Tr VNĐ · 1.233 đơn',
-    detail: 'Bùng nổ qua 12 phiên Mega Livestream và 65+ KOC mẹ bỉm.',
-    icon: Tv,
-    isLead: false
-  },
-  {
-    name: 'Lazada Mall',
-    share: '13% doanh thu',
-    figure: '240,5 Tr VNĐ · 501 đơn',
-    detail: 'Phủ tệp khách hàng trung thành săn deal Ngày Đôi & Lon 850g.',
-    icon: Layers,
-    isLead: false
-  }
-];
+const CHANNEL_ICONS = [ShoppingBag, Tv, Layers];
 
 export default function HeroSection({ onOpenRoster }) {
+  const content = useSiteContent();
   const reduce = useShouldReduceMotion();
   const drawTransition = reduce
     ? { duration: 0.01 }
     : { duration: 1.15, delay: 0.25, ease: EDITORIAL_EASE };
-  const heroFarmSrc = `${import.meta.env.BASE_URL}images/hero-nutifood-farm.webp`;
-  const heroFarmSrc768 = `${import.meta.env.BASE_URL}images/hero-nutifood-farm-768.webp`;
+  const defaultHeroFarmSrc = `${import.meta.env.BASE_URL}images/hero-nutifood-farm.webp`;
+  const defaultHeroFarmSrc768 = `${import.meta.env.BASE_URL}images/hero-nutifood-farm-768.webp`;
+  const customHeroFarmUrl = content.images.heroFarmUrl;
+  const heroFarmSrc = customHeroFarmUrl || defaultHeroFarmSrc;
+
+  const overlapChannels = content.channels.map((ch, idx) => ({
+    name: ch.name,
+    share: `${ch.share}% doanh thu`,
+    figure: `${formatMillions(ch.revenue)} · ${formatNumber(ch.orders)} đơn`,
+    detail: ch.detail,
+    icon: CHANNEL_ICONS[idx % CHANNEL_ICONS.length],
+    isLead: idx === 0
+  }));
 
   const scrollToSection = (id) => {
     const el = document.getElementById(id);
@@ -129,13 +118,13 @@ export default function HeroSection({ onOpenRoster }) {
                   aria-hidden="true"
                   className="mx-2.5 inline-block h-px w-5 shrink-0 bg-[#136F43]/35 align-middle"
                 />
-                <span>Kế hoạch TMĐT &middot; BKC Khoa Kinh tế</span>
+                <span>{content.heroEyebrow}</span>
               </div>
 
               <h1 className="mt-5 font-display text-[40px] font-semibold leading-[1.03] tracking-[-0.03em] text-[#0C1B14] sm:text-[54px] lg:text-[64px]">
-                Kế hoạch bán hàng{' '}
+                {content.heroTitlePrefix}{' '}
                 <span className="relative inline-block">
-                  Nutifood
+                  {content.heroTitleHighlight}
                   <svg
                     viewBox="0 0 220 18"
                     fill="none"
@@ -153,7 +142,7 @@ export default function HeroSection({ onOpenRoster }) {
                     />
                   </svg>
                 </span>{' '}
-                <span className="text-[#136F43]">GrowPLUS+ Đỏ.</span>
+                <span className="text-[#136F43]">{content.heroTitleAccent}</span>
               </h1>
 
               <Effects
@@ -162,7 +151,7 @@ export default function HeroSection({ onOpenRoster }) {
                 fade
               >
                 <p className="mt-6 max-w-lg text-[16px] leading-[1.6] text-[#465950] sm:text-[17px]">
-                  Chiến dịch tăng trưởng 3 tháng cho sữa bột pha sẵn 110ml/180ml và sữa bột lon 850g/900g ứng dụng công thức FDI Thụy Điển trên Shopee Mall, TikTok Shop và Lazada Mall.
+                  {content.heroSubtitle}
                 </p>
 
                 <div className="no-print mt-8 flex flex-wrap items-center gap-3">
@@ -196,7 +185,11 @@ export default function HeroSection({ onOpenRoster }) {
               <div className="relative w-full max-w-[390px] overflow-hidden rounded-[28px] border border-white/90 shadow-[0_24px_60px_-15px_rgba(19,111,67,0.28)]">
                 <img
                   src={heroFarmSrc}
-                  srcSet={`${heroFarmSrc768} 768w, ${heroFarmSrc} 1376w`}
+                  srcSet={
+                    customHeroFarmUrl
+                      ? undefined
+                      : `${defaultHeroFarmSrc768} 768w, ${defaultHeroFarmSrc} 1376w`
+                  }
                   sizes="(max-width: 640px) 92vw, 390px"
                   width={1376}
                   height={768}
@@ -228,7 +221,7 @@ export default function HeroSection({ onOpenRoster }) {
 
               <div className="pointer-events-none absolute right-2 top-3 z-20 inline-flex items-center gap-2 rounded-full border border-white/25 bg-[#0C1B14]/65 px-3 py-1 text-[11px] font-semibold text-white shadow-sm backdrop-blur-md sm:right-4">
                 <span className="h-2 w-2 rounded-full bg-[#FFCD00]" />
-                <span>Công thức FDI Thụy Điển</span>
+                <span>{content.heroBadgeTop}</span>
               </div>
 
               <div className="absolute left-0 top-12 z-20 w-[212px] -rotate-3 sm:left-2 sm:w-[232px]">
@@ -290,35 +283,18 @@ export default function HeroSection({ onOpenRoster }) {
               className="md:col-span-5 lg:col-span-3"
             >
               <div className="border-t border-black/[0.08] pt-6 md:border-l md:border-t-0 md:pl-6 md:pt-0 lg:pl-7">
-                <HeroStatItem
-                  target={1.85}
-                  decimals={2}
-                  suffix=" Tỷ"
-                  label="Doanh thu mục tiêu 3 tháng (VNĐ)"
-                  delay={0}
-                />
-                <HeroStatItem
-                  target={3854}
-                  decimals={0}
-                  label="Tổng đơn hàng dự kiến (AOV 480K)"
-                  delay={160}
-                />
-                <HeroStatItem
-                  target={4.2}
-                  decimals={2}
-                  suffix="x"
-                  label="ROAS mục tiêu (Ngân sách 440 Tr)"
-                  dotColor="#FFCD00"
-                  delay={320}
-                />
-                <HeroStatItem
-                  target={28}
-                  decimals={0}
-                  suffix="%"
-                  label="Tỷ lệ tái mua sau chu kỳ 25 ngày"
-                  isLast
-                  delay={480}
-                />
+                {content.heroKpis.map((kpi, idx) => (
+                  <HeroStatItem
+                    key={`${kpi.label}-${idx}`}
+                    target={kpi.target}
+                    decimals={kpi.decimals}
+                    suffix={kpi.suffix}
+                    label={kpi.label}
+                    dotColor={idx === 2 ? '#FFCD00' : null}
+                    isLast={idx === content.heroKpis.length - 1}
+                    delay={idx * 160}
+                  />
+                ))}
               </div>
             </Effect>
           </div>
@@ -331,7 +307,7 @@ export default function HeroSection({ onOpenRoster }) {
           stagger={0.12}
           delayChildren={0.08}
         >
-          {OVERLAP_CHANNELS.map((ch) => {
+          {overlapChannels.map((ch) => {
             const IconComp = ch.icon;
             return (
               <StaggerItem

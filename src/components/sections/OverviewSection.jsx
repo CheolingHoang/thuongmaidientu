@@ -2,7 +2,7 @@ import React, { useRef, useState } from 'react';
 import { motion, useInView } from 'motion/react';
 import { Award, Check, ShieldCheck } from 'lucide-react';
 import { useShouldReduceMotion } from '@animate-ui/react/utils/motion';
-import { CHANNEL_MIX, TARGET_PERSONA } from '../../data/planData';
+import { useSiteContent } from '../../context/SiteContentContext';
 import { formatMillions, formatNumber } from '../../utils/formatters';
 import LiquidGlassCard from '../ui/LiquidGlassCard';
 import {
@@ -13,7 +13,14 @@ import {
   useIsPrinting
 } from '../ui/MotionPrimitives';
 
+const BAR_COLORS = [
+  { fill: '#136F43', labelColor: '#136F43' },
+  { fill: '#2D8A5B', labelColor: '#0C1B14' },
+  { fill: '#8CCCAE', labelColor: '#465950' }
+];
+
 export default function OverviewSection() {
+  const content = useSiteContent();
   const [hoveredColIdx, setHoveredColIdx] = useState(null);
   const chartRef = useRef(null);
   const isChartInView = useInView(chartRef, { once: true, amount: 0.2 });
@@ -24,44 +31,22 @@ export default function OverviewSection() {
     ? { duration: 0 }
     : { duration: 1.3, ease: EDITORIAL_EASE };
 
-  const chartColumns = [
-    {
-      channel: 'Shopee Mall',
-      share: 55,
-      revenue: 1017.5,
-      orders: 2120,
-      x: 24,
-      width: 152,
-      height: 184,
-      fill: '#136F43',
-      labelColor: '#136F43',
-      accent: true
-    },
-    {
-      channel: 'TikTok Shop',
-      share: 32,
-      revenue: 592.0,
-      orders: 1233,
-      x: 192,
-      width: 152,
-      height: 112,
-      fill: '#2D8A5B',
-      labelColor: '#0C1B14',
-      accent: false
-    },
-    {
-      channel: 'Lazada Mall',
-      share: 13,
-      revenue: 240.5,
-      orders: 501,
-      x: 360,
-      width: 152,
-      height: 54,
-      fill: '#8CCCAE',
-      labelColor: '#465950',
-      accent: false
-    }
-  ];
+  const channels = content.channels.slice(0, 3);
+  const maxShare = Math.max(1, ...channels.map((c) => Number(c.share) || 0));
+  const chartColumns = channels.map((ch, idx) => ({
+    channel: ch.name,
+    share: Number(ch.share) || 0,
+    revenue: Number(ch.revenue) || 0,
+    orders: Number(ch.orders) || 0,
+    x: 24 + idx * 168,
+    width: 152,
+    height: Math.max(36, Math.round(((Number(ch.share) || 0) / maxShare) * 184)),
+    fill: BAR_COLORS[idx % BAR_COLORS.length].fill,
+    labelColor: BAR_COLORS[idx % BAR_COLORS.length].labelColor,
+    accent: idx === 0
+  }));
+  const totalRevenue = channels.reduce((sum, c) => sum + (Number(c.revenue) || 0), 0);
+  const totalOrders = channels.reduce((sum, c) => sum + (Number(c.orders) || 0), 0);
 
   const baseBottomY = 280;
 
@@ -99,9 +84,9 @@ export default function OverviewSection() {
           </div>
 
           <h2 className="mt-4 max-w-3xl font-display text-[32px] font-semibold leading-[1.08] tracking-[-0.03em] text-[#0C1B14] sm:text-[44px] lg:text-[52px]">
-            Dinh dưỡng chuẩn Thụy Điển.
+            {content.overviewTitleLine1}
             <br />
-            Dẫn đầu phân khúc trẻ em Việt.
+            {content.overviewTitleLine2}
           </h2>
         </Reveal>
 
@@ -114,7 +99,7 @@ export default function OverviewSection() {
                     Cơ cấu doanh thu dự kiến 3 tháng
                   </span>
                   <p className="mt-2 font-display text-base font-semibold leading-snug text-[#0C1B14] sm:text-lg">
-                    Shopee Mall và TikTok Shop đóng góp 87% tổng doanh thu mục tiêu 1,85 Tỷ VNĐ.
+                    {content.overviewChartHeadline}
                   </p>
                 </div>
                 <span className="shrink-0 rounded-full border border-white/90 bg-[#EAF5EF]/90 px-3 py-1 text-xs font-semibold text-[#136F43] tabular-nums">
@@ -288,8 +273,8 @@ export default function OverviewSection() {
                 className="mt-4 flex flex-wrap items-center justify-between gap-2 pt-4 text-xs text-[#465950] tabular-nums"
                 style={{ borderTop: '1px solid var(--hairline)' }}
               >
-                <span>Tổng doanh thu kế hoạch: {formatMillions(1850)}</span>
-                <span>Tổng đơn: {formatNumber(CHANNEL_MIX.reduce((s, c) => s + c.orders, 0))} đơn</span>
+                <span>Tổng doanh thu kế hoạch: {formatMillions(totalRevenue)}</span>
+                <span>Tổng đơn: {formatNumber(totalOrders)} đơn</span>
               </div>
             </LiquidGlassCard>
           </Reveal>
@@ -334,12 +319,8 @@ export default function OverviewSection() {
               className="mt-8 space-y-4 pt-7 text-[16px] leading-[1.65] text-[#465950]"
               style={{ borderTop: '1px solid var(--hairline)' }}
             >
-              <p>
-                <strong className="font-semibold text-[#0C1B14]">Nutifood GrowPLUS+ Đỏ</strong> ứng dụng công thức FDI độc quyền từ Viện Nghiên cứu Dinh dưỡng Nutifood Thụy Điển (NNRIS), kết hợp HMO (2&apos;-FL), chất xơ FOS/Inulin cùng Kẽm và Vitamin A-C-E giúp bé đề kháng khỏe, tiêu hóa tốt và tăng cân đều đặn.
-              </p>
-              <p>
-                Kế hoạch tập trung vào chân dung <strong className="font-semibold text-[#0C1B14]">{TARGET_PERSONA.name}</strong> sinh sống tại {TARGET_PERSONA.locations}; ưu tiên gian hàng chính hãng Mall để xóa bỏ lo ngại hàng giả, cận date và móp méo khi giao thùng nặng.
-              </p>
+              <p>{content.overviewParagraph1}</p>
+              <p>{content.overviewParagraph2}</p>
             </div>
 
             <StaggerGroup className="mt-7 grid gap-4 sm:grid-cols-2" stagger={0.12}>

@@ -36,11 +36,11 @@ import {
 import {
   LOGISTICS_POLICIES,
   PROMO_MECHANICS,
-  SKU_PRICING,
   SOCIAL_POSTS,
   VIDEO_STORYBOARD,
   ZALO_OA_FLOW
 } from '../../data/planData';
+import { useSiteContent } from '../../context/SiteContentContext';
 import { formatVND } from '../../utils/formatters';
 import LiquidGlassCard from '../ui/LiquidGlassCard';
 import { Reveal, StaggerGroup, StaggerItem } from '../ui/MotionPrimitives';
@@ -56,6 +56,9 @@ const ROLE_BADGE_STYLES = {
 const LOGISTICS_ICONS = [Truck, Zap, PackageCheck, CalendarCheck];
 
 export default function PricingCreativeSection() {
+  const content = useSiteContent();
+  const skuPricing = content.skuPricing;
+  const zaloOa = { ...ZALO_OA_FLOW, ...content.zaloOa };
   const [voucherRevealed, setVoucherRevealed] = useState(false);
   const [copiedCode, setCopiedCode] = useState(false);
 
@@ -66,7 +69,7 @@ export default function PricingCreativeSection() {
   const handleCopyVoucher = async () => {
     try {
       if (navigator.clipboard) {
-        await navigator.clipboard.writeText(ZALO_OA_FLOW.voucherCode);
+        await navigator.clipboard.writeText(zaloOa.voucherCode);
       }
       setCopiedCode(true);
       setTimeout(() => setCopiedCode(false), 2000);
@@ -76,10 +79,16 @@ export default function PricingCreativeSection() {
     }
   };
 
-  const productImageSrc = `${import.meta.env.BASE_URL}images/product-studio-showcase.webp`;
-  const livestreamImageSrc = `${import.meta.env.BASE_URL}images/bento-livestream.webp`;
+  const productImageSrc =
+    content.images.productShowcaseUrl ||
+    `${import.meta.env.BASE_URL}images/product-studio-showcase.webp`;
+  const livestreamImageSrc =
+    content.images.livestreamUrl ||
+    `${import.meta.env.BASE_URL}images/bento-livestream.webp`;
   const logoImageSrc = `${import.meta.env.BASE_URL}images/nutifood-logo-sm.webp`;
-  const fastDeliverySrc = `${import.meta.env.BASE_URL}images/bento-fast-delivery.webp`;
+  const fastDeliverySrc =
+    content.images.fastDeliveryUrl ||
+    `${import.meta.env.BASE_URL}images/bento-fast-delivery.webp`;
 
   return (
     <section
@@ -159,13 +168,14 @@ export default function PricingCreativeSection() {
                 </tr>
               </thead>
               <tbody>
-                {SKU_PRICING.map((row) => {
-                  const discountPct = Math.round(
-                    (1 - row.salePrice / row.listPrice) * 100
-                  );
+                {skuPricing.map((row, rowIdx) => {
+                  const discountPct =
+                    row.listPrice > 0
+                      ? Math.round((1 - row.salePrice / row.listPrice) * 100)
+                      : 0;
                   return (
                     <tr
-                      key={row.sku}
+                      key={`${row.sku}-${rowIdx}`}
                       className="bg-white/20 transition-colors hover:bg-white/50"
                       style={{ borderBottom: '1px solid var(--hairline)' }}
                     >
@@ -752,10 +762,10 @@ export default function PricingCreativeSection() {
                               </span>
                               <div>
                                 <div className="text-xs font-semibold leading-tight text-[#0C1B14]">
-                                  {ZALO_OA_FLOW.accountName}
+                                  {zaloOa.accountName}
                                 </div>
                                 <div className="text-[10px] text-[#465950]">
-                                  {ZALO_OA_FLOW.messageTime}
+                                  {zaloOa.messageTime}
                                 </div>
                               </div>
                             </div>
@@ -766,10 +776,10 @@ export default function PricingCreativeSection() {
 
                           <div className="mt-3 rounded-2xl bg-white/90 p-4 shadow-sm">
                             <div className="text-xs font-semibold text-[#0C1B14]">
-                              {ZALO_OA_FLOW.greeting},
+                              {zaloOa.greeting},
                             </div>
                             <p className="mt-1.5 text-xs leading-relaxed text-[#465950]">
-                              {ZALO_OA_FLOW.body}
+                              {zaloOa.body}
                             </p>
 
                             <div className="mt-3 rounded-xl bg-[#EAF5EF]/80 p-3">
@@ -795,7 +805,7 @@ export default function PricingCreativeSection() {
                                 onClick={() => setVoucherRevealed((prev) => !prev)}
                                 className="liquid-glass-btn-primary inline-flex min-h-[44px] w-full items-center justify-center rounded-full text-xs font-semibold text-white"
                               >
-                                {ZALO_OA_FLOW.ctaButton}
+                                {zaloOa.ctaButton}
                               </Button>
                             </div>
 
@@ -825,7 +835,7 @@ export default function PricingCreativeSection() {
                                         Mã ưu đãi 40.000đ
                                       </div>
                                       <div className="font-display text-sm font-semibold tracking-wide text-[#136F43] tabular-nums">
-                                        {ZALO_OA_FLOW.voucherCode}
+                                        {zaloOa.voucherCode}
                                       </div>
                                     </div>
                                     <Button

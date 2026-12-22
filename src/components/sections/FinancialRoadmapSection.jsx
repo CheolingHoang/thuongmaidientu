@@ -21,9 +21,9 @@ import { SlidingNumber } from '@animate-ui/react/primitives/texts/sliding-number
 import { useShouldReduceMotion } from '@animate-ui/react/utils/motion';
 import {
   BUDGET_ALLOCATION,
-  ESTIMATOR_ITEMS,
-  MONTHLY_FORECAST
+  ESTIMATOR_ITEMS
 } from '../../data/planData';
+import { useSiteContent } from '../../context/SiteContentContext';
 import {
   formatNumber,
   formatROAS,
@@ -344,6 +344,8 @@ function BudgetSimulatorGrid() {
 }
 
 export default function FinancialRoadmapSection() {
+  const content = useSiteContent();
+  const monthlyForecast = content.monthlyForecast;
   const [hoveredMonthIdx, setHoveredMonthIdx] = useState(null);
   const [hoveredSliceIdx, setHoveredSliceIdx] = useState(null);
 
@@ -365,11 +367,16 @@ export default function FinancialRoadmapSection() {
   const showRevBars = isRevInView || skipMotion;
   const showDonut = isBudgetInView || skipMotion;
 
-  const maxRev = 800;
+  const maxRev = Math.max(
+    800,
+    ...monthlyForecast.map((m) => Math.max(m.revenue || 0, m.marketing || 0, m.profit || 0))
+  );
   const chartBaseY = 230;
   const maxBarH = 166;
   const monthCenters = [112, 294, 476];
-  const gridTicks = [200, 400, 600, 800];
+  const tickStep = Math.round(maxRev / 4);
+  const gridTicks = [tickStep, tickStep * 2, tickStep * 3, maxRev];
+  const totalProfit = monthlyForecast.reduce((s, m) => s + (Number(m.profit) || 0), 0);
 
   const donutRadius = 66;
   const donutCircumference = 2 * Math.PI * donutRadius;
@@ -388,7 +395,10 @@ export default function FinancialRoadmapSection() {
     };
   });
 
-  const activeChartMonth = MONTHLY_FORECAST[hoveredMonthIdx ?? 2];
+  const activeChartMonth =
+    monthlyForecast[
+      Math.min(hoveredMonthIdx ?? Math.min(2, monthlyForecast.length - 1), monthlyForecast.length - 1)
+    ] || monthlyForecast[0];
   const activeDonutSlice =
     hoveredSliceIdx !== null ? donutSlices[hoveredSliceIdx] : null;
 
@@ -432,7 +442,7 @@ export default function FinancialRoadmapSection() {
 
         <Reveal y={20} className="mt-12">
         <LiquidGlassCard interactive={false} className="print-avoid-break p-6 sm:p-8">
-          <Tabs defaultValue="Tháng 1">
+          <Tabs defaultValue={monthlyForecast[0]?.month || 'Tháng 1'}>
             <div className="flex flex-col gap-4">
               <div>
                 <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#136F43]">
@@ -446,7 +456,7 @@ export default function FinancialRoadmapSection() {
               <div className="no-print">
                 <TabsHighlight className="inset-0 rounded-full bg-[#136F43] shadow-sm">
                   <TabsList className="flex w-full items-center gap-1 overflow-x-auto no-scrollbar rounded-full border border-white/75 bg-white/50 p-1 backdrop-blur-md lg:inline-flex lg:w-auto">
-                    {MONTHLY_FORECAST.map((m) => (
+                    {monthlyForecast.map((m) => (
                       <TabsHighlightItem key={m.month} value={m.month}>
                         <TabsTrigger
                           value={m.month}
@@ -469,7 +479,7 @@ export default function FinancialRoadmapSection() {
             </div>
 
             <TabsContents className="mt-6">
-              {MONTHLY_FORECAST.map((m) => (
+              {monthlyForecast.map((m) => (
                 <TabsContent key={m.month} value={m.month} className="px-1.5 py-1.5">
                   <div className="grid gap-6 lg:grid-cols-12">
                     <div className="lg:col-span-5">
@@ -597,7 +607,7 @@ export default function FinancialRoadmapSection() {
                   aria-label="Biểu đồ doanh thu, ngân sách marketing và lợi nhuận ròng theo 3 tháng"
                 >
                   <defs>
-                    {MONTHLY_FORECAST.map((m, idx) => {
+                    {monthlyForecast.map((m, idx) => {
                       const cx = monthCenters[idx];
                       const revH = Math.round((m.revenue / maxRev) * maxBarH);
                       const mktH = Math.max(
@@ -678,7 +688,7 @@ export default function FinancialRoadmapSection() {
                     strokeWidth="1"
                   />
 
-                  {MONTHLY_FORECAST.map((m, idx) => {
+                  {monthlyForecast.map((m, idx) => {
                     const cx = monthCenters[idx];
                     const revH = Math.round((m.revenue / maxRev) * maxBarH);
                     const mktH = Math.max(
@@ -863,7 +873,7 @@ export default function FinancialRoadmapSection() {
                   </span>
                 </div>
                 <span className="font-semibold text-[#0C1B14] tabular-nums">
-                  Tổng lãi ròng: 226 Tr VNĐ
+                  Tổng lãi ròng: {totalProfit} Tr VNĐ
                 </span>
               </div>
             </LiquidGlassCard>

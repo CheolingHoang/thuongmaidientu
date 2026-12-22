@@ -562,7 +562,7 @@ function countTaskDeliverables(task) {
 function computeSummaryFromPortalState(state) {
   const users = Array.isArray(state?.users) ? state.users : [];
   const tasks = Array.isArray(state?.tasks) ? state.tasks : [];
-  if (users.length === 0 || !tasks.some((t) => Boolean(t.claimedBy))) {
+  if (users.length === 0) {
     return null;
   }
 
