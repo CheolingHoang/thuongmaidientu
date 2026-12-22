@@ -299,7 +299,7 @@ export default function Navbar({ onOpenRoster, onPrint }) {
             className="liquid-glass-pill hidden min-h-[44px] items-center gap-2 rounded-full px-4 text-[13px] font-semibold text-[#0C1B14] transition-colors hover:text-[#136F43] sm:inline-flex lg:h-10 lg:min-h-0"
           >
             <Users className="h-4 w-4 text-[#136F43]" strokeWidth={1.5} />
-            <span>Nhóm thực hiện</span>
+            <span>Thành viên</span>
           </Button>
 
           <Button
@@ -393,7 +393,7 @@ export default function Navbar({ onOpenRoster, onPrint }) {
                 className="liquid-glass-pill mt-1 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-4 text-xs font-semibold text-[#0C1B14] sm:hidden"
               >
                 <Users className="h-4 w-4 text-[#136F43]" strokeWidth={1.5} />
-                <span>Danh sách nhóm thực hiện</span>
+                <span>Thành viên</span>
               </Button>
             </div>
           </motion.div>

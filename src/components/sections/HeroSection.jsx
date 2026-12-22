@@ -170,7 +170,7 @@ export default function HeroSection({ onOpenRoster }) {
                     className="liquid-glass-pill inline-flex h-12 items-center gap-2 rounded-full px-5 text-sm font-semibold text-[#0C1B14] transition-colors hover:text-[#136F43]"
                   >
                     <Users className="h-4 w-4 text-[#136F43]" strokeWidth={1.5} />
-                    <span>Danh sách nhóm</span>
+                    <span>Thành viên</span>
                   </Button>
                 </div>
               </Effects>
