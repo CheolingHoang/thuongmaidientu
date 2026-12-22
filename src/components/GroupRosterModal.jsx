@@ -20,7 +20,7 @@ import {
   useShouldReduceMotion,
   useTempoTransition
 } from '@animate-ui/react/utils/motion';
-import { formatNumber } from '../utils/formatters';
+import { formatDecimalVi } from '../utils/formatters';
 import { useSiteContent } from '../context/SiteContentContext';
 import {
   ACADEMIC_INFO,
@@ -342,7 +342,7 @@ export default function GroupRosterModal({ isOpen, onClose }) {
                         <span>Biểu đồ tỷ lệ đóng góp</span>
                       </div>
                       <span className="rounded-full bg-[#EAF5EF] px-2.5 py-1 text-[11px] font-semibold text-[#136F43] tabular-nums">
-                        Tổng: {formatNumber(totalTeamPoints)} điểm
+                        Tổng: {formatDecimalVi(totalTeamPoints, 1)} / {members.length * 10} điểm
                       </span>
                     </div>
 
@@ -374,7 +374,7 @@ export default function GroupRosterModal({ isOpen, onClose }) {
                               role="button"
                               tabIndex={0}
                               aria-pressed={selectedUid === slice.uid}
-                              aria-label={`${slice.name}: ${formatNumber(slice.totalPoints)} điểm, ${formatPercentVi(slice.percentage)}`}
+                              aria-label={`${slice.name}: ${formatDecimalVi(slice.totalPoints, 1)} / 10 điểm, ${formatPercentVi(slice.percentage)}`}
                               className="cursor-pointer focus:outline-none"
                               style={{
                                 opacity: isDimmed ? 0.42 : 1,
@@ -405,10 +405,10 @@ export default function GroupRosterModal({ isOpen, onClose }) {
                               {activeMember.name}
                             </span>
                             <span className="mt-0.5 font-display text-2xl font-semibold text-[#136F43] tabular-nums">
-                              {formatPercentVi(activeMember.percentage)}
+                              {formatDecimalVi(activeMember.totalPoints, 1)} / 10 đ
                             </span>
                             <span className="text-[11px] text-[#465950] tabular-nums">
-                              {formatNumber(activeMember.totalPoints)} / {formatNumber(totalTeamPoints)} điểm
+                              {formatPercentVi(activeMember.percentage)} &middot; {formatDecimalVi(totalTeamPoints, 1)}/{members.length * 10} đ
                             </span>
                           </>
                         )}
@@ -455,26 +455,26 @@ export default function GroupRosterModal({ isOpen, onClose }) {
                   <div className="rounded-2xl border border-[#136F43]/15 bg-[#F4FAF6] p-4 text-xs text-[#465950]">
                     <div className="flex items-center gap-2 font-semibold text-[#0C1B14]">
                       <TrendingUp className="h-4 w-4 text-[#136F43]" strokeWidth={1.6} />
-                      <span>Công thức quy đổi tỷ lệ đóng góp</span>
+                      <span>Thang điểm 10 / người &middot; Tổng {members.length * 10} điểm</span>
                     </div>
                     <p className="mt-1.5 leading-relaxed tabular-nums">
-                      % Đóng góp = (Tổng điểm cá nhân / Tổng điểm {members.length} thành viên) &times; 100
+                      Điểm cá nhân (tối đa 10 đ) = Nhận NV (1) + Hạng mục (4) + Duyệt bài (3) + Góp ý/Sửa (1) + Thưởng (1)
                     </p>
                     <div className="mt-2.5 flex flex-wrap gap-1.5 text-[11px] tabular-nums">
                       <span className="rounded-full border border-[#136F43]/15 bg-white px-2.5 py-1 text-[#0C1B14]">
-                        Nhận NV +{weights.taskClaimed}
+                        Nhận NV +{formatDecimalVi(weights.taskClaimed, 1)}
                       </span>
                       <span className="rounded-full border border-[#136F43]/15 bg-white px-2.5 py-1 text-[#0C1B14]">
-                        Hạng mục +{weights.submissionItem}
+                        Hạng mục +{formatDecimalVi(weights.submissionItem, 1)}
                       </span>
                       <span className="rounded-full border border-[#136F43]/15 bg-white px-2.5 py-1 text-[#0C1B14]">
-                        Duyệt bài +{weights.taskApproved}
+                        Duyệt bài +{formatDecimalVi(weights.taskApproved, 1)}
                       </span>
                       <span className="rounded-full border border-[#136F43]/15 bg-white px-2.5 py-1 text-[#0C1B14]">
-                        Góp ý +{weights.feedbackReply}
+                        Góp ý +{formatDecimalVi(weights.feedbackReply, 1)}
                       </span>
                       <span className="rounded-full border border-[#136F43]/15 bg-white px-2.5 py-1 text-[#0C1B14]">
-                        Sửa xong +{weights.revisionResolved}
+                        Sửa xong +{formatDecimalVi(weights.revisionResolved, 1)}
                       </span>
                     </div>
                   </div>
@@ -502,7 +502,7 @@ export default function GroupRosterModal({ isOpen, onClose }) {
                       const isExpanded = expandAll || expandedUid === member.uid;
                       const isSelected = selectedUid === member.uid;
                       const statusMeta = getTaskStatusMeta(member.taskStatus);
-                      const barScale = Math.min(1, Math.max(0.04, member.percentage / 25));
+                      const barScale = Math.min(1, Math.max(0.04, member.totalPoints / 10));
 
                       return (
                         <div
@@ -590,7 +590,7 @@ export default function GroupRosterModal({ isOpen, onClose }) {
                             <div className="flex shrink-0 items-center gap-2 pt-0.5">
                               <div className="text-right">
                                 <div className="text-sm font-semibold text-[#136F43] tabular-nums">
-                                  {formatNumber(member.totalPoints)} đ
+                                  {formatDecimalVi(member.totalPoints, 1)} / 10 đ
                                 </div>
                                 <div className="text-xs text-[#465950] tabular-nums">
                                   {formatPercentVi(member.percentage)}
@@ -642,16 +642,19 @@ export default function GroupRosterModal({ isOpen, onClose }) {
                                 <div className="flex items-center justify-between rounded-xl border border-black/[0.08] bg-white px-3 py-2">
                                   <span className="text-[#465950]">1. Nền tảng / Điều phối</span>
                                   <span className="font-semibold text-[#0C1B14] tabular-nums">
-                                    +{member.baseCredit} đ
+                                    +{formatDecimalVi(member.baseCredit, 1)} đ
                                   </span>
                                 </div>
                                 <div className="flex items-center justify-between rounded-xl border border-black/[0.08] bg-white px-3 py-2">
                                   <span className="text-[#465950]">2. Tiến độ &amp; Duyệt bài</span>
                                   <span className="font-semibold text-[#0C1B14] tabular-nums">
                                     +
-                                    {member.taskClaimPoints +
-                                      member.submissionPoints +
-                                      member.approvalPoints}{' '}
+                                    {formatDecimalVi(
+                                      member.taskClaimPoints +
+                                        member.submissionPoints +
+                                        member.approvalPoints,
+                                      1
+                                    )}{' '}
                                     đ
                                   </span>
                                 </div>
@@ -661,7 +664,7 @@ export default function GroupRosterModal({ isOpen, onClose }) {
                                     {member.resolvedRevisionCount})
                                   </span>
                                   <span className="font-semibold text-[#0C1B14] tabular-nums">
-                                    +{member.feedbackPoints + member.revisionPoints} đ
+                                    +{formatDecimalVi(member.feedbackPoints + member.revisionPoints, 1)} đ
                                   </span>
                                 </div>
                                 <div className="flex items-center justify-between rounded-xl border border-black/[0.08] bg-white px-3 py-2">
@@ -670,7 +673,7 @@ export default function GroupRosterModal({ isOpen, onClose }) {
                                     <span>4. Điểm thưởng đánh giá</span>
                                   </span>
                                   <span className="font-semibold text-[#136F43] tabular-nums">
-                                    +{member.bonusPoints} đ
+                                    +{formatDecimalVi(member.bonusPoints, 1)} đ
                                   </span>
                                 </div>
                               </div>
@@ -681,7 +684,7 @@ export default function GroupRosterModal({ isOpen, onClose }) {
                                   <span>Tổng điểm quy đổi</span>
                                 </span>
                                 <span className="tabular-nums">
-                                  {formatNumber(member.totalPoints)} điểm (
+                                  {formatDecimalVi(member.totalPoints, 1)} / 10 điểm (
                                   {formatPercentVi(member.percentage)})
                                 </span>
                               </div>

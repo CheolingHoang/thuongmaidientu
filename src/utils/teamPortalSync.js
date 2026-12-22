@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-const LOCAL_PORTAL_STORAGE_KEY = 'nutifood_growplus_portal_demo_v2';
+const LOCAL_PORTAL_STORAGE_KEY = 'nutifood_growplus_portal_demo_v3';
 
 export const ACADEMIC_INFO = {
   school: 'Trường Cao đẳng Bách Khoa Sài Gòn (BKC)',
@@ -24,11 +24,11 @@ export const CONTRIBUTION_PALETTE = [
 ];
 
 export const DEFAULT_WEIGHTS = {
-  taskClaimed: 5,
+  taskClaimed: 1,
   submissionItem: 4,
-  taskApproved: 15,
-  feedbackReply: 2,
-  revisionResolved: 4
+  taskApproved: 3,
+  feedbackReply: 0.5,
+  revisionResolved: 0.5
 };
 
 const ROLE_LABELS_BY_UID = {
@@ -68,16 +68,16 @@ export const FALLBACK_MEMBERS = [
     ],
     completedDeliverables: 3,
     totalDeliverables: 3,
-    baseCredit: 20,
-    taskClaimPoints: 0,
-    submissionPoints: 0,
-    approvalPoints: 0,
-    feedbackReplyCount: 9,
-    feedbackPoints: 18,
+    baseCredit: 4,
+    taskClaimPoints: 1,
+    submissionPoints: 2,
+    approvalPoints: 1,
+    feedbackReplyCount: 2,
+    feedbackPoints: 1,
     resolvedRevisionCount: 0,
     revisionPoints: 0,
-    bonusPoints: 10,
-    totalPoints: 48
+    bonusPoints: 1,
+    totalPoints: 10
   },
   {
     uid: 'user-member-01',
@@ -104,15 +104,15 @@ export const FALLBACK_MEMBERS = [
     completedDeliverables: 4,
     totalDeliverables: 4,
     baseCredit: 0,
-    taskClaimPoints: 5,
-    submissionPoints: 16,
-    approvalPoints: 15,
+    taskClaimPoints: 1,
+    submissionPoints: 4,
+    approvalPoints: 3,
     feedbackReplyCount: 2,
-    feedbackPoints: 4,
+    feedbackPoints: 1,
     resolvedRevisionCount: 0,
     revisionPoints: 0,
-    bonusPoints: 0,
-    totalPoints: 40
+    bonusPoints: 1,
+    totalPoints: 10
   },
   {
     uid: 'user-member-02',
@@ -138,15 +138,15 @@ export const FALLBACK_MEMBERS = [
     completedDeliverables: 3,
     totalDeliverables: 3,
     baseCredit: 0,
-    taskClaimPoints: 5,
-    submissionPoints: 12,
-    approvalPoints: 15,
+    taskClaimPoints: 1,
+    submissionPoints: 4,
+    approvalPoints: 3,
     feedbackReplyCount: 2,
-    feedbackPoints: 4,
+    feedbackPoints: 1,
     resolvedRevisionCount: 0,
     revisionPoints: 0,
-    bonusPoints: 0,
-    totalPoints: 36
+    bonusPoints: 1,
+    totalPoints: 10
   },
   {
     uid: 'user-member-03',
@@ -173,15 +173,15 @@ export const FALLBACK_MEMBERS = [
     completedDeliverables: 4,
     totalDeliverables: 4,
     baseCredit: 0,
-    taskClaimPoints: 5,
-    submissionPoints: 16,
-    approvalPoints: 15,
-    feedbackReplyCount: 3,
-    feedbackPoints: 6,
+    taskClaimPoints: 1,
+    submissionPoints: 4,
+    approvalPoints: 3,
+    feedbackReplyCount: 2,
+    feedbackPoints: 1,
     resolvedRevisionCount: 0,
     revisionPoints: 0,
-    bonusPoints: 0,
-    totalPoints: 42
+    bonusPoints: 1,
+    totalPoints: 10
   },
   {
     uid: 'user-member-04',
@@ -207,15 +207,15 @@ export const FALLBACK_MEMBERS = [
     completedDeliverables: 3,
     totalDeliverables: 3,
     baseCredit: 0,
-    taskClaimPoints: 5,
-    submissionPoints: 12,
-    approvalPoints: 15,
+    taskClaimPoints: 1,
+    submissionPoints: 4,
+    approvalPoints: 3,
     feedbackReplyCount: 2,
-    feedbackPoints: 4,
+    feedbackPoints: 1,
     resolvedRevisionCount: 0,
     revisionPoints: 0,
-    bonusPoints: 0,
-    totalPoints: 36
+    bonusPoints: 1,
+    totalPoints: 10
   },
   {
     uid: 'user-member-05',
@@ -241,15 +241,15 @@ export const FALLBACK_MEMBERS = [
     completedDeliverables: 3,
     totalDeliverables: 3,
     baseCredit: 0,
-    taskClaimPoints: 5,
-    submissionPoints: 12,
-    approvalPoints: 15,
-    feedbackReplyCount: 1,
-    feedbackPoints: 2,
+    taskClaimPoints: 1,
+    submissionPoints: 4,
+    approvalPoints: 3,
+    feedbackReplyCount: 2,
+    feedbackPoints: 1,
     resolvedRevisionCount: 0,
     revisionPoints: 0,
-    bonusPoints: 0,
-    totalPoints: 34
+    bonusPoints: 1,
+    totalPoints: 10
   },
   {
     uid: 'user-member-06',
@@ -275,15 +275,15 @@ export const FALLBACK_MEMBERS = [
     completedDeliverables: 3,
     totalDeliverables: 3,
     baseCredit: 0,
-    taskClaimPoints: 5,
-    submissionPoints: 12,
-    approvalPoints: 15,
+    taskClaimPoints: 1,
+    submissionPoints: 4,
+    approvalPoints: 3,
     feedbackReplyCount: 2,
-    feedbackPoints: 4,
+    feedbackPoints: 1,
     resolvedRevisionCount: 0,
     revisionPoints: 0,
-    bonusPoints: 0,
-    totalPoints: 36
+    bonusPoints: 1,
+    totalPoints: 10
   },
   {
     uid: 'user-member-07',
@@ -309,15 +309,15 @@ export const FALLBACK_MEMBERS = [
     completedDeliverables: 3,
     totalDeliverables: 3,
     baseCredit: 0,
-    taskClaimPoints: 5,
-    submissionPoints: 12,
-    approvalPoints: 15,
+    taskClaimPoints: 1,
+    submissionPoints: 4,
+    approvalPoints: 3,
     feedbackReplyCount: 2,
-    feedbackPoints: 4,
+    feedbackPoints: 1,
     resolvedRevisionCount: 0,
     revisionPoints: 0,
-    bonusPoints: 0,
-    totalPoints: 36
+    bonusPoints: 1,
+    totalPoints: 10
   },
   {
     uid: 'user-member-08',
@@ -344,15 +344,15 @@ export const FALLBACK_MEMBERS = [
     completedDeliverables: 4,
     totalDeliverables: 4,
     baseCredit: 0,
-    taskClaimPoints: 5,
-    submissionPoints: 16,
-    approvalPoints: 15,
-    feedbackReplyCount: 3,
-    feedbackPoints: 6,
+    taskClaimPoints: 1,
+    submissionPoints: 4,
+    approvalPoints: 3,
+    feedbackReplyCount: 2,
+    feedbackPoints: 1,
     resolvedRevisionCount: 0,
     revisionPoints: 0,
-    bonusPoints: 0,
-    totalPoints: 42
+    bonusPoints: 1,
+    totalPoints: 10
   },
   {
     uid: 'user-member-09',
@@ -378,15 +378,15 @@ export const FALLBACK_MEMBERS = [
     completedDeliverables: 3,
     totalDeliverables: 3,
     baseCredit: 0,
-    taskClaimPoints: 5,
-    submissionPoints: 12,
-    approvalPoints: 15,
+    taskClaimPoints: 1,
+    submissionPoints: 4,
+    approvalPoints: 3,
     feedbackReplyCount: 2,
-    feedbackPoints: 4,
+    feedbackPoints: 1,
     resolvedRevisionCount: 0,
     revisionPoints: 0,
-    bonusPoints: 0,
-    totalPoints: 36
+    bonusPoints: 1,
+    totalPoints: 10
   }
 ];
 
@@ -572,20 +572,25 @@ function computeSummaryFromPortalState(state) {
   };
   const allFeedbacks = Object.values(state?.feedbacksByTask || {}).flat();
 
+  const round1 = (value) => Math.round(value * 10) / 10;
+
   const rawMembers = users.map((user) => {
     const assignedTask =
       tasks.find((t) => t.claimedBy === user.uid || t.id === user.claimedTaskId) || null;
-    const baseCredit = Math.max(0, Number(user.basePoints) || 0);
+    const baseCredit = Math.max(0, round1(Number(user.basePoints) || 0));
     const taskClaimPoints = assignedTask ? weights.taskClaimed : 0;
     const deliverables = countTaskDeliverables(assignedTask);
-    const submissionPoints = deliverables.completed * weights.submissionItem;
+    const submissionPoints =
+      deliverables.total > 0
+        ? round1((deliverables.completed / deliverables.total) * weights.submissionItem)
+        : 0;
 
     let approvalPoints = 0;
     if (assignedTask) {
       if (assignedTask.status === 'approved') {
         approvalPoints = weights.taskApproved;
       } else if (assignedTask.status === 'submitted') {
-        approvalPoints = Math.round(weights.taskApproved * 0.4);
+        approvalPoints = round1(weights.taskApproved * 0.5);
       }
     }
 
@@ -593,7 +598,7 @@ function computeSummaryFromPortalState(state) {
       (fb) => fb.authorId === user.uid && String(fb.message || '').trim().length >= 5
     );
     const feedbackReplyCount = Math.min(meaningfulReplies.length, 10);
-    const feedbackPoints = feedbackReplyCount * weights.feedbackReply;
+    const rawFeedbackPoints = feedbackReplyCount * weights.feedbackReply;
 
     const resolvedRevisions = allFeedbacks.filter((fb) => {
       if (!fb.isRevisionRequest || !fb.resolved) return false;
@@ -601,17 +606,27 @@ function computeSummaryFromPortalState(state) {
       return Boolean(assignedTask && fb.taskId === assignedTask.id && user.role === 'member');
     });
     const resolvedRevisionCount = resolvedRevisions.length;
-    const revisionPoints = resolvedRevisionCount * weights.revisionResolved;
-    const bonusPoints = Math.min(20, Math.max(0, Number(user.bonusPoints) || 0));
+    const rawRevisionPoints = resolvedRevisionCount * weights.revisionResolved;
+    const interactionCap = 1;
+    const feedbackPoints = Math.min(interactionCap, round1(rawFeedbackPoints));
+    const revisionPoints = Math.min(
+      Math.max(0, round1(interactionCap - feedbackPoints)),
+      round1(rawRevisionPoints)
+    );
+    const bonusPoints = Math.min(1, Math.max(0, round1(Number(user.bonusPoints) || 0)));
 
-    const totalPoints =
-      baseCredit +
-      taskClaimPoints +
-      submissionPoints +
-      approvalPoints +
-      feedbackPoints +
-      revisionPoints +
-      bonusPoints;
+    const totalPoints = Math.min(
+      10,
+      round1(
+        baseCredit +
+          taskClaimPoints +
+          submissionPoints +
+          approvalPoints +
+          feedbackPoints +
+          revisionPoints +
+          bonusPoints
+      )
+    );
 
     return {
       uid: user.uid,

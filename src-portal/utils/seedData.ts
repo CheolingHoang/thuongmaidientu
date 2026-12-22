@@ -13,11 +13,11 @@ export const DEFAULT_TEAM_PASSWORD = 'GrowPlus@2026';
 
 export const DEFAULT_SCORING_SETTINGS: ScoringSettings = {
   weights: {
-    taskClaimed: 5,
+    taskClaimed: 1,
     submissionItem: 4,
-    taskApproved: 15,
-    feedbackReply: 2,
-    revisionResolved: 4
+    taskApproved: 3,
+    feedbackReply: 0.5,
+    revisionResolved: 0.5
   }
 };
 
@@ -30,7 +30,7 @@ export const PRESET_TEAM_ACCOUNTS: PresetAccountCredential[] = [
     mssv: '23000063',
     phone: '',
     role: 'admin',
-    basePoints: 20,
+    basePoints: 4,
     note: 'Nhóm trưởng · Đã hoàn thành trang web báo cáo chính & điều phối 9 nhiệm vụ'
   },
   {

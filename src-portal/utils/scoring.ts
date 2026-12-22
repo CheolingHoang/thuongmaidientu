@@ -74,18 +74,23 @@ export function calculateTeamContributions(
       tasks.find((task) => task.claimedBy === user.uid || task.id === user.claimedTaskId) ||
       null;
 
-    const baseCredit = Math.max(0, Number(user.basePoints) || 0);
+    const round1 = (value: number) => Math.round(value * 10) / 10;
+
+    const baseCredit = Math.max(0, round1(Number(user.basePoints) || 0));
     const taskClaimPoints = assignedTask ? weights.taskClaimed : 0;
 
     const deliverables = countTaskDeliverables(assignedTask);
-    const submissionPoints = deliverables.completed * weights.submissionItem;
+    const submissionPoints =
+      deliverables.total > 0
+        ? round1((deliverables.completed / deliverables.total) * weights.submissionItem)
+        : 0;
 
     let approvalPoints = 0;
     if (assignedTask) {
       if (assignedTask.status === 'approved') {
         approvalPoints = weights.taskApproved;
       } else if (assignedTask.status === 'submitted') {
-        approvalPoints = Math.round(weights.taskApproved * 0.4);
+        approvalPoints = round1(weights.taskApproved * 0.5);
       }
     }
 
@@ -93,7 +98,7 @@ export function calculateTeamContributions(
       (fb) => fb.authorId === user.uid && fb.message.trim().length >= 5
     );
     const feedbackReplyCount = Math.min(meaningfulReplies.length, 10);
-    const feedbackPoints = feedbackReplyCount * weights.feedbackReply;
+    const rawFeedbackPoints = feedbackReplyCount * weights.feedbackReply;
 
     const resolvedRevisions = allFeedbacks.filter((fb) => {
       if (!fb.isRevisionRequest || !fb.resolved) return false;
@@ -101,18 +106,28 @@ export function calculateTeamContributions(
       return Boolean(assignedTask && fb.taskId === assignedTask.id && user.role === 'member');
     });
     const resolvedRevisionCount = resolvedRevisions.length;
-    const revisionPoints = resolvedRevisionCount * weights.revisionResolved;
+    const rawRevisionPoints = resolvedRevisionCount * weights.revisionResolved;
+    const interactionCap = 1;
+    const feedbackPoints = Math.min(interactionCap, round1(rawFeedbackPoints));
+    const revisionPoints = Math.min(
+      Math.max(0, round1(interactionCap - feedbackPoints)),
+      round1(rawRevisionPoints)
+    );
 
-    const bonusPoints = Math.min(20, Math.max(0, Number(user.bonusPoints) || 0));
+    const bonusPoints = Math.min(1, Math.max(0, round1(Number(user.bonusPoints) || 0)));
 
-    const totalPoints =
-      baseCredit +
-      taskClaimPoints +
-      submissionPoints +
-      approvalPoints +
-      feedbackPoints +
-      revisionPoints +
-      bonusPoints;
+    const totalPoints = Math.min(
+      10,
+      round1(
+        baseCredit +
+          taskClaimPoints +
+          submissionPoints +
+          approvalPoints +
+          feedbackPoints +
+          revisionPoints +
+          bonusPoints
+      )
+    );
 
     return {
       uid: user.uid,
