@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react';
-import { Menu, Printer, Users, X } from 'lucide-react';
+import { Menu, Presentation, Printer, Users, X } from 'lucide-react';
 import { Button } from '@animate-ui/react/primitives/buttons/button';
 import { Highlight, HighlightItem } from '@animate-ui/react/primitives/effects/highlight';
 import {
@@ -20,7 +20,7 @@ const NAV_LINKS = [
   { id: 'section-06', href: '#section-06', label: 'Kết luận', sectionKey: 'conclusionRisk' }
 ];
 
-export default function Navbar({ onOpenRoster, onPrint }) {
+export default function Navbar({ onOpenRoster, onPrint, onSwitchToSlides }) {
   const content = useSiteContent();
   const visibleNavLinks = NAV_LINKS.filter(
     (item) => !item.sectionKey || content.visibleSections[item.sectionKey]
@@ -248,9 +248,9 @@ export default function Navbar({ onOpenRoster, onPrint }) {
           />
           <span
             aria-hidden="true"
-            className="hidden h-5 w-px bg-black/10 sm:inline-block"
+            className="hidden h-5 w-px bg-black/10 xl:inline-block"
           />
-          <span className="hidden text-[11px] font-semibold tracking-tight text-[#465950] sm:inline-block">
+          <span className="hidden text-[11px] font-semibold tracking-tight text-[#465950] xl:inline-block">
             {content.brandLabel}
           </span>
         </a>
@@ -292,7 +292,19 @@ export default function Navbar({ onOpenRoster, onPrint }) {
           </Highlight>
         </div>
 
-        <div className="flex shrink-0 items-center gap-2.5">
+        <div className="flex shrink-0 items-center gap-2">
+          {onSwitchToSlides && (
+            <Button
+              type="button"
+              onClick={onSwitchToSlides}
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#136F43]/25 bg-[#EAF5EF]/95 px-3.5 text-[13px] font-semibold text-[#136F43] shadow-sm transition-colors hover:border-[#136F43] hover:bg-[#136F43] hover:text-white sm:px-4 lg:h-10 lg:min-h-0"
+            >
+              <Presentation className="h-4 w-4" strokeWidth={1.6} />
+              <span className="sm:hidden">Slide</span>
+              <span className="hidden sm:inline">Trình chiếu</span>
+            </Button>
+          )}
+
           <Button
             type="button"
             onClick={onOpenRoster}
@@ -384,6 +396,19 @@ export default function Navbar({ onOpenRoster, onPrint }) {
                   </a>
                 );
               })}
+              {onSwitchToSlides && (
+                <Button
+                  type="button"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    onSwitchToSlides();
+                  }}
+                  className="mt-1 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-[#136F43]/30 bg-[#EAF5EF] px-4 text-xs font-semibold text-[#136F43] transition-colors hover:bg-[#136F43] hover:text-white"
+                >
+                  <Presentation className="h-4 w-4" strokeWidth={1.6} />
+                  <span>Chế độ Trình chiếu (Slide / PPT)</span>
+                </Button>
+              )}
               <Button
                 type="button"
                 onClick={() => {
