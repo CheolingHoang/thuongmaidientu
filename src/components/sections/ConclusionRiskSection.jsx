@@ -148,7 +148,7 @@ export default function ConclusionRiskSection({ onOpenRoster, onPrint }) {
         </StaggerGroup>
 
         <Reveal y={20} className="mt-8">
-        <div className="grid items-stretch gap-6 lg:grid-cols-12">
+        <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <LiquidGlassCard interactive={false} className="print-avoid-break h-full p-6 sm:p-8">
               <div className="flex h-full flex-col justify-between">

@@ -76,11 +76,18 @@ const SWOT_BADGE_STYLES = {
   }
 };
 
+const COMPETITOR_THUMBS = [
+  'competitor-growplus.webp',
+  'competitor-pediasure.webp',
+  'competitor-dielac.webp'
+];
+
 export default function PillarsMarketSection() {
   const content = useSiteContent();
   const persona = { ...TARGET_PERSONA, ...content.persona };
   const [swotFilter, setSwotFilter] = useState('ALL');
   const reduce = useShouldReduceMotion();
+  const baseImg = `${import.meta.env.BASE_URL}images/`;
 
   const leadPillar = BRAND_PILLARS[0];
   const secondaryPillars = [
@@ -255,7 +262,7 @@ export default function PillarsMarketSection() {
 
         {/* Chân dung khách hàng chi tiết (Phần 3 – Thanh Trúc) */}
         <Reveal y={20} className="mt-10">
-          <LiquidGlassCard interactive={false} className="print-avoid-break p-6 sm:p-8">
+          <LiquidGlassCard interactive={false} className="print-avoid-break p-5 sm:p-8">
             <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
               <div>
                 <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#136F43]">
@@ -347,18 +354,37 @@ export default function PillarsMarketSection() {
 
         {/* Bảng 5 yếu tố quyết định mua + 5 tập đoàn lớn */}
         <Reveal y={20} className="mt-8">
-          <div className="grid items-stretch gap-6 lg:grid-cols-12">
-            <div className="lg:col-span-7">
+          <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
+            <div className="min-w-0 lg:col-span-7">
               <LiquidGlassCard interactive={false} className="print-avoid-break h-full overflow-hidden p-0">
-                <div className="px-6 py-5 sm:px-8">
+                <div className="px-5 py-5 sm:px-8">
                   <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#136F43]">
                     Hành vi ra quyết định trên sàn
                   </div>
                   <h3 className="mt-1 font-display text-lg font-semibold tracking-tight text-[#0C1B14]">
                     5 yếu tố ảnh hưởng quyết định mua sữa online
                   </h3>
+                  <div className="mt-1.5 text-[11px] font-semibold text-[#136F43] md:hidden">
+                    Dạng thẻ tối ưu di động
+                  </div>
                 </div>
-                <div className="overflow-x-auto" style={{ borderTop: '1px solid var(--hairline)' }}>
+                <div className="space-y-2.5 px-4 pb-5 pt-3 md:hidden" style={{ borderTop: '1px solid var(--hairline)' }}>
+                  {PURCHASE_FACTORS.map((row, idx) => (
+                    <div key={row.factor} className="rounded-xl border border-black/[0.06] bg-white/80 p-3.5 text-xs">
+                      <div className="flex items-start justify-between gap-2">
+                        <div>
+                          <div className="font-semibold text-[#0C1B14]">0{idx + 1}. {row.factor}</div>
+                          <div className="mt-0.5 text-[11px] text-[#465950]">{row.role}</div>
+                        </div>
+                        <span className={`inline-block shrink-0 whitespace-nowrap rounded-full border px-2 py-0.5 text-[10px] font-semibold ${IMPACT_BADGES[row.impact] || ''}`}>
+                          {row.impact}
+                        </span>
+                      </div>
+                      <p className="mt-2 leading-relaxed text-[#465950]">{row.criteria}</p>
+                    </div>
+                  ))}
+                </div>
+                <div className="hidden overflow-x-auto md:block" style={{ borderTop: '1px solid var(--hairline)' }}>
                   <table className="w-full min-w-[540px] text-left text-xs">
                     <thead>
                       <tr
@@ -401,7 +427,7 @@ export default function PillarsMarketSection() {
               </LiquidGlassCard>
             </div>
 
-            <div className="lg:col-span-5">
+            <div className="min-w-0 lg:col-span-5">
               <LiquidGlassCard interactive={false} className="print-avoid-break h-full p-6 sm:p-7">
                 <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#136F43]">
                   Bối cảnh ngành sữa VN
@@ -423,9 +449,9 @@ export default function PillarsMarketSection() {
                         {item.isHero && (
                           <span className="h-2 w-2 shrink-0 rounded-full bg-[#C8102E]" />
                         )}
-                        <span>{item.group}</span>
+                        <span className="break-words">{item.group}</span>
                       </div>
-                      <div className="mt-1 text-[11px] text-[#465950]">
+                      <div className="mt-1 break-words text-[11px] leading-relaxed text-[#465950]">
                         {item.positioning} &middot; {item.edge}
                       </div>
                     </div>
@@ -449,12 +475,63 @@ export default function PillarsMarketSection() {
                 </h3>
               </div>
               <span className="text-[11px] font-semibold text-[#136F43] md:hidden">
-                Vuốt ngang xem đủ 6 cột &rarr;
+                Dạng thẻ tối ưu di động
               </span>
             </div>
 
             <div
-              className="overflow-x-auto"
+              className="space-y-3 p-4 md:hidden"
+              style={{ borderTop: '1px solid var(--hairline)' }}
+            >
+              {COMPETITORS.map((item, idx) => (
+                <div
+                  key={item.brand}
+                  className={`rounded-2xl border p-4 ${
+                    item.isHero
+                      ? 'border-[#136F43]/30 bg-[#EAF5EF]/65'
+                      : 'border-black/[0.07] bg-white/80'
+                  }`}
+                >
+                  <div className="flex items-start gap-3">
+                    <img
+                      src={`${baseImg}${COMPETITOR_THUMBS[idx] || COMPETITOR_THUMBS[0]}`}
+                      alt={item.brand}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-14 w-14 shrink-0 rounded-xl border border-black/[0.06] bg-white object-contain p-1 shadow-sm"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-1.5 text-sm font-semibold leading-snug text-[#0C1B14]">
+                        {item.isHero && (
+                          <span className="h-2 w-2 shrink-0 rounded-full bg-[#C8102E]" />
+                        )}
+                        <span className="break-words">{item.brand}</span>
+                      </div>
+                      <div className="mt-0.5 text-[11px] leading-snug text-[#465950]">
+                        {item.origin}
+                      </div>
+                      <span className="mt-2 inline-block rounded-lg border border-[#136F43]/15 bg-white px-2.5 py-1 text-[11px] font-semibold leading-snug text-[#136F43] shadow-sm tabular-nums">
+                        {item.priceRef}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="mt-3 space-y-1.5 border-t border-black/[0.06] pt-2.5 text-xs leading-relaxed text-[#465950]">
+                    <div>
+                      <strong className="text-[#0C1B14]">USP:</strong> {item.usp}
+                    </div>
+                    <div>
+                      <strong className="text-[#0C1B14]">Bao bì:</strong> {item.packaging}
+                    </div>
+                    <div>
+                      <strong className="text-[#0C1B14]">Kênh bán:</strong> {item.channels}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div
+              className="hidden overflow-x-auto md:block"
               style={{ borderTop: '1px solid var(--hairline)' }}
             >
               <table className="w-full min-w-[840px] text-left text-sm">
@@ -472,18 +549,27 @@ export default function PillarsMarketSection() {
                   </tr>
                 </thead>
                 <tbody>
-                  {COMPETITORS.map((item) => (
+                  {COMPETITORS.map((item, idx) => (
                     <tr
                       key={item.brand}
                       className={item.isHero ? 'bg-[#EAF5EF]/65' : 'bg-white/20'}
                       style={{ borderBottom: '1px solid var(--hairline)' }}
                     >
                       <td className="px-6 py-4 align-top sm:px-8">
-                        <div className="flex items-center gap-2 font-semibold text-[#0C1B14]">
-                          {item.isHero && (
-                            <span className="h-2 w-2 shrink-0 rounded-full bg-[#C8102E]" />
-                          )}
-                          <span>{item.brand}</span>
+                        <div className="flex items-center gap-3 font-semibold text-[#0C1B14]">
+                          <img
+                            src={`${baseImg}${COMPETITOR_THUMBS[idx] || COMPETITOR_THUMBS[0]}`}
+                            alt={item.brand}
+                            loading="lazy"
+                            decoding="async"
+                            className="h-11 w-11 shrink-0 rounded-xl border border-black/[0.06] bg-white object-contain p-1 shadow-sm"
+                          />
+                          <div className="flex items-center gap-2">
+                            {item.isHero && (
+                              <span className="h-2 w-2 shrink-0 rounded-full bg-[#C8102E]" />
+                            )}
+                            <span>{item.brand}</span>
+                          </div>
                         </div>
                       </td>
                       <td className="px-4 py-4 align-top text-xs leading-relaxed text-[#465950]">

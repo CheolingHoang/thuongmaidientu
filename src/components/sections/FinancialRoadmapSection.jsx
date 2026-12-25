@@ -542,7 +542,7 @@ export default function FinancialRoadmapSection() {
         </Reveal>
 
         <Reveal y={20} className="mt-8">
-        <div className="grid items-stretch gap-6 lg:grid-cols-12">
+        <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <LiquidGlassCard interactive={false} className="print-avoid-break h-full p-6 sm:p-8">
               <div className="flex flex-wrap items-start justify-between gap-3">
@@ -1014,7 +1014,12 @@ export default function FinancialRoadmapSection() {
                   Chi tiết doanh thu, giá vốn, chi phí vận hành &amp; lợi nhuận ròng
                 </h3>
               </div>
-              <span className="text-xs text-[#465950]">Đơn vị: VNĐ (TB 379.000đ/lon)</span>
+              <div className="flex flex-col items-start gap-1 sm:items-end">
+                <span className="text-xs text-[#465950]">Đơn vị: VNĐ (TB 379.000đ/lon)</span>
+                <span className="text-[11px] font-semibold text-[#136F43] md:hidden">
+                  Vuốt ngang xem đủ 6 cột &rarr;
+                </span>
+              </div>
             </div>
             <div className="overflow-x-auto" style={{ borderTop: '1px solid var(--hairline)' }}>
               <table className="w-full min-w-[700px] text-left text-xs tabular-nums">

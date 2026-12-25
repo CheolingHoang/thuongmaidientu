@@ -1,7 +1,7 @@
 {
   "rewrites": [
     {
-      "source": "/((?!api/|assets/|images/|favicon\\.svg).*)",
+      "source": "/((?!api/|assets/|images/|videos/|favicon\\.svg).*)",
       "has": [
         {
           "type": "host",
@@ -11,7 +11,7 @@
       "destination": "/portal.html"
     },
     {
-      "source": "/((?!api/|assets/|images/|favicon\\.svg).*)",
+      "source": "/((?!api/|assets/|images/|videos/|favicon\\.svg).*)",
       "has": [
         {
           "type": "host",
@@ -49,6 +49,15 @@
     },
     {
       "source": "/images/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/videos/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

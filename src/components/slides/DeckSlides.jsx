@@ -63,6 +63,12 @@ const HERO_FARM = `${BASE_IMG}hero-nutifood-farm.webp`;
 const PRODUCT_SHOWCASE = `${BASE_IMG}product-studio-showcase.webp`;
 const LIVESTREAM_IMG = `${BASE_IMG}bento-livestream.webp`;
 
+const COMPETITOR_SLIDE_THUMBS = [
+  `${BASE_IMG}competitor-growplus.webp`,
+  `${BASE_IMG}competitor-pediasure.webp`,
+  `${BASE_IMG}competitor-dielac.webp`
+];
+
 const CHANNEL_ICONS = [ShoppingBag, Tv, Layers];
 const CHANNEL_COLORS = ['#136F43', '#1E8C56', '#7EC2A2'];
 const SEGMENT_COLORS = ['#C8102E', '#136F43', '#0F294A', '#0F766E', '#B45309'];
@@ -679,14 +685,14 @@ export function buildDeckSlides(content) {
         >
           <div className="grid h-full grid-cols-12 gap-5">
             <SlideBlock index={0} className="col-span-5 flex flex-col gap-4">
-              <div className="relative h-[196px] overflow-hidden rounded-2xl border border-black/[0.06] shadow-sm">
+              <div className="relative h-[196px] overflow-hidden rounded-2xl border border-black/[0.06] bg-white shadow-sm">
                 <img
                   src={productSrc}
                   alt="Sữa bột Nutifood GrowPLUS+ Đỏ"
-                  className="h-full w-full object-cover object-center"
+                  className="h-full w-full object-contain object-center p-1.5 pb-12"
                   draggable={false}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0C1B14]/75 via-[#0C1B14]/15 to-transparent" />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#0C1B14]/88 via-[#0C1B14]/65 to-transparent" />
                 <div className="absolute bottom-3 left-4 right-4 flex items-end justify-between text-white">
                   <div>
                     <div className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#FFCD00]">
@@ -1071,8 +1077,8 @@ export function buildDeckSlides(content) {
       render: ({ slideIndex, totalSlides }) => {
         const priceBars = [
           { name: 'GrowPLUS+ Đỏ', price: 375000, pct: 45, isHero: true },
-          { name: 'Dielac Grow Plus 2+*', price: 714200, pct: 86, isHero: false },
-          { name: 'PediaSure (Úc)', price: 825000, pct: 100, isHero: false }
+          { name: 'PediaSure (Úc)', price: 825000, pct: 100, isHero: false },
+          { name: 'Dielac Grow Plus 2+*', price: 714200, pct: 86, isHero: false }
         ];
         return (
           <SlideShell
@@ -1095,14 +1101,22 @@ export function buildDeckSlides(content) {
                         : 'border-black/[0.06] bg-white'
                     }`}
                   >
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="flex items-center gap-2">
-                        {comp.isHero && (
-                          <span className="h-2.5 w-2.5 rounded-full bg-[#C8102E]" />
-                        )}
-                        <h3 className="font-display text-[15px] font-semibold text-[#0C1B14]">
-                          {comp.brand}
-                        </h3>
+                    <div className="flex items-start justify-between gap-2.5">
+                      <div className="flex min-w-0 items-center gap-2.5">
+                        <img
+                          src={COMPETITOR_SLIDE_THUMBS[idx] || COMPETITOR_SLIDE_THUMBS[0]}
+                          alt={comp.brand}
+                          className="h-12 w-12 shrink-0 rounded-xl border border-black/[0.07] bg-white object-contain p-1 shadow-sm"
+                          draggable={false}
+                        />
+                        <div className="flex min-w-0 items-center gap-1.5">
+                          {comp.isHero && (
+                            <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#C8102E]" />
+                          )}
+                          <h3 className="font-display text-[14.5px] font-semibold leading-tight text-[#0C1B14]">
+                            {comp.brand}
+                          </h3>
+                        </div>
                       </div>
                       <span
                         className={`shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-semibold tabular-nums ${
@@ -1161,10 +1175,10 @@ export function buildDeckSlides(content) {
                         {quad.items.slice(0, 3).map((line) => (
                           <li
                             key={line}
-                            className="flex items-start gap-2 text-[11.5px] leading-snug text-[#0C1B14]"
+                            className="flex items-start gap-2 text-[11px] leading-snug text-[#0C1B14]"
                           >
                             <span className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${st.dot}`} />
-                            <span className="line-clamp-3">{line}</span>
+                            <span>{line}</span>
                           </li>
                         ))}
                       </ul>
@@ -1563,7 +1577,7 @@ export function buildDeckSlides(content) {
                 <img
                   src={livestreamSrc}
                   alt="Phiên livestream GrowPLUS+ Đỏ khung 20h–22h"
-                  className="h-full w-full object-cover object-center"
+                  className="h-full w-full object-cover object-[center_25%]"
                   draggable={false}
                 />
                 <div className="absolute inset-0 bg-gradient-to-r from-[#0C1B14]/85 via-[#0C1B14]/55 to-transparent" />

@@ -44,11 +44,11 @@ const SECTION_TOGGLES: Array<{
   desc: string;
 }> = [
   { key: 'overview', label: '01 · Tổng quan', desc: 'Biểu đồ 3 sàn, chỉ số #1 và chân dung mẹ bỉm' },
-  { key: 'pillarsMarket', label: '02 · Chiến lược & Thị trường', desc: 'Trụ cột NNRIS, bảng 5 đối thủ & ma trận SWOT' },
+  { key: 'pillarsMarket', label: '02 · Chiến lược & Thị trường', desc: 'Trụ cột NNRIS, so sánh đối thủ trực tiếp & ma trận SWOT' },
   { key: 'keywordListing', label: '03 · SEO & Gian hàng', desc: '15 từ khóa tìm kiếm, công thức tiêu đề & 5 ảnh Mall' },
   { key: 'pricingCreative', label: '04 · Giá & Đa kênh', desc: 'Bảng giá SKU, khuyến mãi, Video 45s & Zalo OA' },
   { key: 'financialRoadmap', label: '05 · Tài chính & Lộ trình', desc: 'Dự báo 3 tháng, phân bổ ngân sách & giả lập ROAS' },
-  { key: 'conclusionRisk', label: '06 · Rủi ro & Kết luận', desc: '4 rủi ro vận hành, đạo đức NĐ 100 & banner tổng kết' }
+  { key: 'conclusionRisk', label: '06 · Rủi ro & Kết luận', desc: '5 rủi ro vận hành, đạo đức NĐ 100 & banner tổng kết' }
 ];
 
 const IMAGE_SLOTS: Array<{

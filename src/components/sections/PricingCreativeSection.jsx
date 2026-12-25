@@ -280,7 +280,7 @@ export default function PricingCreativeSection() {
         </Reveal>
 
         <Reveal y={20} className="mt-8">
-        <div className="grid items-stretch gap-6 lg:grid-cols-12">
+        <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <LiquidGlassCard interactive={false} className="print-avoid-break h-full p-6 sm:p-8">
               <div className="flex items-center justify-between gap-2">
@@ -323,17 +323,17 @@ export default function PricingCreativeSection() {
           </div>
 
           <div className="flex flex-col gap-4 lg:col-span-6">
-            <div className="relative aspect-[16/8] w-full overflow-hidden rounded-[22px] border border-black/[0.07]">
+            <div className="overflow-hidden rounded-[22px] border border-black/[0.07] bg-[#0C1B14] sm:relative sm:aspect-[16/8]">
               <img
                 src={fastDeliverySrc}
                 alt="Minh họa đóng gói 2 lớp bóng khí, hộp carton cứng và vận chuyển lon sữa GrowPLUS+ Đỏ"
                 width={1200}
-                height={896}
+                height={750}
                 loading="lazy"
                 decoding="async"
-                className="h-full w-full object-cover object-center"
+                className="aspect-[16/10] w-full object-cover object-center sm:aspect-auto sm:h-full"
               />
-              <div className="liquid-glass-smoked absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 rounded-xl px-4 py-2.5 text-xs text-white">
+              <div className="flex flex-wrap items-center justify-between gap-2 bg-[#0C1B14] px-4 py-2.5 text-xs text-white sm:liquid-glass-smoked sm:absolute sm:bottom-3 sm:left-3 sm:right-3 sm:rounded-xl sm:bg-transparent">
                 <span className="font-semibold">
                   Đóng gói 2 lớp bóng khí + hộp carton cứng &middot; Quay video đối soát
                 </span>
@@ -642,17 +642,17 @@ export default function PricingCreativeSection() {
                       Công thức FDI sáng chế Mỹ. Tăng cân khỏe &ndash; Đề kháng vững.
                     </h4>
 
-                    <div className="relative my-5 aspect-[16/10] w-full overflow-hidden rounded-2xl border border-black/[0.07]">
+                    <div className="relative my-5 aspect-[16/10] w-full overflow-hidden rounded-2xl border border-black/[0.07] bg-[#F2F7F4]">
                       <img
                         src={productImageSrc}
                         alt="Poster Nutifood GrowPLUS+ Đỏ công thức FDI"
                         width={1200}
-                        height={896}
+                        height={900}
                         loading="lazy"
                         decoding="async"
-                        className="h-full w-full object-cover object-center"
+                        className="h-full w-full object-contain object-center pb-6 pt-2"
                       />
-                      <span className="liquid-glass-frosted absolute bottom-3 left-3 rounded-full px-3 py-1 text-[11px] font-semibold text-[#0C1B14]">
+                      <span className="liquid-glass-frosted absolute bottom-2.5 left-3 rounded-full px-3 py-1 text-[11px] font-semibold text-[#0C1B14]">
                         Lon 850g/900g &amp; Pha sẵn 110ml/180ml
                       </span>
                     </div>
@@ -689,10 +689,10 @@ export default function PricingCreativeSection() {
                         src={livestreamImageSrc}
                         alt="Poster Livestream Nutifood GrowPLUS+ Đỏ"
                         width={1200}
-                        height={896}
+                        height={750}
                         loading="lazy"
                         decoding="async"
-                        className="h-full w-full object-cover object-center"
+                        className="h-full w-full object-cover object-[center_20%]"
                       />
                       <span className="liquid-glass-smoked absolute bottom-3 left-3 rounded-full px-3 py-1 text-[11px] font-semibold text-white">
                         Video KOC Mẹ &amp; Bé &middot; Livestream khung 20h–22h
@@ -774,29 +774,45 @@ export default function PricingCreativeSection() {
                         </span>
                       </div>
 
-                      <p className="mt-4 text-xs leading-relaxed text-emerald-50/90">
-                        {SOCIAL_POSTS.tiktok.caption}
-                      </p>
-
-                      <div className="mt-3 text-xs font-semibold text-emerald-300">
-                        {SOCIAL_POSTS.tiktok.hashtags}
-                      </div>
-
-                      <div className="mt-5 rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-md">
-                        <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#FFCD00]">
-                          <ShoppingBag className="h-3.5 w-3.5" strokeWidth={1.5} />
-                          <span>Sản phẩm gắn giỏ hàng</span>
+                      <div className="mt-4 flex flex-col items-center gap-4 sm:flex-row sm:items-stretch">
+                        <div className="no-print w-full max-w-[164px] shrink-0 overflow-hidden rounded-2xl border border-white/20 bg-black shadow-lg">
+                          <video
+                            src={`${import.meta.env.BASE_URL}videos/growplus-livestream.mp4`}
+                            poster={`${import.meta.env.BASE_URL}images/tiktok-live-poster.webp`}
+                            preload="none"
+                            playsInline
+                            controls
+                            aria-label="Video thực tế phiên livestream Nutifood GrowPLUS+ Đỏ"
+                            className="aspect-[9/16] h-full w-full object-cover"
+                          />
                         </div>
-                        <div className="mt-1.5 text-sm font-semibold text-white">
-                          {SOCIAL_POSTS.tiktok.cartTitle}
-                        </div>
-                        <div className="mt-2 flex items-baseline gap-2.5 tabular-nums">
-                          <span className="font-display text-xl font-semibold text-white">
-                            {SOCIAL_POSTS.tiktok.cartPrice}
-                          </span>
-                          <span className="text-xs text-emerald-200/70 line-through">
-                            {SOCIAL_POSTS.tiktok.cartOriginal}
-                          </span>
+
+                        <div className="flex flex-1 flex-col justify-between gap-3">
+                          <p className="text-xs leading-relaxed text-emerald-50/90">
+                            {SOCIAL_POSTS.tiktok.caption}
+                          </p>
+
+                          <div className="text-xs font-semibold text-emerald-300">
+                            {SOCIAL_POSTS.tiktok.hashtags}
+                          </div>
+
+                          <div className="rounded-2xl border border-white/15 bg-white/10 p-3.5 backdrop-blur-md">
+                            <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#FFCD00]">
+                              <ShoppingBag className="h-3.5 w-3.5" strokeWidth={1.5} />
+                              <span>Sản phẩm gắn giỏ hàng</span>
+                            </div>
+                            <div className="mt-1.5 text-sm font-semibold text-white">
+                              {SOCIAL_POSTS.tiktok.cartTitle}
+                            </div>
+                            <div className="mt-2 flex items-baseline gap-2.5 tabular-nums">
+                              <span className="font-display text-xl font-semibold text-white">
+                                {SOCIAL_POSTS.tiktok.cartPrice}
+                              </span>
+                              <span className="text-xs text-emerald-200/70 line-through">
+                                {SOCIAL_POSTS.tiktok.cartOriginal}
+                              </span>
+                            </div>
+                          </div>
                         </div>
                       </div>
                     </div>

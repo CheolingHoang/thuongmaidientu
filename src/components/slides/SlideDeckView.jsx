@@ -430,6 +430,16 @@ export default function SlideDeckView({
         </div>
       </header>
 
+      {/* Mobile-only slide context strip */}
+      <div className="shrink-0 border-b border-white/10 bg-[#101914]/95 px-4 py-2 sm:hidden">
+        <div className="truncate text-[10px] font-semibold uppercase tracking-[0.12em] text-[#FFCD00]">
+          {currentSlide.sectionTag}
+        </div>
+        <div className="mt-0.5 truncate text-[12.5px] font-semibold text-white/95">
+          {currentSlide.title}
+        </div>
+      </div>
+
       {/* Main 16:9 Stage */}
       <div
         ref={stageRef}
@@ -521,13 +531,13 @@ export default function SlideDeckView({
         </div>
 
         {/* Control Bar */}
-        <div className="flex h-[48px] items-center justify-between gap-2 px-3 sm:px-5">
+        <div className="flex h-[54px] items-center justify-between gap-2 px-3 sm:h-[48px] sm:px-5">
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => setShowFilmstrip((prev) => !prev)}
               aria-pressed={showFilmstrip}
-              className={`inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-[11.5px] font-semibold transition-colors ${
+              className={`inline-flex h-10 items-center gap-1.5 rounded-full border px-3 text-[11.5px] font-semibold transition-colors sm:h-8 ${
                 showFilmstrip
                   ? 'border-[#136F43]/70 bg-[#136F43]/25 text-emerald-200'
                   : 'border-white/15 bg-white/[0.06] text-white/85 hover:bg-white/15'
@@ -547,7 +557,7 @@ export default function SlideDeckView({
               onClick={() => goPrev()}
               disabled={currentIndex === 0}
               aria-label="Về slide trước"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-white transition-colors hover:bg-white/15 disabled:opacity-30"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-white transition-colors hover:bg-white/15 disabled:opacity-30 sm:h-8 sm:w-8"
             >
               <ChevronLeft className="h-4 w-4" strokeWidth={2} />
             </button>
@@ -561,7 +571,7 @@ export default function SlideDeckView({
               onClick={() => goNext()}
               disabled={currentIndex >= totalSlides - 1}
               aria-label="Sang slide kế tiếp"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-white transition-colors hover:bg-white/15 disabled:opacity-30"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-white transition-colors hover:bg-white/15 disabled:opacity-30 sm:h-8 sm:w-8"
             >
               <ChevronRight className="h-4 w-4" strokeWidth={2} />
             </button>
@@ -572,7 +582,7 @@ export default function SlideDeckView({
               disabled={!isAutoPlaying && currentIndex >= totalSlides - 1}
               title={isAutoPlaying ? 'Tạm dừng tự chuyển' : 'Tự động trình chiếu (6s/slide)'}
               aria-label={isAutoPlaying ? 'Tạm dừng tự chuyển' : 'Tự động trình chiếu'}
-              className={`ml-1 inline-flex h-8 items-center gap-1.5 rounded-full border px-2.5 text-[11px] font-semibold transition-colors disabled:opacity-30 ${
+              className={`ml-1 inline-flex h-10 items-center gap-1.5 rounded-full border px-3 text-[11px] font-semibold transition-colors disabled:opacity-30 sm:h-8 sm:px-2.5 ${
                 isAutoPlaying
                   ? 'border-[#FFCD00]/70 bg-[#FFCD00]/15 text-[#FFCD00]'
                   : 'border-white/15 bg-white/[0.06] text-white/85 hover:bg-white/15'
@@ -603,6 +613,9 @@ export default function SlideDeckView({
               F
             </kbd>
           </div>
+        </div>
+        <div className="pb-1.5 text-center text-[10px] text-white/50 sm:hidden">
+          Vuốt trái/phải đổi slide &middot; Xoay ngang để xem lớn hơn
         </div>
 
         {/* Collapsible Thumbnail Filmstrip */}

@@ -28,6 +28,11 @@ export default function Navbar({ onOpenRoster, onPrint, onSwitchToSlides }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeId, setActiveId] = useState('section-hero');
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isTouchDevice, setIsTouchDevice] = useState(() =>
+    typeof window !== 'undefined' && window.matchMedia
+      ? window.matchMedia('(hover: none) and (pointer: coarse)').matches
+      : false
+  );
   const headerRef = useRef(null);
   const menuBtnRef = useRef(null);
   const navTargetRef = useRef(null);
@@ -57,6 +62,15 @@ export default function Navbar({ onOpenRoster, onPrint, onSwitchToSlides }) {
     damping: 28,
     restDelta: 0.001
   });
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return undefined;
+    const mql = window.matchMedia('(hover: none) and (pointer: coarse)');
+    const sync = () => setIsTouchDevice(mql.matches);
+    sync();
+    mql.addEventListener('change', sync);
+    return () => mql.removeEventListener('change', sync);
+  }, []);
 
   useEffect(() => {
     let rafId = null;
@@ -229,7 +243,7 @@ export default function Navbar({ onOpenRoster, onPrint, onSwitchToSlides }) {
           : 'liquid-glass-nav rounded-t-[32px]'
       }`}
     >
-      <div className="mx-auto flex h-[72px] max-w-[1200px] items-center justify-between gap-4 px-5 sm:px-8">
+      <div className="mx-auto flex h-[72px] max-w-[1200px] items-center justify-between gap-2 px-3.5 sm:gap-4 sm:px-8">
         <a
           href="#section-hero"
           onClick={(e) => {
@@ -317,10 +331,11 @@ export default function Navbar({ onOpenRoster, onPrint, onSwitchToSlides }) {
           <Button
             type="button"
             onClick={onPrint}
-            className="liquid-glass-btn-primary inline-flex min-h-[44px] items-center gap-2 rounded-full px-4 text-[13px] font-semibold text-white transition-opacity hover:opacity-95 sm:px-5 lg:h-10 lg:min-h-0"
+            className="liquid-glass-btn-primary inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-3 text-[13px] font-semibold text-white transition-opacity hover:opacity-95 sm:gap-2 sm:px-5 lg:h-10 lg:min-h-0"
           >
             <Printer className="h-4 w-4" strokeWidth={1.5} />
-            <span>Xuất PDF</span>
+            <span className="max-[399px]:hidden">Xuất PDF</span>
+            <span className="hidden max-[399px]:inline">PDF</span>
           </Button>
 
           <Button
@@ -344,10 +359,10 @@ export default function Navbar({ onOpenRoster, onPrint, onSwitchToSlides }) {
       <motion.div
         aria-hidden="true"
         style={{
-          scaleX: reduce ? scrollYProgress : smoothProgress,
+          scaleX: reduce || isTouchDevice ? scrollYProgress : smoothProgress,
           transformOrigin: '0% 50%'
         }}
-        className="h-[2px] w-full bg-gradient-to-r from-[#136F43] via-[#1E8C56] to-[#FFCD00]"
+        className="h-[2px] w-full will-change-transform bg-gradient-to-r from-[#136F43] via-[#1E8C56] to-[#FFCD00]"
       />
 
       <AnimatePresence initial={false}>

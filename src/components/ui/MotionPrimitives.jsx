@@ -32,7 +32,7 @@ export function Reveal({
         delay: skip ? 0 : delay,
         ease: EDITORIAL_EASE
       }}
-      className={`print-force-visible ${className}`.trim()}
+      className={`min-w-0 print-force-visible ${className}`.trim()}
     >
       {children}
     </motion.div>

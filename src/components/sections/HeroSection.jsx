@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import {
   ArrowRight,
@@ -39,7 +39,7 @@ function HeroStatItem({
             decimalSeparator=","
             thousandSeparator="."
             delay={delay}
-            transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
             inView
             inViewOnce
           />
@@ -65,6 +65,21 @@ const CHANNEL_ICONS = [ShoppingBag, Tv, Layers];
 export default function HeroSection({ onOpenRoster }) {
   const content = useSiteContent();
   const reduce = useShouldReduceMotion();
+  const [canHover, setCanHover] = useState(() =>
+    typeof window !== 'undefined' && window.matchMedia
+      ? window.matchMedia('(hover: hover) and (pointer: fine)').matches
+      : false
+  );
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return undefined;
+    const mql = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const sync = () => setCanHover(mql.matches);
+    sync();
+    mql.addEventListener('change', sync);
+    return () => mql.removeEventListener('change', sync);
+  }, []);
+
   const drawTransition = reduce
     ? { duration: 0.01 }
     : { duration: 1.15, delay: 0.25, ease: EDITORIAL_EASE };
@@ -176,103 +191,136 @@ export default function HeroSection({ onOpenRoster }) {
               </Effects>
             </div>
 
-            <div className="relative flex min-h-[360px] items-center justify-center md:col-span-7 lg:col-span-4 lg:min-h-[420px]">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-4 -rotate-6 rounded-[30px] border border-white/80 bg-white/45 shadow-[0_18px_40px_rgba(19,111,67,0.12)] backdrop-blur-md"
-              />
-
-              <div className="relative w-full max-w-[390px] overflow-hidden rounded-[28px] border border-white/90 shadow-[0_24px_60px_-15px_rgba(19,111,67,0.28)]">
-                <img
-                  src={heroFarmSrc}
-                  srcSet={
-                    customHeroFarmUrl
-                      ? undefined
-                      : `${defaultHeroFarmSrc768} 768w, ${defaultHeroFarmSrc} 1376w`
-                  }
-                  sizes="(max-width: 640px) 92vw, 390px"
-                  width={1376}
-                  height={768}
-                  fetchPriority="high"
-                  loading="eager"
-                  decoding="async"
-                  alt="Trang trại bò sữa và đồng cỏ xanh Nutifood theo tiêu chuẩn châu Âu"
-                  className="h-[340px] w-full object-cover object-center sm:h-[390px]"
-                />
+            <div className="relative flex flex-col items-center justify-center md:col-span-7 lg:col-span-4 lg:min-h-[420px]">
+              <div className="relative flex w-full items-center justify-center">
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#136F43]/10 via-transparent to-[#0B3D24]/55"
+                  className="pointer-events-none absolute inset-4 hidden -rotate-6 rounded-[30px] border border-white/80 bg-white/45 shadow-[0_18px_40px_rgba(19,111,67,0.12)] sm:block sm:backdrop-blur-md"
                 />
-                <svg
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 hidden h-full w-full opacity-25 mix-blend-overlay lg:block"
-                >
-                  <filter id="hero-farm-grain">
-                    <feTurbulence
-                      type="fractalNoise"
-                      baseFrequency="0.82"
-                      numOctaves="2"
-                      seed="7"
-                    />
-                  </filter>
-                  <rect width="100%" height="100%" filter="url(#hero-farm-grain)" />
-                </svg>
+
+                <div className="relative w-full max-w-[390px] overflow-hidden rounded-[28px] border border-white/90 shadow-[0_24px_60px_-15px_rgba(19,111,67,0.28)]">
+                  <img
+                    src={heroFarmSrc}
+                    srcSet={
+                      customHeroFarmUrl
+                        ? undefined
+                        : `${defaultHeroFarmSrc768} 768w, ${defaultHeroFarmSrc} 1376w`
+                    }
+                    sizes="(max-width: 640px) 92vw, 390px"
+                    width={1376}
+                    height={768}
+                    fetchPriority="high"
+                    loading="eager"
+                    decoding="async"
+                    alt="Trang trại bò sữa và đồng cỏ xanh Nutifood theo tiêu chuẩn châu Âu"
+                    className="h-[260px] w-full object-cover object-[35%_center] sm:h-[390px]"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#136F43]/10 via-transparent to-[#0B3D24]/45"
+                  />
+                  <svg
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 hidden h-full w-full opacity-20 mix-blend-overlay lg:block"
+                  >
+                    <filter id="hero-farm-grain">
+                      <feTurbulence
+                        type="fractalNoise"
+                        baseFrequency="0.82"
+                        numOctaves="2"
+                        seed="7"
+                      />
+                    </filter>
+                    <rect width="100%" height="100%" filter="url(#hero-farm-grain)" />
+                  </svg>
+                </div>
+
+                <div className="pointer-events-none absolute right-2 top-3 z-20 inline-flex items-center gap-2 rounded-full border border-white/25 bg-[#0C1B14]/70 px-3 py-1 text-[11px] font-semibold text-white shadow-sm backdrop-blur-md sm:right-4">
+                  <span className="h-2 w-2 rounded-full bg-[#FFCD00]" />
+                  <span>{content.heroBadgeTop}</span>
+                </div>
+
+                <div className="absolute left-0 top-12 z-20 hidden w-[212px] -rotate-3 sm:left-2 sm:block sm:w-[232px]">
+                  <motion.div
+                    animate={reduce || !canHover ? undefined : { y: [0, -6, 0] }}
+                    transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+                  >
+                    <LiquidGlassCard variant="frosted" className="rounded-[20px] p-4">
+                      <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.08em] text-[#136F43]">
+                        <span>Công thức FDI (USPTO)</span>
+                        <span className="h-2 w-2 rounded-full bg-[#136F43]" />
+                      </div>
+                      <div className="mt-2 font-display text-base font-semibold tracking-tight text-[#0C1B14]">
+                        Đề kháng khỏe &middot; Tiêu hóa tốt
+                      </div>
+                      <div className="mt-2.5 flex items-center gap-2 text-xs text-[#465950]">
+                        <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#136F43]/15">
+                          <span className="block h-full w-4/5 rounded-full bg-[#136F43]" />
+                        </span>
+                        <span className="font-semibold text-[#0C1B14] tabular-nums">2&apos;-FL HMO + FOS</span>
+                      </div>
+                    </LiquidGlassCard>
+                  </motion.div>
+                </div>
+
+                <div className="absolute bottom-8 right-0 z-20 hidden w-[205px] rotate-2 sm:right-2 sm:block sm:w-[222px]">
+                  <motion.div
+                    animate={reduce || !canHover ? undefined : { y: [0, -6, 0] }}
+                    transition={{
+                      duration: 7,
+                      delay: 0.8,
+                      repeat: Infinity,
+                      ease: 'easeInOut'
+                    }}
+                  >
+                    <LiquidGlassCard variant="smoked" className="rounded-[18px] p-4 text-white">
+                      <div className="flex items-center justify-between text-[11px] font-semibold text-emerald-100">
+                        <span>Chứng nhận NielsenIQ</span>
+                        <span className="flex items-center gap-1">
+                          <span className="h-2 w-2 rounded-full bg-[#FFCD00]" />
+                          <span className="h-2 w-2 rounded-full bg-[#C8102E]" />
+                        </span>
+                      </div>
+                      <div className="mt-1.5 font-display text-xl font-semibold tracking-tight text-white tabular-nums">
+                        Top đầu 2019–2024
+                      </div>
+                      <div className="mt-0.5 text-xs text-emerald-100/85">
+                        Sữa bột trẻ em tại Việt Nam
+                      </div>
+                    </LiquidGlassCard>
+                  </motion.div>
+                </div>
               </div>
 
-              <div className="pointer-events-none absolute right-2 top-3 z-20 inline-flex items-center gap-2 rounded-full border border-white/25 bg-[#0C1B14]/65 px-3 py-1 text-[11px] font-semibold text-white shadow-sm backdrop-blur-md sm:right-4">
-                <span className="h-2 w-2 rounded-full bg-[#FFCD00]" />
-                <span>{content.heroBadgeTop}</span>
-              </div>
+              <div className="mt-3 grid w-full max-w-[390px] grid-cols-2 gap-2.5 sm:hidden">
+                <LiquidGlassCard variant="frosted" interactive={false} className="rounded-[16px] p-3">
+                  <div className="flex items-center justify-between gap-1 text-[10px] font-semibold uppercase tracking-[0.06em] text-[#136F43]">
+                    <span>FDI (USPTO)</span>
+                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#136F43]" />
+                  </div>
+                  <div className="mt-1.5 font-display text-xs font-semibold leading-snug text-[#0C1B14]">
+                    Đề kháng khỏe &middot; Tiêu hóa tốt
+                  </div>
+                  <div className="mt-1 text-[10px] font-semibold text-[#465950] tabular-nums">
+                    2&apos;-FL HMO + FOS
+                  </div>
+                </LiquidGlassCard>
 
-              <div className="absolute left-0 top-12 z-20 w-[212px] -rotate-3 sm:left-2 sm:w-[232px]">
-                <motion.div
-                  animate={reduce ? undefined : { y: [0, -6, 0] }}
-                  transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-                >
-                  <LiquidGlassCard variant="frosted" className="rounded-[20px] p-4">
-                    <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.08em] text-[#136F43]">
-                      <span>Công thức FDI (USPTO)</span>
-                      <span className="h-2 w-2 rounded-full bg-[#136F43]" />
-                    </div>
-                    <div className="mt-2 font-display text-base font-semibold tracking-tight text-[#0C1B14]">
-                      Đề kháng khỏe &middot; Tiêu hóa tốt
-                    </div>
-                    <div className="mt-2.5 flex items-center gap-2 text-xs text-[#465950]">
-                      <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#136F43]/15">
-                        <span className="block h-full w-4/5 rounded-full bg-[#136F43]" />
-                      </span>
-                      <span className="font-semibold text-[#0C1B14] tabular-nums">2&apos;-FL HMO + FOS</span>
-                    </div>
-                  </LiquidGlassCard>
-                </motion.div>
-              </div>
-
-              <div className="absolute bottom-8 right-0 z-20 w-[205px] rotate-2 sm:right-2 sm:w-[222px]">
-                <motion.div
-                  animate={reduce ? undefined : { y: [0, -6, 0] }}
-                  transition={{
-                    duration: 7,
-                    delay: 0.8,
-                    repeat: Infinity,
-                    ease: 'easeInOut'
-                  }}
-                >
-                  <LiquidGlassCard variant="smoked" className="rounded-[18px] p-4 text-white">
-                    <div className="flex items-center justify-between text-[11px] font-semibold text-emerald-100">
-                      <span>Chứng nhận NielsenIQ</span>
-                      <span className="flex items-center gap-1">
-                        <span className="h-2 w-2 rounded-full bg-[#FFCD00]" />
-                        <span className="h-2 w-2 rounded-full bg-[#C8102E]" />
-                      </span>
-                    </div>
-                    <div className="mt-1.5 font-display text-xl font-semibold tracking-tight text-white tabular-nums">
-                      Top đầu 2019–2024
-                    </div>
-                    <div className="mt-0.5 text-xs text-emerald-100/85">
-                      Sữa bột trẻ em tại Việt Nam
-                    </div>
-                  </LiquidGlassCard>
-                </motion.div>
+                <LiquidGlassCard variant="smoked" interactive={false} className="rounded-[16px] p-3 text-white">
+                  <div className="flex items-center justify-between gap-1 text-[10px] font-semibold text-emerald-100">
+                    <span>NielsenIQ</span>
+                    <span className="flex items-center gap-1">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#FFCD00]" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#C8102E]" />
+                    </span>
+                  </div>
+                  <div className="mt-1.5 font-display text-sm font-semibold leading-tight text-white tabular-nums">
+                    Top đầu 2019–2024
+                  </div>
+                  <div className="mt-1 text-[10px] leading-snug text-emerald-100/85">
+                    Sữa bột trẻ em VN
+                  </div>
+                </LiquidGlassCard>
               </div>
             </div>
 

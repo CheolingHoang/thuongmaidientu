@@ -1,4 +1,5 @@
-import React, { useDeferredValue, useMemo, useState } from 'react';
+import React, { useDeferredValue, useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   CheckCircle2,
@@ -10,7 +11,8 @@ import {
   Sparkles,
   TrendingUp,
   X,
-  XCircle
+  XCircle,
+  ZoomIn
 } from 'lucide-react';
 import { Highlight, HighlightItem } from '@animate-ui/react/primitives/effects/highlight';
 import {
@@ -85,39 +87,36 @@ const COMPETITION_BADGE = {
 
 function SlideVisualMockup({ slideId }) {
   const content = useSiteContent();
+  const baseImg = `${import.meta.env.BASE_URL}images/`;
   const productImageSrc =
     content.images.productShowcaseUrl ||
-    `${import.meta.env.BASE_URL}images/product-studio-showcase.webp`;
+    `${baseImg}product-studio-showcase.webp`;
 
   if (slideId === 1) {
     return (
-      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-black/[0.07]">
+      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-black/[0.07] bg-[#F2F7F4]">
         <img
           src={productImageSrc}
           alt="Sản phẩm Nutifood GrowPLUS+ Đỏ chuẩn Mall"
           width={1200}
-          height={896}
+          height={900}
           loading="lazy"
           decoding="async"
-          className="h-full w-full object-cover object-center"
+          className="h-full w-full object-contain object-center pb-8 pt-7"
         />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0C1B14]/45 via-transparent to-black/10"
-        />
-        <div className="absolute left-3 right-3 top-3 flex flex-wrap items-center justify-between gap-2">
-          <span className="rounded-full bg-[#C8102E] px-3 py-1 text-[11px] font-semibold text-white shadow-sm">
+        <div className="absolute left-3 right-3 top-2.5 flex flex-wrap items-center justify-between gap-2">
+          <span className="rounded-full bg-[#C8102E] px-2.5 py-0.5 text-[10.5px] font-semibold text-white shadow-sm">
             GrowPLUS+ Đỏ · Chính Hãng
           </span>
-          <span className="liquid-glass-smoked rounded-full px-3 py-1 text-[11px] font-semibold text-white">
+          <span className="liquid-glass-smoked rounded-full px-2.5 py-0.5 text-[10.5px] font-semibold text-white">
             FDI Bằng sáng chế USPTO
           </span>
         </div>
-        <div className="liquid-glass-frosted absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 rounded-xl px-3.5 py-2.5 text-xs">
+        <div className="liquid-glass-frosted absolute bottom-2.5 left-3 right-3 flex flex-wrap items-center justify-between gap-2 rounded-xl px-3 py-2 text-[11px]">
           <span className="font-semibold text-[#0C1B14]">
             Lon 850g / 900g (1+ tuổi)
           </span>
-          <span className="rounded-full bg-[#136F43] px-2.5 py-0.5 text-[11px] font-semibold text-white">
+          <span className="rounded-full bg-[#136F43] px-2.5 py-0.5 text-[10.5px] font-semibold text-white">
             Date mới · Bóng khí 2 lớp
           </span>
         </div>
@@ -145,8 +144,17 @@ function SlideVisualMockup({ slideId }) {
     ];
     return (
       <div className="rounded-2xl border border-white/80 bg-gradient-to-br from-[#F2F7F4]/70 to-white/55 p-5">
-        <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#136F43]">
-          Infographic 3 giây nhận diện USP
+        <div className="flex items-center justify-between gap-3">
+          <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#136F43]">
+            Infographic 3 giây nhận diện USP
+          </div>
+          <img
+            src={`${baseImg}product-nutrition-back.webp`}
+            alt="Nhãn dinh dưỡng thật GrowPLUS+ Đỏ"
+            loading="lazy"
+            decoding="async"
+            className="h-10 w-10 shrink-0 rounded-lg border border-black/[0.07] bg-white object-contain p-0.5 shadow-sm"
+          />
         </div>
         <div className="mt-4 space-y-3">
           {benefits.map((b, idx) => (
@@ -175,17 +183,20 @@ function SlideVisualMockup({ slideId }) {
       {
         spec: 'Lon 900g (Sữa bột)',
         age: 'Trẻ 1+ tuổi',
-        use: 'SKU chủ lực hút khách · Tham chiếu 369.000đ/lon'
+        use: 'SKU chủ lực hút khách · Tham chiếu 369.000đ/lon',
+        thumb: 'product-can-900g.webp'
       },
       {
         spec: 'Lon 850g (Sữa bột)',
         age: 'Công thức FDI',
-        use: 'Cân bằng biên lợi nhuận · Tham chiếu 389.000đ/lon'
+        use: 'Cân bằng biên lợi nhuận · Tham chiếu 389.000đ/lon',
+        thumb: 'product-can-900g.webp'
       },
       {
         spec: 'Pha sẵn 110ml / 180ml',
         age: 'Hộp giấy tiện lợi',
-        use: 'Bán kèm mang đi học & kéo đánh giá đơn đầu'
+        use: 'Bán kèm mang đi học & kéo đánh giá đơn đầu',
+        thumb: 'product-rtd-cartons.webp'
       }
     ];
     return (
@@ -198,13 +209,22 @@ function SlideVisualMockup({ slideId }) {
           {skus.map((item) => (
             <div
               key={item.spec}
-              className="flex items-center justify-between gap-3 rounded-xl border border-white/80 bg-white/75 p-3.5"
+              className="flex items-center justify-between gap-3 rounded-xl border border-white/80 bg-white/75 p-3"
             >
-              <div>
-                <div className="text-sm font-semibold text-[#0C1B14]">{item.spec}</div>
-                <div className="mt-0.5 text-xs text-[#465950]">{item.use}</div>
+              <div className="flex min-w-0 items-center gap-3">
+                <img
+                  src={`${baseImg}${item.thumb}`}
+                  alt={item.spec}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-12 w-12 shrink-0 rounded-xl border border-black/[0.06] bg-white object-contain p-0.5"
+                />
+                <div className="min-w-0">
+                  <div className="text-sm font-semibold text-[#0C1B14]">{item.spec}</div>
+                  <div className="mt-0.5 text-xs text-[#465950]">{item.use}</div>
+                </div>
               </div>
-              <span className="shrink-0 rounded-full bg-[#EAF5EF] px-3 py-1 text-xs font-semibold text-[#136F43]">
+              <span className="shrink-0 rounded-full bg-[#EAF5EF] px-2.5 py-1 text-[11px] font-semibold text-[#136F43]">
                 {item.age}
               </span>
             </div>
@@ -282,9 +302,19 @@ export default function KeywordListingSection() {
   const [categoryFilter, setCategoryFilter] = useState('all');
   const [platformFilter, setPlatformFilter] = useState('Tất cả sàn');
   const [activeSegmentIdx, setActiveSegmentIdx] = useState(0);
+  const [shopeeProofOpen, setShopeeProofOpen] = useState(false);
   const reduce = useShouldReduceMotion();
   const isPrinting = useIsPrinting();
   const skipMotion = reduce || isPrinting;
+
+  useEffect(() => {
+    if (!shopeeProofOpen) return undefined;
+    const onKey = (e) => {
+      if (e.key === 'Escape') setShopeeProofOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [shopeeProofOpen]);
 
   const filteredKeywords = useMemo(() => {
     const q = deferredSearchTerm.trim().toLowerCase();
@@ -366,8 +396,8 @@ export default function KeywordListingSection() {
                 <img
                   src={seoAnalyticsSrc}
                   alt="Minh họa phân tích tăng trưởng tìm kiếm từ khóa SEO trên sàn TMĐT"
-                  width={1376}
-                  height={768}
+                  width={1200}
+                  height={675}
                   loading="lazy"
                   decoding="async"
                   className="h-full w-full object-cover object-center"
@@ -642,7 +672,7 @@ export default function KeywordListingSection() {
         </Reveal>
 
         <Reveal y={20} className="mt-8">
-        <div className="grid items-stretch gap-6 lg:grid-cols-12">
+        <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <LiquidGlassCard interactive={false} className="print-avoid-break h-full p-6 sm:p-8">
               <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#136F43]">
@@ -794,7 +824,7 @@ export default function KeywordListingSection() {
         </Reveal>
 
         <Reveal y={20} className="mt-6">
-          <div className="grid items-stretch gap-6 lg:grid-cols-12">
+          <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
             <div className="lg:col-span-6">
               <LiquidGlassCard interactive={false} className="print-avoid-break h-full p-6 sm:p-7">
                 <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#136F43]">
@@ -831,6 +861,46 @@ export default function KeywordListingSection() {
                       <p className="mt-1 leading-relaxed text-[#465950]">{ex.action}</p>
                     </div>
                   ))}
+                </div>
+
+                <div className="mt-4 overflow-hidden rounded-2xl border border-black/[0.08] bg-white shadow-sm">
+                  <div className="flex items-center justify-between border-b border-black/[0.06] bg-[#F5F7F6] px-3 py-2 text-[11px]">
+                    <div className="flex items-center gap-1.5">
+                      <span className="h-2 w-2 rounded-full bg-rose-400" />
+                      <span className="h-2 w-2 rounded-full bg-amber-400" />
+                      <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                      <span className="ml-1.5 truncate font-semibold text-[#465950]">
+                        Shopee Search · Từ khóa thực tế
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setShopeeProofOpen(true)}
+                      className="no-print inline-flex shrink-0 items-center gap-1 rounded-full bg-[#EAF5EF] px-2.5 py-0.5 text-[10.5px] font-semibold text-[#136F43] transition-colors hover:bg-[#136F43] hover:text-white"
+                    >
+                      <ZoomIn className="h-3 w-3" strokeWidth={1.7} />
+                      <span>Mở rộng</span>
+                    </button>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setShopeeProofOpen(true)}
+                    className="group relative block w-full overflow-hidden text-left"
+                    aria-label="Phóng to ảnh chụp kết quả tìm kiếm Shopee"
+                  >
+                    <img
+                      src={`${import.meta.env.BASE_URL}images/shopee-seo-proof.webp`}
+                      alt="Ảnh chụp thực tế kết quả tìm kiếm Shopee cho từ khóa chuẩn SEO"
+                      width={1280}
+                      height={640}
+                      loading="lazy"
+                      decoding="async"
+                      className="aspect-[2/1] w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+                    />
+                  </button>
+                  <div className="px-3 py-2 text-[11px] text-[#465950]">
+                    Ảnh chụp thực tế kết quả tìm kiếm Shopee cho từ khóa chuẩn SEO
+                  </div>
                 </div>
               </LiquidGlassCard>
             </div>
@@ -922,6 +992,61 @@ export default function KeywordListingSection() {
         </LiquidGlassCard>
         </Reveal>
       </div>
+
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {shopeeProofOpen && (
+              <motion.div
+                role="dialog"
+                aria-modal="true"
+                aria-label="Ảnh chụp thực tế kết quả tìm kiếm Shopee"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.18 }}
+                onClick={() => setShopeeProofOpen(false)}
+                className="no-print fixed inset-0 z-[100] flex items-center justify-center bg-[#0C1B14]/80 p-4 backdrop-blur-sm"
+              >
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.95 }}
+                  transition={{ duration: 0.2, ease: EDITORIAL_EASE }}
+                  onClick={(e) => e.stopPropagation()}
+                  className="relative w-full max-w-4xl overflow-hidden rounded-3xl bg-white p-4 shadow-2xl sm:p-5"
+                >
+                  <div className="mb-3 flex items-center justify-between gap-3">
+                    <div>
+                      <div className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#136F43]">
+                        Minh chứng SEO thực tế
+                      </div>
+                      <div className="font-display text-sm font-semibold text-[#0C1B14] sm:text-base">
+                        Kết quả tìm kiếm Shopee cho &ldquo;sữa bột growplus+ đỏ nutifood suy dinh dưỡng, thấp còi - lon 900g&rdquo;
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setShopeeProofOpen(false)}
+                      aria-label="Đóng ảnh phóng to"
+                      className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#EAF5EF] text-[#136F43] transition-colors hover:bg-[#136F43] hover:text-white"
+                    >
+                      <X className="h-4 w-4" strokeWidth={1.8} />
+                    </button>
+                  </div>
+                  <div className="max-h-[75vh] overflow-auto rounded-2xl border border-black/[0.06] bg-[#F8FAF9]">
+                    <img
+                      src={`${import.meta.env.BASE_URL}images/shopee-seo-proof.webp`}
+                      alt="Ảnh chụp kết quả tìm kiếm Shopee phóng to"
+                      className="h-auto w-full object-contain"
+                    />
+                  </div>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
+        )}
     </section>
   );
 }
