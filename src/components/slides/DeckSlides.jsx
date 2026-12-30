@@ -2,21 +2,17 @@ import React from 'react';
 import { motion } from 'motion/react';
 import {
   AlertTriangle,
-  Award,
-  BarChart3,
   CheckCircle2,
   FileText,
   Film,
   FlaskConical,
   Layers,
-  MapPin,
   MessageCircle,
   Package,
   Scale,
   ShieldCheck,
   ShoppingBag,
   Sparkles,
-  Store,
   TrendingUp,
   Trophy,
   Tv,
@@ -24,28 +20,13 @@ import {
 } from 'lucide-react';
 import { useShouldReduceMotion } from '@animate-ui/react/utils/motion';
 import {
-  ACADEMIC_DISCLAIMER,
-  BRAND_PILLARS,
   BRAND_PROFILE,
   BUDGET_ALLOCATION,
-  COMPETITORS,
   KEYWORDS_DATA,
   LISTING_SLIDES,
-  LOGISTICS_POLICIES,
-  NUTRITION_TABLE,
-  ORDER_WORKFLOW_STEPS,
-  PLATFORM_ROLLOUT_PLAN,
   PNL_SUMMARY_ROWS,
-  PRODUCT_FORMATS_COMPARE,
-  PROJECT_OVERVIEW_TABS,
-  PROMO_MECHANICS,
   PURCHASE_FACTORS,
-  SEO_TITLE_RULES,
   SEO_TITLE_SEGMENTS,
-  SWOT_DATA,
-  TARGET_PERSONA,
-  TOP_DAIRY_GROUPS,
-  VIDEO_STORYBOARD,
   ZALO_OA_FLOW
 } from '../../data/planData';
 import {
@@ -60,43 +41,80 @@ import { EDITORIAL_EASE } from '../ui/MotionPrimitives';
 const BASE_IMG = `${import.meta.env.BASE_URL}images/`;
 const LOGO_SM = `${BASE_IMG}nutifood-logo-sm.webp`;
 const HERO_FARM = `${BASE_IMG}hero-nutifood-farm.webp`;
-const PRODUCT_SHOWCASE = `${BASE_IMG}product-studio-showcase.webp`;
+const PRODUCT_CAN = `${BASE_IMG}product-can-cutout.webp`;
+const PRODUCT_RTD = `${BASE_IMG}product-rtd-cutout.webp`;
+const PRODUCT_COMBO = `${BASE_IMG}product-combo-cutout.webp`;
+const DIELAC_CAN = `${BASE_IMG}competitor-dielac-cutout.webp`;
+const PEDIASURE_CAN = `${BASE_IMG}competitor-pediasure-cutout.webp`;
 const LIVESTREAM_IMG = `${BASE_IMG}bento-livestream.webp`;
 
-const COMPETITOR_SLIDE_THUMBS = [
-  `${BASE_IMG}competitor-growplus.webp`,
-  `${BASE_IMG}competitor-pediasure.webp`,
-  `${BASE_IMG}competitor-dielac.webp`
-];
-
 const CHANNEL_ICONS = [ShoppingBag, Tv, Layers];
-const CHANNEL_COLORS = ['#136F43', '#1E8C56', '#7EC2A2'];
+const CHANNEL_COLORS = ['#C8102E', '#136F43', '#1E8C56'];
 const SEGMENT_COLORS = ['#C8102E', '#136F43', '#0F294A', '#0F766E', '#B45309'];
-const BUDGET_COLORS = ['#136F43', '#0F294A', '#1E8C56', '#D99B26', '#C8102E'];
-
-const IMPACT_STYLES = {
-  'Rất cao': 'bg-rose-50 text-[#C8102E] border-rose-200',
-  Cao: 'bg-[#EAF5EF] text-[#136F43] border-[#136F43]/25',
-  'Trung bình – Cao': 'bg-amber-50 text-amber-800 border-amber-200',
-  'Trung bình': 'bg-[#EAF5EF] text-[#136F43] border-[#136F43]/25'
-};
+const BUDGET_COLORS = ['#C8102E', '#136F43', '#0F294A', '#D99B26', '#1E8C56'];
 
 const ROLE_STYLES = {
-  red: 'bg-rose-50 text-[#C8102E] border-rose-200',
+  red: 'bg-[#FEF2F4] text-[#C8102E] border-[#C8102E]/25',
   navy: 'bg-[#F2F7F4] text-[#0C1B14] border-black/15',
-  gold: 'bg-amber-50 text-amber-800 border-amber-200',
-  emerald: 'bg-teal-50 text-teal-800 border-teal-200',
+  gold: 'bg-[#FFF8DB] text-[#8A5A00] border-[#D99B26]/35',
+  emerald: 'bg-[#EAF5EF] text-[#136F43] border-[#136F43]/25',
   blue: 'bg-[#EAF5EF] text-[#136F43] border-[#136F43]/20'
 };
 
-const SWOT_STYLE = {
-  S: { badge: 'bg-[#136F43] text-white', card: 'bg-[#EAF5EF]/75 border-[#136F43]/20', dot: 'bg-[#136F43]' },
-  W: { badge: 'bg-amber-500 text-white', card: 'bg-amber-50/80 border-amber-200', dot: 'bg-amber-500' },
-  O: { badge: 'bg-teal-700 text-white', card: 'bg-teal-50/80 border-teal-200', dot: 'bg-teal-700' },
-  T: { badge: 'bg-[#C8102E] text-white', card: 'bg-rose-50/80 border-rose-200', dot: 'bg-[#C8102E]' }
+const SEVERITY_BADGE = {
+  Cao: 'bg-[#FEF2F4] text-[#C8102E] border-[#C8102E]/25',
+  'Trung bình – Cao': 'bg-[#FFF8DB] text-[#8A5A00] border-[#D99B26]/35',
+  'Trung bình': 'bg-[#EAF5EF] text-[#136F43] border-[#136F43]/25'
 };
 
-function SlideBlock({ children, index = 0, className = '', y = 14 }) {
+const SWOT_ITEMS = [
+  {
+    key: 'S',
+    title: 'Điểm mạnh',
+    badge: 'bg-[#136F43] text-white',
+    card: 'bg-[#EAF5EF]/80 border-[#136F43]/25',
+    dot: 'bg-[#136F43]',
+    points: [
+      'Top đầu sữa trẻ em VN 2019–2024 (NielsenIQ)',
+      'Công thức FDI bảo hộ USPTO · Giá mềm ~375K'
+    ]
+  },
+  {
+    key: 'W',
+    title: 'Điểm yếu',
+    badge: 'bg-[#D99B26] text-white',
+    card: 'bg-[#FFF8DB]/85 border-[#D99B26]/30',
+    dot: 'bg-[#D99B26]',
+    points: [
+      'Tệp khách đặc thù: trẻ nhẹ cân, thấp còi',
+      'Hiệu quả tùy cơ địa · Shop mới chưa nhiều review'
+    ]
+  },
+  {
+    key: 'O',
+    title: 'Cơ hội',
+    badge: 'bg-[#0F766E] text-white',
+    card: 'bg-teal-50/85 border-teal-200',
+    dot: 'bg-[#0F766E]',
+    points: [
+      'Sữa công thức TMĐT tăng +63% (Metric.vn)',
+      'Bằng sáng chế Mỹ dễ tạo niềm tin trên video ngắn'
+    ]
+  },
+  {
+    key: 'T',
+    title: 'Thách thức',
+    badge: 'bg-[#C8102E] text-white',
+    card: 'bg-[#FEF2F4]/85 border-[#C8102E]/25',
+    dot: 'bg-[#C8102E]',
+    points: [
+      'Áp lực từ Abbott, Vinamilk & Shop Mall lớn',
+      'Chi phí quảng cáo & phí sàn tăng làm mỏng biên lãi'
+    ]
+  }
+];
+
+function SlideBlock({ children, index = 0, className = '', y = 12 }) {
   const reduce = useShouldReduceMotion();
   if (reduce) {
     return <div className={className}>{children}</div>;
@@ -106,8 +124,8 @@ function SlideBlock({ children, index = 0, className = '', y = 14 }) {
       initial={{ opacity: 0, y }}
       animate={{ opacity: 1, y: 0 }}
       transition={{
-        duration: 0.44,
-        delay: 0.08 + index * 0.06,
+        duration: 0.38,
+        delay: 0.06 + index * 0.05,
         ease: EDITORIAL_EASE
       }}
       className={className}
@@ -127,7 +145,7 @@ function SlideShell({
   totalSlides,
   children,
   hideHeader = false,
-  footerText = 'Kế hoạch bán hàng TMĐT · Nutifood GrowPLUS+ Đỏ'
+  footerText = 'Nutifood GrowPLUS+ Đỏ · Kế hoạch TMĐT'
 }) {
   const isBrand = theme === 'brand';
   return (
@@ -135,7 +153,7 @@ function SlideShell({
       className={`relative flex h-[720px] w-[1280px] flex-col overflow-hidden ${
         isBrand
           ? 'nutifood-brand-panel text-white'
-          : 'bg-gradient-to-br from-[#F9FCFA] via-[#F4FAF6] to-[#EAF4EE] text-[#0C1B14]'
+          : 'bg-gradient-to-br from-[#FBFDFB] via-[#F4FAF6] to-[#EAF4EE] text-[#0C1B14]'
       }`}
     >
       {isBrand ? (
@@ -153,7 +171,7 @@ function SlideShell({
             className="pointer-events-none absolute -bottom-28 left-12 h-[360px] w-[360px] rounded-full opacity-25"
             style={{
               background:
-                'radial-gradient(circle, rgba(110,231,183,0.45) 0%, transparent 70%)'
+                'radial-gradient(circle, rgba(200,16,46,0.32) 0%, transparent 70%)'
             }}
           />
         </>
@@ -161,10 +179,10 @@ function SlideShell({
         <>
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-20 -top-20 h-[340px] w-[340px] rounded-full opacity-50"
+            className="pointer-events-none absolute -right-20 -top-20 h-[340px] w-[340px] rounded-full opacity-45"
             style={{
               background:
-                'radial-gradient(circle, rgba(30,140,86,0.12) 0%, transparent 70%)'
+                'radial-gradient(circle, rgba(200,16,46,0.08) 0%, transparent 70%)'
             }}
           />
           <div
@@ -180,28 +198,28 @@ function SlideShell({
 
       <div
         className={`relative z-10 flex flex-1 flex-col overflow-hidden ${
-          hideHeader ? 'px-14 pb-4 pt-10' : 'px-14 pb-3 pt-8'
+          hideHeader ? 'px-14 pb-6 pt-10' : 'px-14 pb-5 pt-8'
         }`}
       >
         {!hideHeader && (
-          <div className="mb-5 flex shrink-0 items-end justify-between gap-6">
+          <div className="mb-6 flex shrink-0 items-end justify-between gap-6">
             <div className="min-w-0">
               <div
-                className={`flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] ${
-                  isBrand ? 'text-emerald-100/90' : 'text-[#465950]'
+                className={`flex items-center gap-2.5 text-[12px] font-semibold uppercase tracking-[0.14em] ${
+                  isBrand ? 'text-emerald-100/95' : 'text-[#33453D]'
                 }`}
               >
-                <span className={isBrand ? 'text-[#FFCD00]' : 'text-[#136F43]'}>
+                <span className={isBrand ? 'text-[#FFCD00]' : 'font-bold text-[#C8102E]'}>
                   / {num}
                 </span>
                 <span
                   aria-hidden="true"
-                  className={`h-px w-5 ${isBrand ? 'bg-white/35' : 'bg-[#136F43]/35'}`}
+                  className={`h-px w-5 ${isBrand ? 'bg-white/40' : 'bg-[#C8102E]/40'}`}
                 />
                 <span>{sectionTag}</span>
               </div>
               <h2
-                className={`mt-1.5 font-display text-[32px] font-semibold leading-[1.1] tracking-[-0.028em] ${
+                className={`mt-1.5 font-display text-[34px] font-semibold leading-[1.12] tracking-[-0.028em] ${
                   isBrand ? 'text-white' : 'text-[#0C1B14]'
                 }`}
               >
@@ -209,13 +227,15 @@ function SlideShell({
               </h2>
             </div>
             {subtitle && (
-              <p
-                className={`max-w-[360px] shrink-0 text-right text-[12.5px] leading-snug ${
-                  isBrand ? 'text-emerald-50/85' : 'text-[#465950]'
+              <span
+                className={`shrink-0 rounded-full border px-3.5 py-1.5 text-[12px] font-semibold ${
+                  isBrand
+                    ? 'border-white/25 bg-white/12 text-[#FFCD00]'
+                    : 'border-black/[0.08] bg-white/90 text-[#33453D]'
                 }`}
               >
                 {subtitle}
-              </p>
+              </span>
             )}
           </div>
         )}
@@ -224,10 +244,10 @@ function SlideShell({
       </div>
 
       <footer
-        className={`relative z-10 flex h-[42px] shrink-0 items-center justify-between px-14 text-[11px] ${
+        className={`relative z-10 flex h-[42px] shrink-0 items-center justify-between px-14 text-[11.5px] ${
           isBrand
-            ? 'border-t border-white/15 bg-black/10 text-emerald-50/85'
-            : 'border-t border-black/[0.07] bg-white/55 text-[#465950]'
+            ? 'border-t border-white/15 bg-black/15 text-emerald-50/90'
+            : 'border-t border-black/[0.07] bg-white/65 text-[#33453D]'
         }`}
       >
         <div className="flex items-center gap-2.5">
@@ -243,12 +263,12 @@ function SlideShell({
           <span className="font-semibold">{footerText}</span>
         </div>
         <div className="flex items-center gap-3 tabular-nums">
-          <span className="opacity-75">{sectionTag}</span>
+          <span className="opacity-80">{sectionTag}</span>
           <span
             className={`rounded-full px-2.5 py-0.5 font-semibold ${
               isBrand
                 ? 'bg-white/15 text-[#FFCD00]'
-                : 'bg-[#EAF5EF] text-[#136F43]'
+                : 'bg-[#FEF2F4] text-[#C8102E]'
             }`}
           >
             {String(slideIndex + 1).padStart(2, '0')} / {String(totalSlides).padStart(2, '0')}
@@ -269,10 +289,10 @@ function formatKpiValue(kpi) {
 }
 
 function buildBudgetDonutSlices(items) {
-  const cx = 110;
-  const cy = 110;
-  const rInner = 56;
-  const rOuter = 90;
+  const cx = 130;
+  const cy = 130;
+  const rInner = 70;
+  const rOuter = 112;
   const total = Math.max(
     0.01,
     items.reduce((acc, it) => acc + (Number(it.amount) || 0), 0)
@@ -280,8 +300,8 @@ function buildBudgetDonutSlices(items) {
   let cursor = -90;
   return items.map((item, idx) => {
     const angle = (item.amount / total) * 360;
-    const start = ((cursor + 1.2) * Math.PI) / 180;
-    const end = ((cursor + angle - 1.2) * Math.PI) / 180;
+    const start = ((cursor + 1.4) * Math.PI) / 180;
+    const end = ((cursor + angle - 1.4) * Math.PI) / 180;
     cursor += angle;
     const largeArc = end - start > Math.PI ? 1 : 0;
     const x1 = cx + rOuter * Math.cos(start);
@@ -303,9 +323,7 @@ function buildBudgetDonutSlices(items) {
 export function buildDeckSlides(content) {
   const vis = content?.visibleSections || {};
   const heroFarmSrc = content?.images?.heroFarmUrl || HERO_FARM;
-  const productSrc = content?.images?.productShowcaseUrl || PRODUCT_SHOWCASE;
   const livestreamSrc = content?.images?.livestreamUrl || LIVESTREAM_IMG;
-  const persona = { ...TARGET_PERSONA, ...(content?.persona || {}) };
   const zaloOa = { ...ZALO_OA_FLOW, ...(content?.zaloOa || {}) };
   const skuPricing = content?.skuPricing || [];
   const monthlyForecast = content?.monthlyForecast || [];
@@ -314,15 +332,33 @@ export function buildDeckSlides(content) {
   const channels = content?.channels || [];
   const academic = content?.academic || {};
 
+  const kpiRev = heroKpis[0];
+  const kpiOrders = heroKpis[1];
+  const kpiBudget = heroKpis[2];
+  const kpiProfit = heroKpis[3] || heroKpis[2];
+
   const topKeywords = [...KEYWORDS_DATA]
     .sort((a, b) => b.volume - a.volume)
-    .slice(0, 6);
+    .slice(0, 5);
   const maxKwVol = Math.max(1, ...topKeywords.map((k) => k.volume));
 
   const budgetTotal = BUDGET_ALLOCATION.reduce((s, b) => s + b.amount, 0);
   const budgetSlices = buildBudgetDonutSlices(BUDGET_ALLOCATION);
 
+  const corePnlRows = PNL_SUMMARY_ROWS.filter((r) =>
+    [
+      'Sản lượng bán (lon)',
+      'Doanh thu dự kiến (VNĐ)',
+      'Giá vốn hàng bán – COGS (295K/lon)',
+      'Lợi nhuận gộp (84K/lon)',
+      'Chi phí Ads & truyền thông',
+      'Phí sàn, voucher, đóng gói',
+      'Lợi nhuận ròng ước tính'
+    ].includes(r.label)
+  );
+
   const allSlides = [
+    /* 01 — Bìa đề tài */
     {
       id: 'cover',
       num: '00',
@@ -344,129 +380,68 @@ export function buildDeckSlides(content) {
           <div className="grid h-full grid-cols-12 items-center gap-10">
             <div className="col-span-7 flex flex-col justify-center">
               <SlideBlock index={0}>
-                <div className="inline-flex items-center gap-3 rounded-full border border-white/25 bg-white/95 px-4 py-1.5 shadow-lg">
-                  <img
-                    src={LOGO_SM}
-                    alt="Nutifood"
-                    className="h-6 w-auto object-contain"
-                    draggable={false}
-                  />
+                <div className="inline-flex items-center gap-3 rounded-full bg-white/95 px-4 py-1.5 shadow-lg">
+                  <img src={LOGO_SM} alt="Nutifood" className="h-6 w-auto object-contain" draggable={false} />
                   <span className="h-4 w-px bg-black/15" />
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#136F43]">
+                  <span className="text-[12px] font-bold uppercase tracking-[0.12em] text-[#C8102E]">
                     {content.heroEyebrow}
                   </span>
                 </div>
               </SlideBlock>
 
               <SlideBlock index={1}>
-                <h1 className="mt-7 font-display text-[56px] font-semibold leading-[1.03] tracking-[-0.035em] text-white">
+                <h1 className="mt-8 font-display text-[58px] font-semibold leading-[1.04] tracking-[-0.035em] text-white">
                   {content.heroTitlePrefix}{' '}
-                  <span className="relative inline-block">
-                    {content.heroTitleHighlight}
-                    <svg
-                      viewBox="0 0 220 18"
-                      fill="none"
-                      className="pointer-events-none absolute -bottom-1.5 left-0 h-3.5 w-full"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="M4 5C62 15.5 148 15.5 216 4.5"
-                        stroke="#FFCD00"
-                        strokeWidth="4.5"
-                        strokeLinecap="round"
-                      />
-                    </svg>
-                  </span>{' '}
-                  <span className="text-[#FFCD00]">{content.heroTitleAccent}</span>
+                  <span className="text-emerald-200">{content.heroTitleHighlight}</span>
+                  <br />
+                  <span className="mt-2 inline-block rounded-2xl bg-[#C8102E] px-4 py-1 text-[#FFCD00] shadow-xl">
+                    {content.heroTitleAccent}
+                  </span>
                 </h1>
               </SlideBlock>
 
               <SlideBlock index={2}>
-                <p className="mt-6 max-w-[590px] text-[17px] leading-[1.6] text-emerald-50/90">
-                  {content.heroSubtitle}
+                <p className="mt-6 text-[20px] font-medium leading-snug text-emerald-50/95">
+                  Kế hoạch bán hàng TMĐT 3 tháng cho trẻ trên 1 tuổi (lon 850g/900g).
                 </p>
               </SlideBlock>
 
               <SlideBlock index={3}>
-                <div className="mt-8 grid max-w-[600px] grid-cols-3 gap-3.5">
-                  <div className="rounded-2xl border border-white/25 bg-white/10 px-4 py-3 backdrop-blur-md">
-                    <div className="text-[10.5px] font-semibold uppercase tracking-[0.1em] text-emerald-100/80">
-                      Học phần
-                    </div>
-                    <div className="mt-1 text-[13.5px] font-semibold text-white">
-                      {academic.subject || 'Thương mại điện tử'}
-                    </div>
-                  </div>
-                  <div className="rounded-2xl border border-white/25 bg-white/10 px-4 py-3 backdrop-blur-md">
-                    <div className="text-[10.5px] font-semibold uppercase tracking-[0.1em] text-emerald-100/80">
-                      Quy mô đề tài
-                    </div>
-                    <div className="mt-1 text-[13.5px] font-semibold text-[#FFCD00] tabular-nums">
-                      3 Tháng · 420 Lon
-                    </div>
-                  </div>
-                  <div className="rounded-2xl border border-white/25 bg-white/10 px-4 py-3 backdrop-blur-md">
-                    <div className="text-[10.5px] font-semibold uppercase tracking-[0.1em] text-emerald-100/80">
-                      Niên khóa
-                    </div>
-                    <div className="mt-1 text-[13.5px] font-semibold text-white tabular-nums">
-                      {academic.academicYear || '2025 – 2028'}
-                    </div>
-                  </div>
-                </div>
-              </SlideBlock>
-
-              <SlideBlock index={4}>
-                <div className="mt-6 flex items-center gap-3 text-[12.5px] text-emerald-100/90">
-                  <Users className="h-4 w-4 text-[#FFCD00]" strokeWidth={1.7} />
-                  <span>
-                    Nhóm thực hiện: <strong className="text-white">10 thành viên</strong> &middot; Điều phối &amp; thiết kế web:{' '}
-                    <strong className="text-white">{content.footerAuthor}</strong>
+                <div className="mt-9 flex flex-wrap gap-3">
+                  <span className="rounded-full border border-white/25 bg-white/12 px-5 py-2.5 text-[14px] font-semibold text-[#FFCD00]">
+                    3 tháng · 420 lon
+                  </span>
+                  <span className="rounded-full border border-white/25 bg-white/12 px-5 py-2.5 text-[14px] font-semibold text-white">
+                    Shopee · TikTok · Lazada
+                  </span>
+                  <span className="rounded-full border border-white/25 bg-white/12 px-5 py-2.5 text-[14px] font-semibold text-white">
+                    Nhóm 10 thành viên · {content.footerAuthor}
                   </span>
                 </div>
               </SlideBlock>
             </div>
 
-            <div className="col-span-5 relative flex items-center justify-center">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-4 -rotate-6 rounded-[32px] border border-white/25 bg-white/10"
-              />
-              <SlideBlock index={2} className="relative w-full max-w-[400px]">
-                <div className="relative overflow-hidden rounded-[28px] border border-white/35 shadow-[0_28px_70px_-15px_rgba(0,0,0,0.45)]">
+            <div className="col-span-5 flex flex-col items-center justify-center">
+              <SlideBlock index={2} className="flex flex-col items-center">
+                <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#D99B26]/40 bg-[#FFF8DB] px-4 py-1.5 text-[12px] font-bold text-[#8A5A00] shadow-lg">
+                  <FlaskConical className="h-3.5 w-3.5" strokeWidth={2} />
+                  <span>FDI · Bằng sáng chế USPTO</span>
+                </div>
+                <div className="relative flex items-center justify-center">
+                  <div
+                    aria-hidden="true"
+                    className="hero-can-spotlight pointer-events-none absolute -inset-6 rounded-full opacity-95"
+                  />
                   <img
-                    src={heroFarmSrc}
-                    alt="Trang trại bò sữa Nutifood"
-                    className="h-[465px] w-full object-cover object-center"
+                    src={PRODUCT_CAN}
+                    alt="Lon sữa bột Nutifood GrowPLUS+ Đỏ 900g"
+                    className="product-drop-shadow relative z-10 h-[405px] w-auto select-none object-contain"
                     draggable={false}
                   />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0B4D2E]/15 via-transparent to-[#0B3D24]/65" />
                 </div>
-
-                <div className="absolute -left-8 top-10 rounded-2xl border border-white/85 bg-white/95 px-4 py-3 text-[#0C1B14] shadow-xl">
-                  <div className="flex items-center gap-2 text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#136F43]">
-                    <FlaskConical className="h-3.5 w-3.5" strokeWidth={1.8} />
-                    <span>Công thức FDI (USPTO)</span>
-                  </div>
-                  <div className="mt-1 font-display text-[15px] font-semibold">
-                    Đề kháng · Tiêu hóa tốt
-                  </div>
-                  <div className="mt-0.5 text-[11px] text-[#465950]">
-                    2&apos;-FL HMO + FOS/Inulin + MCT
-                  </div>
-                </div>
-
-                <div className="absolute -bottom-5 -right-5 rounded-2xl border border-white/25 bg-[#0C1B14]/90 px-4 py-3 text-white shadow-xl backdrop-blur-md">
-                  <div className="flex items-center gap-1.5 text-[10.5px] font-semibold text-[#FFCD00]">
-                    <Trophy className="h-3.5 w-3.5" strokeWidth={1.8} />
-                    <span>Chứng nhận NielsenIQ</span>
-                  </div>
-                  <div className="mt-1 font-display text-[19px] font-semibold tabular-nums">
-                    Top đầu 2019–2024
-                  </div>
-                  <div className="text-[11px] text-emerald-100/80">
-                    Sữa bột trẻ em tại Việt Nam
-                  </div>
+                <div className="mt-3 inline-flex items-center gap-2 rounded-full border border-white/25 bg-[#0C1B14]/88 px-4 py-1.5 text-[12.5px] font-semibold text-white shadow-lg">
+                  <Trophy className="h-3.5 w-3.5 text-[#FFCD00]" strokeWidth={2} />
+                  <span>NielsenIQ 2019–2024: Top đầu sữa trẻ em VN</span>
                 </div>
               </SlideBlock>
             </div>
@@ -475,188 +450,651 @@ export function buildDeckSlides(content) {
       )
     },
 
+    /* 02 — 3 KPI mục tiêu & 3 sàn */
     {
       id: 'kpis',
       num: '01',
       sectionKey: null,
-      sectionTag: 'Mục tiêu & Phân bổ kênh',
-      title: '4 chỉ số mục tiêu & cơ cấu 3 sàn TMĐT',
-      subtitle: 'Quy mô gian hàng khởi chạy trong 3 tháng · Đơn giá TB 379.000đ/lon (850g/900g)',
-      shortTitle: 'Mục tiêu & 4 KPI',
+      sectionTag: 'Mục tiêu & 3 Sàn',
+      title: 'Mục tiêu 159,18 Tr doanh thu từ 3 sàn TMĐT',
+      subtitle: 'Quy mô shop 3 tháng',
+      shortTitle: '3 KPI & 3 Sàn',
       theme: 'light',
-      render: ({ slideIndex, totalSlides }) => (
-        <SlideShell
-          theme="light"
-          num="01"
-          sectionTag="Mục tiêu & Phân bổ kênh"
-          title="4 chỉ số mục tiêu & cơ cấu 3 sàn TMĐT"
-          subtitle="Quy mô gian hàng khởi chạy trong 3 tháng · Đơn giá TB 379.000đ/lon (850g/900g)"
-          slideIndex={slideIndex}
-          totalSlides={totalSlides}
-        >
-          <div className="flex h-full flex-col justify-between gap-6">
-            <SlideBlock index={0} className="grid grid-cols-4 gap-5">
-              {heroKpis.slice(0, 4).map((kpi, idx) => {
-                const accents = [
-                  'border-t-[#C8102E] text-[#C8102E]',
-                  'border-t-[#0F294A] text-[#0F294A]',
-                  'border-t-[#D99B26] text-[#B45309]',
-                  'border-t-[#136F43] text-[#136F43]'
-                ];
-                return (
+      render: ({ slideIndex, totalSlides }) => {
+        const cards = [
+          { val: formatKpiValue(kpiRev), label: 'Doanh thu 3 tháng', sub: 'Giá bán TB 379.000đ/lon', kind: 'Mục tiêu', cls: 'border-t-[#C8102E] text-[#C8102E]', badge: 'bg-[#FEF2F4] text-[#C8102E]' },
+          { val: formatKpiValue(kpiOrders), label: 'Sản lượng bán', sub: 'T1: 80 → T2: 140 → T3: 200', kind: 'Mục tiêu', cls: 'border-t-[#0C1B14] text-[#0C1B14]', badge: 'bg-[#FEF2F4] text-[#C8102E]' },
+          { val: formatKpiValue(kpiProfit), label: 'Lãi ròng ước tính', sub: `Ngân sách VH & MKT: ${formatDecimalVi(kpiBudget?.target ?? 29.6, 1)} Tr`, kind: 'Giả định', cls: 'border-t-[#136F43] text-[#136F43]', badge: 'bg-[#FFF8DB] text-[#8A5A00]' }
+        ];
+        return (
+          <SlideShell
+            theme="light"
+            num="01"
+            sectionTag="Mục tiêu & 3 Sàn"
+            title="Mục tiêu 159,18 Tr doanh thu từ 3 sàn TMĐT"
+            subtitle="Quy mô shop 3 tháng"
+            slideIndex={slideIndex}
+            totalSlides={totalSlides}
+          >
+            <div className="flex h-full flex-col justify-between gap-7 py-2">
+              <SlideBlock index={0} className="grid grid-cols-3 gap-6">
+                {cards.map((c) => (
                   <div
-                    key={`${kpi.label}-${idx}`}
-                    className={`rounded-2xl border border-black/[0.06] border-t-4 bg-white p-6 shadow-sm ${accents[idx % 4]}`}
+                    key={c.label}
+                    className={`rounded-3xl border border-black/[0.06] border-t-[5px] bg-white p-7 shadow-sm ${c.cls}`}
                   >
-                    <div className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#465950]">
-                      KPI 0{idx + 1}
+                    <span className={`inline-block rounded-full px-3 py-1 text-[12px] font-semibold ${c.badge}`}>
+                      {c.kind}
+                    </span>
+                    <div className="mt-4 font-display text-[52px] font-semibold leading-none tracking-[-0.03em] tabular-nums">
+                      {c.val}
                     </div>
-                    <div className="mt-3 font-display text-[42px] font-semibold leading-none tracking-[-0.03em] tabular-nums">
-                      {formatKpiValue(kpi)}
+                    <div className="mt-3 text-[18px] font-semibold text-[#0C1B14]">
+                      {c.label}
                     </div>
-                    <div className="mt-3 text-[13.5px] font-medium leading-snug text-[#0C1B14]">
-                      {kpi.label}
+                    <div className="mt-1 text-[14px] text-[#33453D] tabular-nums">
+                      {c.sub}
                     </div>
                   </div>
-                );
-              })}
-            </SlideBlock>
+                ))}
+              </SlideBlock>
 
-            <SlideBlock index={1} className="rounded-3xl border border-black/[0.06] bg-white/90 p-7 shadow-sm">
-              <div className="mb-5 flex items-center justify-between">
-                <div>
-                  <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#136F43]">
-                    Phân bổ doanh thu mục tiêu theo sàn
-                  </div>
-                  <h3 className="mt-0.5 font-display text-[21px] font-semibold text-[#0C1B14]">
-                    {content.overviewChartHeadline}
-                  </h3>
+              <SlideBlock index={1} className="rounded-3xl border border-black/[0.06] bg-white p-7 shadow-sm">
+                <div className="mb-5 text-[12px] font-bold uppercase tracking-[0.12em] text-[#136F43]">
+                  Shopee &amp; TikTok Shop đóng góp 90% doanh thu
                 </div>
-                <span className="rounded-full bg-[#EAF5EF] px-3.5 py-1.5 text-[12px] font-semibold text-[#136F43] tabular-nums">
-                  Tổng: 159,18 Tr VNĐ · 420 lon
-                </span>
-              </div>
-
-              <div className="grid grid-cols-3 gap-5">
-                {channels.slice(0, 3).map((ch, idx) => {
-                  const Icon = CHANNEL_ICONS[idx % CHANNEL_ICONS.length];
-                  return (
-                    <div
-                      key={ch.name}
-                      className={`rounded-2xl border p-5 ${
-                        idx === 0
-                          ? 'border-[#136F43]/30 bg-[#EAF5EF]/60'
-                          : 'border-black/[0.06] bg-[#F8FBF9]'
-                      }`}
-                    >
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-2.5">
+                <div className="space-y-4">
+                  {channels.slice(0, 3).map((ch, idx) => {
+                    const Icon = CHANNEL_ICONS[idx % CHANNEL_ICONS.length];
+                    const color = CHANNEL_COLORS[idx % 3];
+                    return (
+                      <div key={ch.name} className="grid grid-cols-[190px_1fr_210px] items-center gap-5">
+                        <div className="flex items-center gap-3">
                           <span
-                            className="flex h-9 w-9 items-center justify-center rounded-xl text-white"
-                            style={{ backgroundColor: CHANNEL_COLORS[idx % 3] }}
+                            className="flex h-10 w-10 items-center justify-center rounded-xl text-white"
+                            style={{ backgroundColor: color }}
                           >
-                            <Icon className="h-4 w-4" strokeWidth={1.8} />
+                            <Icon className="h-5 w-5" strokeWidth={1.8} />
                           </span>
-                          <div>
-                            <div className="font-display text-[17px] font-semibold text-[#0C1B14]">
-                              {ch.name}
-                            </div>
-                            <div className="text-[11.5px] text-[#465950] tabular-nums">
-                              {formatMillions(ch.revenue)} · {formatNumber(ch.orders)} lon
-                            </div>
-                          </div>
+                          <span className="font-display text-[18px] font-semibold text-[#0C1B14]">
+                            {ch.name}
+                          </span>
                         </div>
-                        <span
-                          className="font-display text-[26px] font-semibold tabular-nums"
-                          style={{ color: CHANNEL_COLORS[idx % 3] }}
-                        >
-                          {ch.share}%
-                        </span>
+                        <div className="h-4 w-full overflow-hidden rounded-full bg-black/[0.06]">
+                          <div
+                            className="h-full rounded-full"
+                            style={{ width: `${ch.share}%`, backgroundColor: color }}
+                          />
+                        </div>
+                        <div className="text-right font-display text-[17px] font-semibold tabular-nums" style={{ color }}>
+                          {ch.share}% · {formatNumber(ch.orders)} lon
+                        </div>
                       </div>
-
-                      <div className="mt-4 h-2.5 w-full overflow-hidden rounded-full bg-black/[0.07]">
-                        <div
-                          className="h-full rounded-full"
-                          style={{
-                            width: `${Math.min(100, Math.max(8, Number(ch.share) || 0))}%`,
-                            backgroundColor: CHANNEL_COLORS[idx % 3]
-                          }}
-                        />
-                      </div>
-
-                      <p className="mt-3 text-[12.5px] leading-relaxed text-[#465950]">
-                        {ch.detail}
-                      </p>
-                    </div>
-                  );
-                })}
-              </div>
-            </SlideBlock>
-          </div>
-        </SlideShell>
-      )
+                    );
+                  })}
+                </div>
+              </SlideBlock>
+            </div>
+          </SlideShell>
+        );
+      }
     },
 
+    /* 03 — Phần 1: Lý do & Phạm vi */
     {
-      id: 'overview-part1',
+      id: 'overview-why',
       num: '02',
       sectionKey: 'overview',
       sectionTag: 'Phần 1 · Tổng quan đề tài',
-      title: 'Lý do, mục đích, phạm vi & phương pháp',
-      subtitle: 'Phụ trách chuyên đề: Nguyễn Đăng Khôi (MSSV: 23002305)',
-      shortTitle: 'Tổng quan đề tài',
+      title: 'Vì sao chọn Nutifood GrowPLUS+ Đỏ?',
+      subtitle: 'Nguyễn Đăng Khôi · 23002305',
+      shortTitle: 'Lý do & Phạm vi',
       theme: 'light',
       render: ({ slideIndex, totalSlides }) => (
         <SlideShell
           theme="light"
           num="02"
           sectionTag="Phần 1 · Tổng quan đề tài"
-          title="Lý do, mục đích, phạm vi & phương pháp"
-          subtitle="Phụ trách chuyên đề: Nguyễn Đăng Khôi (MSSV: 23002305)"
+          title="Vì sao chọn Nutifood GrowPLUS+ Đỏ?"
+          subtitle="Nguyễn Đăng Khôi · 23002305"
           slideIndex={slideIndex}
           totalSlides={totalSlides}
         >
-          <div className="grid h-full grid-cols-2 grid-rows-2 gap-5">
-            {PROJECT_OVERVIEW_TABS.slice(0, 4).map((tab, idx) => (
-              <SlideBlock
-                key={tab.id}
-                index={idx}
-                className="flex flex-col rounded-2xl border border-black/[0.06] bg-white/95 p-6 shadow-sm"
-              >
-                <div className="flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#136F43] font-display text-[13px] font-semibold text-white tabular-nums">
-                      0{idx + 1}
-                    </span>
-                    <div>
-                      <div className="text-[10.5px] font-semibold uppercase tracking-[0.1em] text-[#136F43]">
-                        {tab.tabLabel}
-                      </div>
-                      <h3 className="font-display text-[17.5px] font-semibold leading-tight text-[#0C1B14]">
-                        {tab.title}
-                      </h3>
-                    </div>
-                  </div>
-                  <span className="rounded-full bg-[#EAF5EF] px-2.5 py-0.5 text-[11px] font-semibold text-[#136F43] tabular-nums">
-                    {tab.items.length} ý chính
-                  </span>
-                </div>
-
-                <div className="mt-4 grid flex-1 grid-cols-2 gap-2.5">
-                  {tab.items.slice(0, 4).map((item) => (
-                    <div
-                      key={item.heading}
-                      className="rounded-xl border border-black/[0.05] bg-[#F5FAF7] px-3.5 py-2.5"
-                    >
-                      <div className="text-[12px] font-semibold text-[#0C1B14]">
-                        {item.heading}
-                      </div>
-                      <p className="mt-1 line-clamp-3 text-[11.5px] leading-snug text-[#465950]">
-                        {item.detail}
-                      </p>
+          <div className="grid h-full grid-cols-12 items-stretch gap-7 py-2">
+            <SlideBlock index={0} className="col-span-6 flex flex-col justify-between rounded-3xl border border-[#C8102E]/20 bg-white p-8 shadow-sm">
+              <div>
+                <span className="rounded-full bg-[#FEF2F4] px-3.5 py-1 text-[12px] font-bold uppercase tracking-[0.08em] text-[#C8102E]">
+                  3 Lý do cốt lõi
+                </span>
+                <div className="mt-6 space-y-5">
+                  {[
+                    'Đúng nhu cầu: trẻ suy dinh dưỡng, thấp còi.',
+                    'Nhu cầu lặp lại cao: 1–2 lon mỗi tháng.',
+                    'Phù hợp sàn TMĐT: dễ so sánh giá & review.'
+                  ].map((text, idx) => (
+                    <div key={text} className="flex items-center gap-4">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#C8102E] font-display text-[16px] font-bold text-white tabular-nums">
+                        0{idx + 1}
+                      </span>
+                      <span className="text-[19px] font-semibold leading-snug text-[#0C1B14]">
+                        {text}
+                      </span>
                     </div>
                   ))}
                 </div>
+              </div>
+              <div className="mt-6 flex items-center gap-4 rounded-2xl bg-[#F4FAF6] px-5 py-3.5">
+                <img src={PRODUCT_CAN} alt="GrowPLUS+ Đỏ" className="h-20 w-auto object-contain drop-shadow-md" draggable={false} />
+                <div className="text-[15px] font-medium text-[#33453D]">
+                  SKU trọng tâm: <strong className="text-[#0C1B14]">lon 850g &amp; 900g</strong> (trẻ trên 1 tuổi)
+                </div>
+              </div>
+            </SlideBlock>
+
+            <SlideBlock index={1} className="col-span-6 flex flex-col justify-between gap-4">
+              {[
+                { tag: 'Sản phẩm & Khách hàng', value: 'Trẻ 1+ tuổi · Phụ huynh 25–38 tuổi', sub: 'Tập trung người mua online tại đô thị' },
+                { tag: 'Kênh phân phối', value: 'Shopee · TikTok Shop · Lazada', sub: '3 sàn TMĐT lớn nhất Việt Nam' },
+                { tag: 'Phương pháp nghiên cứu', value: 'Dữ liệu thứ cấp + Khảo sát + Quan sát sàn', sub: 'Nguồn: NutiFood, Metric.vn, NielsenIQ' }
+              ].map((box, idx) => (
+                <div
+                  key={box.tag}
+                  className="flex flex-1 flex-col justify-center rounded-3xl border border-black/[0.06] bg-white px-8 py-6 shadow-sm"
+                >
+                  <div className="text-[12px] font-bold uppercase tracking-[0.12em] text-[#136F43]">
+                    Phạm vi 0{idx + 1} · {box.tag}
+                  </div>
+                  <div className="mt-2 font-display text-[22px] font-semibold text-[#0C1B14]">
+                    {box.value}
+                  </div>
+                  <div className="mt-1 text-[14.5px] text-[#33453D]">{box.sub}</div>
+                </div>
+              ))}
+            </SlideBlock>
+          </div>
+        </SlideShell>
+      )
+    },
+
+    /* 04 — Phần 2A: Thương hiệu & So sánh quy cách */
+    {
+      id: 'brand-heritage',
+      num: '03',
+      sectionKey: 'overview',
+      sectionTag: 'Phần 2A · Thương hiệu & Quy cách',
+      title: 'NutiFood 25+ năm & 2 dạng bao bì chủ lực',
+      subtitle: 'Huỳnh Vũ Uyên Thy · 23003374',
+      shortTitle: 'Thương hiệu & Bao bì',
+      theme: 'light',
+      render: ({ slideIndex, totalSlides }) => (
+        <SlideShell
+          theme="light"
+          num="03"
+          sectionTag="Phần 2A · Thương hiệu & Quy cách"
+          title="NutiFood 25+ năm & 2 dạng bao bì chủ lực"
+          subtitle="Huỳnh Vũ Uyên Thy · 23003374"
+          slideIndex={slideIndex}
+          totalSlides={totalSlides}
+        >
+          <div className="grid h-full grid-cols-12 items-stretch gap-6 py-2">
+            <SlideBlock index={0} className="col-span-6 flex flex-col justify-between gap-4">
+              <div className="relative h-[300px] overflow-hidden rounded-3xl border border-black/[0.06] shadow-sm">
+                <img
+                  src={heroFarmSrc}
+                  alt="Trang trại bò sữa Nutifood"
+                  className="h-full w-full object-cover object-center"
+                  draggable={false}
+                />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0C1B14]/82 via-[#0C1B14]/25 to-transparent" />
+                <div className="absolute left-6 top-6 inline-flex items-center gap-2.5 rounded-full bg-white/95 px-4 py-1.5 shadow-md">
+                  <img src={LOGO_SM} alt="Nutifood" className="h-5 w-auto object-contain" draggable={false} />
+                  <span className="h-3.5 w-px bg-black/15" />
+                  <span className="text-[12px] font-bold text-[#C8102E]">{BRAND_PROFILE.foundedDate}</span>
+                </div>
+                <div className="absolute bottom-5 left-6 right-6 text-white">
+                  <div className="font-display text-[23px] font-semibold">
+                    {BRAND_PROFILE.companyName}
+                  </div>
+                </div>
+              </div>
+
+              <div className="grid flex-1 grid-cols-2 gap-4">
+                <div className="flex flex-col justify-center rounded-2xl border border-[#136F43]/20 bg-[#EAF5EF]/80 p-5">
+                  <div className="text-[12px] font-bold uppercase text-[#136F43]">Thực tế · NielsenIQ</div>
+                  <div className="mt-1.5 font-display text-[21px] font-semibold text-[#0C1B14]">
+                    Top đầu 2019–2024
+                  </div>
+                  <div className="mt-1 text-[13.5px] text-[#33453D]">Thị phần sữa bột trẻ em VN</div>
+                </div>
+                <div className="flex flex-col justify-center rounded-2xl border border-[#D99B26]/35 bg-[#FFF8DB] p-5">
+                  <div className="text-[12px] font-bold uppercase text-[#8A5A00]">Thực tế · USPTO</div>
+                  <div className="mt-1.5 font-display text-[21px] font-semibold text-[#0C1B14]">
+                    Bằng sáng chế Mỹ
+                  </div>
+                  <div className="mt-1 text-[13.5px] text-[#33453D]">Công thức FDI độc quyền</div>
+                </div>
+              </div>
+            </SlideBlock>
+
+            <SlideBlock index={1} className="col-span-6 grid grid-cols-2 gap-5">
+              <div className="flex flex-col justify-between rounded-3xl border border-[#C8102E]/25 bg-[#FEF2F4]/70 p-6">
+                <div className="flex h-[250px] items-center justify-center rounded-2xl bg-white/85 p-3">
+                  <img src={PRODUCT_CAN} alt="Sữa bột lon thiếc" className="product-drop-shadow h-52 w-auto object-contain" draggable={false} />
+                </div>
+                <div className="mt-5">
+                  <span className="rounded-full bg-[#C8102E] px-3 py-1 text-[11.5px] font-semibold text-white">
+                    SKU chủ lực
+                  </span>
+                  <div className="mt-2.5 font-display text-[21px] font-semibold text-[#0C1B14]">
+                    Sữa bột lon thiếc
+                  </div>
+                  <div className="mt-1 text-[15px] text-[#33453D]">
+                    850g &amp; 900g · Uống tại nhà
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex flex-col justify-between rounded-3xl border border-black/[0.07] bg-white p-6 shadow-sm">
+                <div className="flex h-[250px] items-center justify-center rounded-2xl bg-[#F4FAF6] p-3">
+                  <img src={PRODUCT_RTD} alt="Sữa pha sẵn hộp giấy" className="product-drop-shadow h-48 w-auto object-contain" draggable={false} />
+                </div>
+                <div className="mt-5">
+                  <span className="rounded-full bg-[#EAF5EF] px-3 py-1 text-[11.5px] font-semibold text-[#136F43]">
+                    Bán kèm
+                  </span>
+                  <div className="mt-2.5 font-display text-[21px] font-semibold text-[#0C1B14]">
+                    Sữa pha sẵn hộp
+                  </div>
+                  <div className="mt-1 text-[15px] text-[#33453D]">
+                    110ml &amp; 180ml · Đi học tiện lợi
+                  </div>
+                </div>
+              </div>
+            </SlideBlock>
+          </div>
+        </SlideShell>
+      )
+    },
+
+    /* 05 — Phần 2B: Công thức FDI & 3 lợi ích */
+    {
+      id: 'product-fdi',
+      num: '04',
+      sectionKey: 'overview',
+      sectionTag: 'Phần 2B · Công thức FDI',
+      title: '3 lợi ích cốt lõi từ công thức FDI',
+      subtitle: 'CBSP 56-26/NTF/2025',
+      shortTitle: 'Công thức FDI',
+      theme: 'light',
+      render: ({ slideIndex, totalSlides }) => (
+        <SlideShell
+          theme="light"
+          num="04"
+          sectionTag="Phần 2B · Công thức FDI"
+          title="3 lợi ích cốt lõi từ công thức FDI"
+          subtitle="CBSP 56-26/NTF/2025"
+          slideIndex={slideIndex}
+          totalSlides={totalSlides}
+        >
+          <div className="grid h-full grid-cols-12 items-center gap-8 py-2">
+            <SlideBlock index={0} className="col-span-5 flex flex-col items-center justify-center">
+              <div className="relative flex h-[380px] w-full items-center justify-center rounded-3xl bg-gradient-to-br from-white via-[#FFF7F8] to-[#EAF5EF] p-4">
+                <div aria-hidden="true" className="hero-can-spotlight pointer-events-none absolute inset-4 rounded-full" />
+                <img src={PRODUCT_CAN} alt="Lon Nutifood GrowPLUS+ Đỏ 900g" className="product-drop-shadow relative z-10 h-[320px] w-auto object-contain" draggable={false} />
+              </div>
+              <div className="mt-3 text-center text-[13.5px] font-medium text-[#33453D]">
+                <strong className="text-[#C8102E]">FDI</strong> = Nền tảng Tiêu hóa &amp; Miễn dịch
+              </div>
+            </SlideBlock>
+
+            <SlideBlock index={1} className="col-span-7 flex flex-col gap-4">
+              {[
+                { num: '01', title: 'Tăng cân khỏe mạnh', nutrients: 'MCT · Đạm · Lysin', note: 'Năng lượng nhanh, hỗ trợ ăn ngon & hấp thu.', color: '#C8102E', bg: 'bg-[#FEF2F4]' },
+                { num: '02', title: 'Đề kháng vững vàng', nutrients: "2'-FL HMO · Kẽm · Sắt", note: 'Hỗ trợ sức khỏe đường ruột & miễn dịch.', color: '#136F43', bg: 'bg-[#EAF5EF]' },
+                { num: '03', title: 'Tiêu hóa & Chiều cao', nutrients: 'FOS/Inulin · DHA · Canxi & D3', note: 'Giảm táo bón, hỗ trợ xương chắc & não bộ.', color: '#8A5A00', bg: 'bg-[#FFF8DB]' }
+              ].map((b) => (
+                <div key={b.num} className="flex items-center gap-5 rounded-3xl border border-black/[0.06] bg-white px-7 py-6 shadow-sm">
+                  <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl font-display text-[22px] font-bold text-white tabular-nums" style={{ backgroundColor: b.color }}>
+                    {b.num}
+                  </span>
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-3">
+                      <h3 className="font-display text-[22px] font-semibold text-[#0C1B14]">{b.title}</h3>
+                      <span className={`rounded-full px-3 py-1 text-[12.5px] font-semibold ${b.bg}`} style={{ color: b.color }}>
+                        {b.nutrients}
+                      </span>
+                    </div>
+                    <p className="mt-1.5 text-[15.5px] text-[#33453D]">{b.note}</p>
+                  </div>
+                </div>
+              ))}
+
+              <div className="flex items-center gap-2.5 rounded-2xl border border-black/[0.06] bg-white/85 px-5 py-3 text-[13.5px] text-[#33453D]">
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#136F43]" strokeWidth={2} />
+                <span>Thực phẩm dùng cho chế độ ăn đặc biệt — <strong>không thay thế thuốc chữa bệnh</strong>.</span>
+              </div>
+            </SlideBlock>
+          </div>
+        </SlideShell>
+      )
+    },
+
+    /* 06 — Phần 3A: Quy mô thị trường sữa online */
+    {
+      id: 'market-scale',
+      num: '05',
+      sectionKey: 'pillarsMarket',
+      sectionTag: 'Phần 3A · Thị trường sữa VN',
+      title: 'Sữa công thức TMĐT tăng +63%, dồn về Shop Mall',
+      subtitle: 'Thực tế · Metric.vn 2024–2025',
+      shortTitle: 'Quy mô thị trường',
+      theme: 'brand',
+      render: ({ slideIndex, totalSlides }) => (
+        <SlideShell
+          theme="brand"
+          num="05"
+          sectionTag="Phần 3A · Thị trường sữa VN"
+          title="Sữa công thức TMĐT tăng +63%, dồn về Shop Mall"
+          subtitle="Thực tế · Metric.vn 2024–2025"
+          slideIndex={slideIndex}
+          totalSlides={totalSlides}
+        >
+          <div className="flex h-full flex-col justify-between gap-7 py-2">
+            <SlideBlock index={0} className="grid grid-cols-2 gap-6">
+              {[
+                { val: '133.000 tỷ', label: 'Quy mô ngành sữa Việt Nam (2025)' },
+                { val: '+63%', label: 'Tăng trưởng sữa công thức trên TMĐT' },
+                { val: '84,7%', label: 'Doanh thu sữa nước từ Shop Mall' },
+                { val: '73%+', label: 'Đơn hàng online qua điện thoại' }
+              ].map((stat) => (
+                <div
+                  key={stat.label}
+                  className="rounded-3xl border border-white/25 bg-white/12 px-8 py-7 backdrop-blur-md"
+                >
+                  <div className="font-display text-[54px] font-semibold leading-none tracking-[-0.03em] text-[#FFCD00] tabular-nums">
+                    {stat.val}
+                  </div>
+                  <div className="mt-3 text-[18px] font-medium text-white">
+                    {stat.label}
+                  </div>
+                </div>
+              ))}
+            </SlideBlock>
+
+            <SlideBlock index={1} className="grid grid-cols-3 gap-5">
+              {[
+                { tag: 'Cao cấp hóa', val: '+77%', note: 'Phân khúc trên 900.000đ' },
+                { tag: 'Tiện lợi hóa', val: '+130%', note: 'Dòng sữa pha sẵn hộp giấy' },
+                { tag: 'Mua combo', val: '+78%', note: 'Tối ưu phí giao hàng nặng' }
+              ].map((d) => (
+                <div key={d.tag} className="flex items-center justify-between rounded-2xl bg-white px-6 py-5 text-[#0C1B14] shadow-lg">
+                  <div>
+                    <div className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#136F43]">{d.tag}</div>
+                    <div className="mt-0.5 text-[14.5px] text-[#33453D]">{d.note}</div>
+                  </div>
+                  <div className="font-display text-[32px] font-bold text-[#C8102E] tabular-nums">{d.val}</div>
+                </div>
+              ))}
+            </SlideBlock>
+          </div>
+        </SlideShell>
+      )
+    },
+
+    /* 07 — Phần 3B: Chân dung khách hàng */
+    {
+      id: 'persona-profile',
+      num: '06',
+      sectionKey: 'pillarsMarket',
+      sectionTag: 'Phần 3B · Khách hàng mục tiêu',
+      title: 'Phụ huynh trẻ 25–35 tuổi dẫn dắt quyết định mua',
+      subtitle: 'Nguyễn Lưu Thanh Trúc · 23000044',
+      shortTitle: 'Chân dung khách hàng',
+      theme: 'light',
+      render: ({ slideIndex, totalSlides }) => (
+        <SlideShell
+          theme="light"
+          num="06"
+          sectionTag="Phần 3B · Khách hàng mục tiêu"
+          title="Phụ huynh trẻ 25–35 tuổi dẫn dắt quyết định mua"
+          subtitle="Nguyễn Lưu Thanh Trúc · 23000044"
+          slideIndex={slideIndex}
+          totalSlides={totalSlides}
+        >
+          <div className="flex h-full flex-col justify-between gap-6 py-2">
+            <SlideBlock index={0} className="grid grid-cols-3 gap-6">
+              {[
+                { val: '65–70%', label: 'Độ tuổi cốt lõi 25–35', sub: 'Quen mua hàng qua app TMĐT' },
+                { val: '55–60%', label: 'Thu nhập 12–25 Tr/tháng', sub: 'Chuộng combo & freeship' },
+                { val: '75–85%', label: 'Mẹ chọn nhãn sữa', sub: 'Mua lặp lại 1–2 lần/tháng' }
+              ].map((s) => (
+                <div key={s.label} className="rounded-3xl border border-black/[0.06] bg-white p-7 shadow-sm">
+                  <div className="font-display text-[46px] font-semibold leading-none text-[#136F43] tabular-nums">
+                    {s.val}
+                  </div>
+                  <div className="mt-3 text-[18px] font-semibold text-[#0C1B14]">{s.label}</div>
+                  <div className="mt-1 text-[14.5px] text-[#33453D]">{s.sub}</div>
+                </div>
+              ))}
+            </SlideBlock>
+
+            <SlideBlock index={1} className="grid flex-1 grid-cols-2 gap-6">
+              <div className="flex flex-col justify-center rounded-3xl border border-[#C8102E]/20 bg-[#FEF2F4]/80 p-8">
+                <div className="text-[13px] font-bold uppercase tracking-[0.12em] text-[#C8102E]">
+                  3 Nỗi lo lớn nhất
+                </div>
+                <ul className="mt-5 space-y-4">
+                  {[
+                    'Mua nhầm hàng giả, kém chất lượng',
+                    'Hàng cận date, bảo quản kém',
+                    'Lon thiếc móp méo khi giao xa'
+                  ].map((item) => (
+                    <li key={item} className="flex items-center gap-3 text-[20px] font-semibold text-[#0C1B14]">
+                      <span className="h-3 w-3 shrink-0 rounded-full bg-[#C8102E]" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="flex flex-col justify-center rounded-3xl border border-[#136F43]/20 bg-[#EAF5EF]/80 p-8">
+                <div className="text-[13px] font-bold uppercase tracking-[0.12em] text-[#136F43]">
+                  3 Kỳ vọng khi đặt mua
+                </div>
+                <ul className="mt-5 space-y-4">
+                  {[
+                    'Chính hãng 100%, rõ hóa đơn VAT',
+                    'Date mới xuất kho theo FEFO',
+                    'Đóng gói 2 lớp bóng khí + hộp cứng'
+                  ].map((item) => (
+                    <li key={item} className="flex items-center gap-3 text-[20px] font-semibold text-[#0C1B14]">
+                      <CheckCircle2 className="h-5 w-5 shrink-0 text-[#136F43]" strokeWidth={2.2} />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </SlideBlock>
+          </div>
+        </SlideShell>
+      )
+    },
+
+    /* 08 — Phần 3C: 5 yếu tố quyết định mua */
+    {
+      id: 'purchase-factors',
+      num: '07',
+      sectionKey: 'pillarsMarket',
+      sectionTag: 'Phần 3C · Hành vi mua sữa online',
+      title: 'Nguồn gốc & thành phần quyết định chọn shop',
+      subtitle: 'Ước lượng khảo sát nhóm',
+      shortTitle: '5 yếu tố mua hàng',
+      theme: 'light',
+      render: ({ slideIndex, totalSlides }) => {
+        const shortDesc = [
+          'Mall chính hãng, VAT, date mới',
+          "Công thức FDI: 2'-FL HMO, FOS",
+          'Uy tín khoa học & bác sĩ khuyên',
+          'Điểm shop ≥ 4,8★, ảnh/video thật',
+          'Voucher, freeship & combo tiết kiệm'
+        ];
+        return (
+          <SlideShell
+            theme="light"
+            num="07"
+            sectionTag="Phần 3C · Hành vi mua sữa online"
+            title="Nguồn gốc & thành phần quyết định chọn shop"
+            subtitle="Ước lượng khảo sát nhóm"
+            slideIndex={slideIndex}
+            totalSlides={totalSlides}
+          >
+            <div className="flex h-full flex-col justify-between gap-4 py-2">
+              {PURCHASE_FACTORS.map((row, idx) => {
+                const score = row.score || 80;
+                const color = idx < 2 ? '#C8102E' : idx < 4 ? '#136F43' : '#D99B26';
+                return (
+                  <SlideBlock
+                    key={row.factor}
+                    index={idx}
+                    className="flex flex-1 items-center gap-6 rounded-2xl border border-black/[0.06] bg-white px-7 py-4 shadow-sm"
+                  >
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl font-display text-[17px] font-bold text-white tabular-nums" style={{ backgroundColor: color }}>
+                      0{idx + 1}
+                    </span>
+                    <div className="w-[290px] shrink-0">
+                      <div className="font-display text-[19px] font-semibold text-[#0C1B14]">{row.factor}</div>
+                      <div className="text-[13.5px] text-[#33453D]">{shortDesc[idx]}</div>
+                    </div>
+                    <div className="h-5 flex-1 overflow-hidden rounded-full bg-black/[0.06]">
+                      <div className="h-full rounded-full" style={{ width: `${score}%`, backgroundColor: color }} />
+                    </div>
+                    <div className="w-[90px] shrink-0 text-right font-display text-[26px] font-bold tabular-nums" style={{ color }}>
+                      {score}đ
+                    </div>
+                  </SlideBlock>
+                );
+              })}
+            </div>
+          </SlideShell>
+        );
+      }
+    },
+
+    /* 09 — Phần 4A: Đối thủ & lợi thế giá */
+    {
+      id: 'competitors-price',
+      num: '08',
+      sectionKey: 'pillarsMarket',
+      sectionTag: 'Phần 4A · Đối thủ trực tiếp',
+      title: 'GrowPLUS+ Đỏ mềm hơn PediaSure ~54% (lon 850g)',
+      subtitle: 'Thực tế tham chiếu · Nguyễn Trọng Hoàng',
+      shortTitle: 'Đối thủ & Giá',
+      theme: 'light',
+      render: ({ slideIndex, totalSlides }) => {
+        const items = [
+          { name: 'GrowPLUS+ Đỏ', origin: 'NutiFood (VN)', price: 375000, pct: 45, img: PRODUCT_CAN, usp: 'Tăng cân & đề kháng · Công thức FDI', isHero: true },
+          { name: 'Dielac Grow Plus 2+*', origin: 'Vinamilk (VN)', price: 714200, pct: 86, img: DIELAC_CAN, usp: 'Sữa non 24h · 100% canxi 2 ly/ngày', isHero: false },
+          { name: 'PediaSure (Úc)', origin: 'Abbott (Mỹ)', price: 825000, pct: 100, img: PEDIASURE_CAN, usp: 'Nghiên cứu lâm sàng cho trẻ 1–10 tuổi', isHero: false }
+        ];
+        return (
+          <SlideShell
+            theme="light"
+            num="08"
+            sectionTag="Phần 4A · Đối thủ trực tiếp"
+            title="GrowPLUS+ Đỏ mềm hơn PediaSure ~54% (lon 850g)"
+            subtitle="Thực tế tham chiếu · Nguyễn Trọng Hoàng"
+            slideIndex={slideIndex}
+            totalSlides={totalSlides}
+          >
+            <div className="flex h-full flex-col justify-between gap-5 py-1">
+              <SlideBlock index={0} className="grid flex-1 grid-cols-3 gap-6">
+                {items.map((it) => (
+                  <div
+                    key={it.name}
+                    className={`flex flex-col justify-between rounded-3xl border p-6 shadow-sm ${
+                      it.isHero
+                        ? 'border-[#C8102E]/35 bg-[#FEF2F4]/75 ring-2 ring-[#C8102E]/15'
+                        : 'border-black/[0.06] bg-white'
+                    }`}
+                  >
+                    <div className="flex h-[205px] items-center justify-center rounded-2xl bg-white/85 p-3">
+                      <img src={it.img} alt={it.name} className="product-drop-shadow h-44 w-auto object-contain" draggable={false} />
+                    </div>
+                    <div className="mt-4">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-display text-[20px] font-semibold text-[#0C1B14]">{it.name}</span>
+                        <span className="text-[12.5px] font-medium text-[#33453D]">{it.origin}</span>
+                      </div>
+                      <div className="mt-2 flex items-baseline gap-3">
+                        <span className={`font-display text-[34px] font-bold tabular-nums ${it.isHero ? 'text-[#C8102E]' : 'text-[#0C1B14]'}`}>
+                          ~{formatVND(it.price)}
+                        </span>
+                        {it.isHero && (
+                          <span className="rounded-full bg-[#C8102E] px-3 py-1 text-[12px] font-semibold text-white">
+                            Tiết kiệm ~54%
+                          </span>
+                        )}
+                      </div>
+                      <div className="mt-3 h-3 w-full overflow-hidden rounded-full bg-black/[0.07]">
+                        <div className="h-full rounded-full" style={{ width: `${it.pct}%`, backgroundColor: it.isHero ? '#C8102E' : '#94A3B8' }} />
+                      </div>
+                      <p className="mt-3 text-[14.5px] text-[#33453D]">{it.usp}</p>
+                    </div>
+                  </div>
+                ))}
+              </SlideBlock>
+              <div className="text-center text-[12.5px] text-[#33453D]">
+                *Giá Dielac Grow Plus 2+ cần đối chiếu quy cách lon/combo thực tế trước khi thuyết trình.
+              </div>
+            </div>
+          </SlideShell>
+        );
+      }
+    },
+
+    /* 10 — Phần 4B: Ma trận SWOT 4 ô */
+    {
+      id: 'swot-matrix',
+      num: '09',
+      sectionKey: 'pillarsMarket',
+      sectionTag: 'Phần 4B · Ma trận SWOT',
+      title: 'Phân tích SWOT định vị GrowPLUS+ Đỏ',
+      subtitle: 'Nguyễn Trọng Hoàng · 23002303',
+      shortTitle: 'Ma trận SWOT',
+      theme: 'light',
+      render: ({ slideIndex, totalSlides }) => (
+        <SlideShell
+          theme="light"
+          num="09"
+          sectionTag="Phần 4B · Ma trận SWOT"
+          title="Phân tích SWOT định vị GrowPLUS+ Đỏ"
+          subtitle="Nguyễn Trọng Hoàng · 23002303"
+          slideIndex={slideIndex}
+          totalSlides={totalSlides}
+        >
+          <div className="grid h-full grid-cols-2 grid-rows-2 gap-6 py-2">
+            {SWOT_ITEMS.map((q, idx) => (
+              <SlideBlock
+                key={q.key}
+                index={idx}
+                className={`flex flex-col justify-center rounded-3xl border p-8 shadow-sm ${q.card}`}
+              >
+                <div className="flex items-center gap-4">
+                  <span className={`flex h-12 w-12 items-center justify-center rounded-2xl font-display text-[22px] font-bold ${q.badge}`}>
+                    {q.key}
+                  </span>
+                  <h3 className="font-display text-[24px] font-semibold text-[#0C1B14]">
+                    {q.title}
+                  </h3>
+                </div>
+                <ul className="mt-5 space-y-3.5">
+                  {q.points.map((pt) => (
+                    <li key={pt} className="flex items-start gap-3 text-[18px] font-medium leading-snug text-[#0C1B14]">
+                      <span className={`mt-2 h-2.5 w-2.5 shrink-0 rounded-full ${q.dot}`} />
+                      <span>{pt}</span>
+                    </li>
+                  ))}
+                </ul>
               </SlideBlock>
             ))}
           </div>
@@ -664,250 +1102,82 @@ export function buildDeckSlides(content) {
       )
     },
 
+    /* 11 — Phần 5A: Từ khóa & Công thức tiêu đề SEO */
     {
-      id: 'brand-nutrition',
-      num: '03',
-      sectionKey: 'overview',
-      sectionTag: 'Phần 2 · Thương hiệu & Sản phẩm',
-      title: 'NutiFood & 8 dưỡng chất cốt lõi GrowPLUS+ Đỏ',
-      subtitle: 'Phụ trách chuyên đề: Huỳnh Vũ Uyên Thy (MSSV: 23003374)',
-      shortTitle: 'Thương hiệu & FDI',
+      id: 'seo-keywords',
+      num: '10',
+      sectionKey: 'keywordListing',
+      sectionTag: 'Phần 5A · Từ khóa & SEO',
+      title: 'Tiêu đề 5 mảnh ghép & Top 5 từ khóa chủ lực',
+      subtitle: 'Nguyễn Đình Khoa · 23001379',
+      shortTitle: 'Từ khóa & SEO',
       theme: 'light',
       render: ({ slideIndex, totalSlides }) => (
         <SlideShell
           theme="light"
-          num="03"
-          sectionTag="Phần 2 · Thương hiệu & Sản phẩm"
-          title="NutiFood & 8 dưỡng chất cốt lõi GrowPLUS+ Đỏ"
-          subtitle="Phụ trách chuyên đề: Huỳnh Vũ Uyên Thy (MSSV: 23003374)"
+          num="10"
+          sectionTag="Phần 5A · Từ khóa & SEO"
+          title="Tiêu đề 5 mảnh ghép & Top 5 từ khóa chủ lực"
+          subtitle="Nguyễn Đình Khoa · 23001379"
           slideIndex={slideIndex}
           totalSlides={totalSlides}
         >
-          <div className="grid h-full grid-cols-12 gap-5">
-            <SlideBlock index={0} className="col-span-5 flex flex-col gap-4">
-              <div className="relative h-[196px] overflow-hidden rounded-2xl border border-black/[0.06] bg-white shadow-sm">
-                <img
-                  src={productSrc}
-                  alt="Sữa bột Nutifood GrowPLUS+ Đỏ"
-                  className="h-full w-full object-contain object-center p-1.5 pb-12"
-                  draggable={false}
-                />
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#0C1B14]/88 via-[#0C1B14]/65 to-transparent" />
-                <div className="absolute bottom-3 left-4 right-4 flex items-end justify-between text-white">
-                  <div>
-                    <div className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#FFCD00]">
-                      Thành lập {BRAND_PROFILE.foundedDate}
-                    </div>
-                    <div className="font-display text-[17px] font-semibold leading-tight">
-                      {BRAND_PROFILE.productName}
-                    </div>
-                  </div>
-                  <span className="shrink-0 rounded-full bg-[#C8102E] px-2.5 py-0.5 text-[10.5px] font-semibold">
-                    1+ tuổi
-                  </span>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 gap-2.5">
-                {BRAND_PROFILE.milestones.map((ms) => (
-                  <div
-                    key={ms.year}
-                    className="rounded-xl border border-black/[0.06] bg-white p-3"
-                  >
-                    <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#136F43]">
-                      {ms.year}
-                    </div>
-                    <p className="mt-1 text-[11.5px] leading-snug text-[#465950]">
-                      {ms.label}
-                    </p>
-                  </div>
-                ))}
-              </div>
-
-              <div className="grid flex-1 grid-cols-2 gap-2.5">
-                {PRODUCT_FORMATS_COMPARE.map((fmt) => (
-                  <div
-                    key={fmt.type}
-                    className={`rounded-xl border p-3.5 ${
-                      fmt.isPrimary
-                        ? 'border-[#C8102E]/25 bg-rose-50/75'
-                        : 'border-black/[0.06] bg-white'
-                    }`}
-                  >
-                    <div className="flex items-center gap-1.5 text-[12px] font-semibold text-[#0C1B14]">
-                      <Package className="h-3.5 w-3.5 text-[#136F43]" strokeWidth={1.7} />
-                      <span>{fmt.type.split(' (')[0]}</span>
-                    </div>
-                    <div className="mt-1 text-[10px] font-semibold text-[#C8102E]">
-                      {fmt.badge}
-                    </div>
-                    <p className="mt-1.5 text-[11px] leading-snug text-[#465950]">
-                      {fmt.sizes}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </SlideBlock>
-
-            <SlideBlock index={1} className="col-span-7 flex flex-col justify-between gap-4">
-              <div className="flex-1 rounded-2xl border border-black/[0.06] bg-white/95 p-6 shadow-sm">
-                <div className="mb-4 flex items-center justify-between">
-                  <div>
-                    <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#136F43]">
-                      Bảng thành phần chính thức
-                    </div>
-                    <h3 className="font-display text-[20px] font-semibold text-[#0C1B14]">
-                      8 dưỡng chất cốt lõi hỗ trợ tăng cân, chiều cao &amp; đề kháng
-                    </h3>
-                  </div>
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF5EF] text-[#136F43]">
-                    <FlaskConical className="h-5 w-5" strokeWidth={1.7} />
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-2 gap-3">
-                  {NUTRITION_TABLE.map((row, idx) => (
-                    <div
-                      key={row.nutrient}
-                      className="flex items-start gap-3 rounded-xl border border-black/[0.05] bg-[#F5FAF7] px-4 py-3"
-                    >
-                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#136F43] text-[11px] font-semibold text-white tabular-nums">
-                        0{idx + 1}
-                      </span>
-                      <div className="min-w-0">
-                        <div className="text-[13px] font-semibold text-[#0C1B14]">
-                          {row.nutrient}
-                        </div>
-                        <p className="mt-0.5 text-[11.5px] leading-snug text-[#465950]">
-                          {row.benefit}
-                        </p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3 rounded-2xl border border-[#C8102E]/20 bg-rose-50/80 px-5 py-3.5 text-[12px] leading-relaxed text-[#0C1B14]">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#C8102E]" strokeWidth={1.8} />
-                <span>
-                  <strong className="text-[#C8102E]">Phân biệt đúng dòng sản phẩm: </strong>
-                  {BRAND_PROFILE.distinctionNote}
-                </span>
-              </div>
-            </SlideBlock>
-          </div>
-        </SlideShell>
-      )
-    },
-
-    {
-      id: 'market-vietnam',
-      num: '04',
-      sectionKey: 'pillarsMarket',
-      sectionTag: 'Phần 3 · Thị trường Sữa & TMĐT',
-      title: 'Dư địa tăng trưởng mạnh của ngành sữa online',
-      subtitle: 'Nguồn: Metric VN, NielsenIQ · Phụ trách: Nguyễn Lưu Thanh Trúc (23000044)',
-      shortTitle: 'Thị trường sữa VN',
-      theme: 'brand',
-      render: ({ slideIndex, totalSlides }) => (
-        <SlideShell
-          theme="brand"
-          num="04"
-          sectionTag="Phần 3 · Thị trường Sữa & TMĐT"
-          title="Dư địa tăng trưởng mạnh của ngành sữa online"
-          subtitle="Nguồn: Metric VN, NielsenIQ · Phụ trách: Nguyễn Lưu Thanh Trúc (23000044)"
-          slideIndex={slideIndex}
-          totalSlides={totalSlides}
-        >
-          <div className="flex h-full flex-col justify-between gap-5">
-            <SlideBlock index={0} className="grid grid-cols-4 gap-4">
-              {[
-                { val: '133.000 tỷ', label: 'Quy mô ngành sữa VN (2025)' },
-                { val: '+63%', label: 'Tăng trưởng sữa công thức TMĐT' },
-                { val: '84,7%', label: 'Doanh thu sữa nước từ Shop Mall' },
-                { val: '73%+', label: 'Giao dịch online qua di động' }
-              ].map((stat) => (
+          <div className="flex h-full flex-col justify-between gap-6 py-1">
+            <SlideBlock index={0} className="grid grid-cols-5 gap-3">
+              {SEO_TITLE_SEGMENTS.map((seg, idx) => (
                 <div
-                  key={stat.label}
-                  className="rounded-2xl border border-white/25 bg-white/10 p-5 backdrop-blur-md"
+                  key={seg.role}
+                  className="rounded-2xl border px-4 py-3.5"
+                  style={{ borderColor: `${SEGMENT_COLORS[idx]}40`, backgroundColor: `${SEGMENT_COLORS[idx]}12` }}
                 >
-                  <div className="font-display text-[36px] font-semibold leading-none tracking-[-0.03em] text-[#FFCD00] tabular-nums">
-                    {stat.val}
+                  <div className="text-[11px] font-bold uppercase tracking-[0.08em]" style={{ color: SEGMENT_COLORS[idx] }}>
+                    {idx + 1}. {seg.role}
                   </div>
-                  <div className="mt-2.5 text-[12.5px] font-medium text-emerald-50/90">
-                    {stat.label}
+                  <div className="mt-1 font-display text-[17px] font-semibold text-[#0C1B14]">
+                    {seg.text}
                   </div>
                 </div>
               ))}
             </SlideBlock>
 
-            <div className="grid flex-1 grid-cols-12 gap-5 overflow-hidden">
-              <SlideBlock index={1} className="col-span-6 flex flex-col gap-3">
-                {BRAND_PILLARS.map((pillar) => (
-                  <div
-                    key={pillar.title}
-                    className="flex-1 rounded-2xl border border-white/20 bg-white/10 px-5 py-4 backdrop-blur-md"
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <h3 className="font-display text-[15.5px] font-semibold text-white">
-                        {pillar.title}
-                      </h3>
-                      <span className="shrink-0 rounded-full bg-[#FFCD00]/20 px-2.5 py-0.5 text-[10.5px] font-semibold text-[#FFCD00]">
-                        {pillar.badge}
-                      </span>
-                    </div>
-                    <p className="mt-2 text-[12px] leading-relaxed text-emerald-50/90">
-                      {pillar.description}
-                    </p>
-                  </div>
-                ))}
+            <div className="grid flex-1 grid-cols-12 gap-6">
+              <SlideBlock index={1} className="col-span-8 flex flex-col justify-between rounded-3xl border border-black/[0.06] bg-white p-7 shadow-sm">
+                <div className="flex items-center justify-between">
+                  <h3 className="font-display text-[19px] font-semibold text-[#0C1B14]">
+                    Top 5 từ khóa lượt tìm cao / tháng
+                  </h3>
+                  <span className="rounded-full bg-[#FFF8DB] px-3 py-1 text-[12px] font-semibold text-[#8A5A00]">
+                    Giả định
+                  </span>
+                </div>
+                <div className="mt-4 flex flex-1 flex-col justify-between gap-3">
+                  {topKeywords.map((kw, idx) => {
+                    const pct = Math.max(12, Math.round((kw.volume / maxKwVol) * 100));
+                    return (
+                      <div key={kw.id} className="grid grid-cols-[270px_1fr_82px] items-center gap-4">
+                        <span className="truncate text-[16px] font-semibold text-[#0C1B14]">{kw.keyword}</span>
+                        <div className="h-3.5 overflow-hidden rounded-full bg-black/[0.07]">
+                          <div className="h-full rounded-full" style={{ width: `${pct}%`, backgroundColor: idx === 0 ? '#C8102E' : '#136F43' }} />
+                        </div>
+                        <span className={`text-right font-display text-[17px] font-bold tabular-nums ${idx === 0 ? 'text-[#C8102E]' : 'text-[#136F43]'}`}>
+                          {formatNumber(kw.volume)}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
               </SlideBlock>
 
-              <SlideBlock
-                index={2}
-                className="col-span-6 flex flex-col rounded-2xl border border-white/25 bg-white p-5 text-[#0C1B14] shadow-lg"
-              >
-                <div className="mb-3 flex items-center justify-between">
-                  <div>
-                    <div className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#136F43]">
-                      Cục diện ngành hàng
-                    </div>
-                    <h3 className="font-display text-[18px] font-semibold">
-                      5 tập đoàn dẫn đầu (~67% thị phần)
-                    </h3>
-                  </div>
-                  <BarChart3 className="h-5 w-5 text-[#136F43]" strokeWidth={1.7} />
+              <SlideBlock index={2} className="col-span-4 flex flex-col gap-4">
+                <div className="flex flex-1 flex-col justify-center rounded-3xl border border-[#C8102E]/25 bg-[#FEF2F4]/80 p-7">
+                  <span className="w-fit rounded-full bg-[#C8102E] px-2.5 py-0.5 text-[11px] font-semibold text-white">Mục tiêu</span>
+                  <div className="mt-3 font-display text-[48px] font-bold leading-none text-[#C8102E] tabular-nums">4,6%</div>
+                  <div className="mt-2 text-[17px] font-semibold text-[#0C1B14]">CTR (tỷ lệ nhấp)</div>
                 </div>
-
-                <div className="flex flex-1 flex-col justify-between gap-2">
-                  {TOP_DAIRY_GROUPS.map((g, idx) => (
-                    <div
-                      key={g.group}
-                      className={`flex items-start gap-3 rounded-xl border px-3.5 py-2.5 ${
-                        g.isHero
-                          ? 'border-[#136F43]/35 bg-[#EAF5EF]'
-                          : 'border-black/[0.06] bg-[#F8FAF9]'
-                      }`}
-                    >
-                      <span
-                        className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg text-[11px] font-semibold tabular-nums ${
-                          g.isHero
-                            ? 'bg-[#C8102E] text-white'
-                            : 'bg-[#136F43]/15 text-[#136F43]'
-                        }`}
-                      >
-                        0{idx + 1}
-                      </span>
-                      <div className="min-w-0">
-                        <div className="text-[12.5px] font-semibold text-[#0C1B14]">
-                          {g.group}
-                        </div>
-                        <div className="mt-0.5 text-[11px] leading-snug text-[#465950]">
-                          {g.positioning} &middot; {g.edge}
-                        </div>
-                      </div>
-                    </div>
-                  ))}
+                <div className="flex flex-1 flex-col justify-center rounded-3xl border border-[#136F43]/25 bg-[#EAF5EF]/80 p-7">
+                  <span className="w-fit rounded-full bg-[#136F43] px-2.5 py-0.5 text-[11px] font-semibold text-white">Mục tiêu</span>
+                  <div className="mt-3 font-display text-[48px] font-bold leading-none text-[#136F43] tabular-nums">5,2%</div>
+                  <div className="mt-2 text-[17px] font-semibold text-[#0C1B14]">CR (tỷ lệ chuyển đổi)</div>
                 </div>
               </SlideBlock>
             </div>
@@ -916,269 +1186,248 @@ export function buildDeckSlides(content) {
       )
     },
 
+    /* 12 — Phần 5B: Bộ 5 ảnh bán hàng chuẩn Mall */
     {
-      id: 'persona-factors',
-      num: '05',
-      sectionKey: 'pillarsMarket',
-      sectionTag: 'Phần 3 · Khách hàng mục tiêu',
-      title: 'Chân dung phụ huynh & 5 yếu tố quyết định mua',
-      subtitle: 'Hành vi B2C mua lặp lại 1–2 lần/tháng · Mẹ chiếm 75–85% quyết định chọn sữa',
-      shortTitle: 'Khách hàng & Yếu tố',
+      id: 'mall-images',
+      num: '11',
+      sectionKey: 'keywordListing',
+      sectionTag: 'Phần 5B · Ảnh sản phẩm chuẩn Mall',
+      title: 'Bộ 5 ảnh thật thuyết phục phụ huynh chốt đơn',
+      subtitle: 'Tăng CTR & CR trên điện thoại',
+      shortTitle: 'Bộ 5 ảnh Mall',
+      theme: 'light',
+      render: ({ slideIndex, totalSlides }) => {
+        const captions = [
+          'Lon đỏ sắc nét, nhãn chính hãng',
+          '3 lợi ích FDI đọc trong 3 giây',
+          'So sánh lon bột & hộp pha sẵn',
+          'Combo 2–3 lon tiết kiệm & quà',
+          'Cận cảnh date mới & đóng 2 lớp'
+        ];
+        return (
+          <SlideShell
+            theme="light"
+            num="11"
+            sectionTag="Phần 5B · Ảnh sản phẩm chuẩn Mall"
+            title="Bộ 5 ảnh thật thuyết phục phụ huynh chốt đơn"
+            subtitle="Tăng CTR & CR trên điện thoại"
+            slideIndex={slideIndex}
+            totalSlides={totalSlides}
+          >
+            <div className="grid h-full grid-cols-12 items-center gap-8 py-2">
+              <SlideBlock index={0} className="col-span-5 flex h-full items-center justify-center rounded-3xl border border-[#C8102E]/15 bg-gradient-to-br from-white via-[#FFF7F8] to-[#EAF5EF] p-6">
+                <div className="relative flex items-center justify-center">
+                  <div aria-hidden="true" className="hero-can-spotlight pointer-events-none absolute -inset-4 rounded-full" />
+                  <img src={PRODUCT_COMBO} alt="Bộ combo GrowPLUS+ Đỏ thật" className="product-drop-shadow relative z-10 h-[360px] w-auto object-contain" draggable={false} />
+                </div>
+              </SlideBlock>
+
+              <SlideBlock index={1} className="col-span-7 flex flex-col justify-between gap-3.5">
+                {LISTING_SLIDES.map((s, idx) => (
+                  <div
+                    key={s.id}
+                    className="flex items-center gap-5 rounded-2xl border border-black/[0.06] bg-white px-6 py-4 shadow-sm"
+                  >
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#C8102E] font-display text-[18px] font-bold text-white tabular-nums">
+                      {s.id}
+                    </span>
+                    <div className="min-w-0">
+                      <div className="font-display text-[19px] font-semibold text-[#0C1B14]">
+                        {s.tabTitle.replace(/^Ảnh \d+: /, '')}
+                      </div>
+                      <div className="text-[15px] text-[#33453D]">
+                        {captions[idx] || s.subtitle}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </SlideBlock>
+            </div>
+          </SlideShell>
+        );
+      }
+    },
+
+    /* 13 — Phần 6A: Phễu giá 5 SKU */
+    {
+      id: 'pricing-sku',
+      num: '12',
+      sectionKey: 'pricingCreative',
+      sectionTag: 'Phần 6A · Chiến lược giá',
+      title: 'Phễu giá 5 SKU kéo từ lon lẻ lên combo 2–3 lon',
+      subtitle: 'Giả định · Nguyễn Quốc Duy',
+      shortTitle: 'Phễu giá 5 SKU',
       theme: 'light',
       render: ({ slideIndex, totalSlides }) => (
         <SlideShell
           theme="light"
-          num="05"
-          sectionTag="Phần 3 · Khách hàng mục tiêu"
-          title="Chân dung phụ huynh & 5 yếu tố quyết định mua"
-          subtitle="Hành vi B2C mua lặp lại 1–2 lần/tháng · Mẹ chiếm 75–85% quyết định chọn sữa"
+          num="12"
+          sectionTag="Phần 6A · Chiến lược giá"
+          title="Phễu giá 5 SKU kéo từ lon lẻ lên combo 2–3 lon"
+          subtitle="Giả định · Nguyễn Quốc Duy"
           slideIndex={slideIndex}
           totalSlides={totalSlides}
         >
-          <div className="grid h-full grid-cols-12 gap-5">
-            <SlideBlock index={0} className="col-span-6 flex flex-col gap-4">
-              <div className="rounded-2xl border border-[#136F43]/20 bg-white p-5 shadow-sm">
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <div className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#136F43]">
-                      Khách hàng cốt lõi
-                    </div>
-                    <h3 className="mt-0.5 font-display text-[19px] font-semibold text-[#0C1B14]">
-                      {persona.name}
-                    </h3>
-                  </div>
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF5EF] text-[#136F43]">
-                    <Users className="h-5 w-5" strokeWidth={1.7} />
-                  </span>
-                </div>
-
-                <div className="mt-3.5 space-y-2 text-[12px] text-[#465950]">
-                  <div className="flex items-center gap-2">
-                    <MapPin className="h-3.5 w-3.5 shrink-0 text-[#136F43]" strokeWidth={1.7} />
-                    <span>{persona.locations}</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#D99B26]" strokeWidth={1.7} />
-                    <span>{persona.childAge} · {persona.income}</span>
-                  </div>
-                </div>
-
-                <div className="mt-4 grid grid-cols-3 gap-2.5">
-                  {[
-                    { k: 'Độ tuổi cốt lõi', v: '25 – 35', s: '65–70% tệp mua' },
-                    { k: 'Nhân viên VP', v: '50 – 55%', s: 'Đặt trưa & tối' },
-                    { k: 'Thu nhập hộ', v: '12 – 25 Tr', s: '55–60% tệp mua' }
-                  ].map((d) => (
-                    <div key={d.k} className="rounded-xl bg-[#F4FAF6] px-3 py-2.5">
-                      <div className="text-[10px] font-semibold text-[#465950]">{d.k}</div>
-                      <div className="mt-0.5 font-display text-[17px] font-semibold text-[#136F43] tabular-nums">
-                        {d.v}
-                      </div>
-                      <div className="text-[10.5px] text-[#465950]">{d.s}</div>
-                    </div>
+          <div className="flex h-full flex-col justify-between gap-5 py-2">
+            <SlideBlock index={0} className="flex-1 overflow-hidden rounded-3xl border border-black/[0.06] bg-white shadow-sm">
+              <table className="h-full w-full text-left text-[15.5px]">
+                <thead className="bg-[#F4FAF6] text-[12px] font-bold uppercase tracking-[0.1em] text-[#33453D]">
+                  <tr>
+                    <th className="px-7 py-4">Phân loại SKU</th>
+                    <th className="px-5 py-4 text-right">Giá niêm yết</th>
+                    <th className="px-5 py-4 text-right">Giá bán sàn</th>
+                    <th className="px-7 py-4">Vai trò</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {skuPricing.slice(0, 5).map((row) => (
+                    <tr key={row.sku} className="border-t border-black/[0.06]">
+                      <td className="px-7 py-4 font-semibold text-[#0C1B14]">{row.sku}</td>
+                      <td className="px-5 py-4 text-right text-[#33453D] line-through tabular-nums">
+                        {formatVND(row.listPrice)}
+                      </td>
+                      <td className="px-5 py-4 text-right font-display text-[19px] font-bold text-[#C8102E] tabular-nums">
+                        {formatVND(row.salePrice)}
+                      </td>
+                      <td className="px-7 py-4">
+                        <span className={`inline-block whitespace-nowrap rounded-full border px-3 py-1 text-[12.5px] font-semibold ${ROLE_STYLES[row.roleTone] || ROLE_STYLES.blue}`}>
+                          {row.role}
+                        </span>
+                      </td>
+                    </tr>
                   ))}
-                </div>
-              </div>
-
-              <div className="grid flex-1 grid-cols-2 gap-3.5">
-                <div className="rounded-2xl border border-rose-200/80 bg-rose-50/60 p-4">
-                  <div className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#C8102E]">
-                    Nỗi đau lớn nhất
-                  </div>
-                  <ul className="mt-2.5 space-y-2 text-[11.5px] leading-snug text-[#465950]">
-                    {TARGET_PERSONA.painPoints.map((pt) => (
-                      <li key={pt} className="flex items-start gap-2">
-                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#C8102E]" />
-                        <span>{pt}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="rounded-2xl border border-[#136F43]/20 bg-[#EAF5EF]/60 p-4">
-                  <div className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#136F43]">
-                    Kỳ vọng khi đặt hàng
-                  </div>
-                  <ul className="mt-2.5 space-y-2 text-[11.5px] leading-snug text-[#465950]">
-                    {TARGET_PERSONA.expectations.map((ex) => (
-                      <li key={ex} className="flex items-start gap-2">
-                        <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#136F43]" strokeWidth={1.8} />
-                        <span>{ex}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
+                </tbody>
+              </table>
             </SlideBlock>
 
-            <SlideBlock
-              index={1}
-              className="col-span-6 flex flex-col rounded-2xl border border-black/[0.06] bg-white p-5 shadow-sm"
-            >
-              <div className="mb-3.5 flex items-center justify-between">
-                <div>
-                  <div className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#136F43]">
-                    Thứ tự ưu tiên
-                  </div>
-                  <h3 className="font-display text-[19px] font-semibold text-[#0C1B14]">
-                    5 yếu tố ảnh hưởng quyết định mua sữa online
-                  </h3>
-                </div>
-                <Award className="h-5 w-5 text-[#136F43]" strokeWidth={1.7} />
-              </div>
-
-              <div className="flex flex-1 flex-col justify-between gap-2.5">
-                {PURCHASE_FACTORS.map((item, idx) => (
-                  <div
-                    key={item.factor}
-                    className="flex items-start justify-between gap-3 rounded-xl border border-black/[0.06] bg-[#F7FBF8] px-4 py-3"
-                  >
-                    <div className="flex items-start gap-3">
-                      <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#136F43] text-[11.5px] font-semibold text-white tabular-nums">
-                        0{idx + 1}
-                      </span>
-                      <div>
-                        <div className="flex items-center gap-2">
-                          <span className="text-[13.5px] font-semibold text-[#0C1B14]">
-                            {item.factor}
-                          </span>
-                          <span className="text-[11px] text-[#465950]">· {item.role}</span>
-                        </div>
-                        <p className="mt-1 text-[11.5px] leading-snug text-[#465950]">
-                          {item.criteria}
-                        </p>
-                      </div>
-                    </div>
-                    <span
-                      className={`shrink-0 rounded-full border px-2.5 py-0.5 text-[10.5px] font-semibold ${
-                        IMPACT_STYLES[item.impact] || IMPACT_STYLES.Cao
-                      }`}
-                    >
-                      {item.impact}
-                    </span>
-                  </div>
-                ))}
-              </div>
+            <SlideBlock index={1} className="flex items-center justify-between rounded-2xl border border-[#D99B26]/35 bg-[#FFF8DB] px-7 py-4 text-[16px] font-semibold text-[#0C1B14]">
+              <span>Giá bán TB giả định: <strong className="text-[#C8102E]">379.000đ/lon</strong></span>
+              <span>COGS (giá vốn hàng bán): <strong className="text-[#136F43]">295.000đ/lon</strong></span>
+              <span className="text-[#8A5A00]">Lãi gộp: 84.000đ/lon (22,2%)</span>
             </SlideBlock>
           </div>
         </SlideShell>
       )
     },
 
+    /* 14 — Phần 6B: Khuyến mãi & Đóng gói FEFO */
     {
-      id: 'competitors-swot',
-      num: '06',
-      sectionKey: 'pillarsMarket',
-      sectionTag: 'Phần 4 · Đối thủ & SWOT',
-      title: 'Lợi thế giá cạnh tranh & ma trận SWOT 4 ô',
-      subtitle: 'Phụ trách chuyên đề: Nguyễn Trọng Hoàng (MSSV: 23002303)',
-      shortTitle: 'Đối thủ & SWOT',
+      id: 'promo-logistics',
+      num: '13',
+      sectionKey: 'pricingCreative',
+      sectionTag: 'Phần 6B · Khuyến mãi & Vận chuyển',
+      title: 'Tăng giá trị đơn & cam kết đóng gói chống móp',
+      subtitle: 'Nguyễn Quốc Duy · 23002304',
+      shortTitle: 'KM & Đóng gói',
+      theme: 'light',
+      render: ({ slideIndex, totalSlides }) => (
+        <SlideShell
+          theme="light"
+          num="13"
+          sectionTag="Phần 6B · Khuyến mãi & Vận chuyển"
+          title="Tăng giá trị đơn & cam kết đóng gói chống móp"
+          subtitle="Nguyễn Quốc Duy · 23002304"
+          slideIndex={slideIndex}
+          totalSlides={totalSlides}
+        >
+          <div className="grid h-full grid-cols-2 gap-7 py-2">
+            <SlideBlock index={0} className="flex flex-col justify-between gap-3.5">
+              <div className="text-[13px] font-bold uppercase tracking-[0.12em] text-[#C8102E]">
+                4 đòn bẩy tăng AOV (giá trị đơn TB)
+              </div>
+              {[
+                { t: 'Định giá neo', d: 'Hiện giá niêm yết cạnh giá ưu đãi' },
+                { t: 'Combo 2–3 lon', d: '745K / 1.105K tối ưu phí ship' },
+                { t: 'Voucher 3 nấc', d: 'Giảm 15K–20K đơn đầu · Flash 0h/12h/20h' },
+                { t: 'Quà & mã tái mua', d: 'Tặng quà nhỏ & voucher GROW20K' }
+              ].map((item, idx) => (
+                <div key={item.t} className="flex flex-1 items-center gap-4 rounded-2xl border border-[#C8102E]/15 bg-white px-6 py-4 shadow-sm">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#C8102E] font-display text-[15px] font-bold text-white tabular-nums">
+                    0{idx + 1}
+                  </span>
+                  <div>
+                    <div className="font-display text-[19px] font-semibold text-[#0C1B14]">{item.t}</div>
+                    <div className="text-[14.5px] text-[#33453D]">{item.d}</div>
+                  </div>
+                </div>
+              ))}
+            </SlideBlock>
+
+            <SlideBlock index={1} className="flex flex-col justify-between gap-3.5">
+              <div className="text-[13px] font-bold uppercase tracking-[0.12em] text-[#136F43]">
+                4 cam kết vận hành &amp; bảo vệ lon
+              </div>
+              {[
+                { t: 'Đóng gói ≤ 24h', d: 'Bàn giao trong ngày, hỗ trợ hỏa tốc' },
+                { t: '2 lớp bóng khí + carton', d: 'Ngân sách bao bì ~4.000đ/lon' },
+                { t: 'FEFO (hàng hạn gần trước)', d: 'Lưu hóa đơn VAT, lô–date mới' },
+                { t: 'Video mở hộp đối soát', d: 'Đổi trả minh bạch khi móp lon' }
+              ].map((item, idx) => (
+                <div key={item.t} className="flex flex-1 items-center gap-4 rounded-2xl border border-[#136F43]/15 bg-white px-6 py-4 shadow-sm">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#136F43] font-display text-[15px] font-bold text-white tabular-nums">
+                    0{idx + 1}
+                  </span>
+                  <div>
+                    <div className="font-display text-[19px] font-semibold text-[#0C1B14]">{item.t}</div>
+                    <div className="text-[14.5px] text-[#33453D]">{item.d}</div>
+                  </div>
+                </div>
+              ))}
+            </SlideBlock>
+          </div>
+        </SlideShell>
+      )
+    },
+
+    /* 15 — Phần 7A: Kế hoạch 3 sàn & quy trình đơn */
+    {
+      id: 'platforms-plan',
+      num: '14',
+      sectionKey: 'pricingCreative',
+      sectionTag: 'Phần 7A · Kế hoạch 3 sàn TMĐT',
+      title: 'Phân vai 3 sàn & quy trình 5 bước xử lý đơn',
+      subtitle: 'Nguyễn Hoàng Hải · 23002296',
+      shortTitle: '3 Sàn & Quy trình',
       theme: 'light',
       render: ({ slideIndex, totalSlides }) => {
-        const priceBars = [
-          { name: 'GrowPLUS+ Đỏ', price: 375000, pct: 45, isHero: true },
-          { name: 'PediaSure (Úc)', price: 825000, pct: 100, isHero: false },
-          { name: 'Dielac Grow Plus 2+*', price: 714200, pct: 86, isHero: false }
+        const plan = [
+          { name: 'Shopee · 60%', kpi: '252 lon · 95,51 Tr', color: '#C8102E', pts: ['SEO tiêu đề & ảnh thật chuẩn', 'Search Ads + voucher 15K–20K'] },
+          { name: 'TikTok Shop · 30%', kpi: '126 lon · 47,75 Tr', color: '#136F43', pts: ['Video ngắn & KOC mẹ & bé', 'Livestream khung vàng 20h–22h'] },
+          { name: 'Lazada · 10%', kpi: '42 lon · 15,92 Tr', color: '#1E8C56', pts: ['Đồng bộ giá, tránh phá giá', 'Đánh mạnh ngày đôi chính hãng'] }
         ];
+        const steps = ['Ảnh & SEO', 'Đăng SKU', 'Xác nhận đơn', 'Đóng 2 lớp', 'Giao & CSKH <15p'];
         return (
           <SlideShell
             theme="light"
-            num="06"
-            sectionTag="Phần 4 · Đối thủ & SWOT"
-            title="Lợi thế giá cạnh tranh & ma trận SWOT 4 ô"
-            subtitle="Phụ trách chuyên đề: Nguyễn Trọng Hoàng (MSSV: 23002303)"
+            num="14"
+            sectionTag="Phần 7A · Kế hoạch 3 sàn TMĐT"
+            title="Phân vai 3 sàn & quy trình 5 bước xử lý đơn"
+            subtitle="Nguyễn Hoàng Hải · 23002296"
             slideIndex={slideIndex}
             totalSlides={totalSlides}
           >
-            <div className="flex h-full flex-col justify-between gap-4">
-              <SlideBlock index={0} className="grid grid-cols-3 gap-4">
-                {COMPETITORS.map((comp, idx) => (
-                  <div
-                    key={comp.brand}
-                    className={`rounded-2xl border p-4 shadow-sm ${
-                      comp.isHero
-                        ? 'border-[#136F43]/35 bg-[#EAF5EF]/90'
-                        : 'border-black/[0.06] bg-white'
-                    }`}
-                  >
-                    <div className="flex items-start justify-between gap-2.5">
-                      <div className="flex min-w-0 items-center gap-2.5">
-                        <img
-                          src={COMPETITOR_SLIDE_THUMBS[idx] || COMPETITOR_SLIDE_THUMBS[0]}
-                          alt={comp.brand}
-                          className="h-12 w-12 shrink-0 rounded-xl border border-black/[0.07] bg-white object-contain p-1 shadow-sm"
-                          draggable={false}
-                        />
-                        <div className="flex min-w-0 items-center gap-1.5">
-                          {comp.isHero && (
-                            <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#C8102E]" />
-                          )}
-                          <h3 className="font-display text-[14.5px] font-semibold leading-tight text-[#0C1B14]">
-                            {comp.brand}
-                          </h3>
-                        </div>
-                      </div>
-                      <span
-                        className={`shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-semibold tabular-nums ${
-                          comp.isHero
-                            ? 'bg-[#136F43] text-white'
-                            : 'bg-black/[0.06] text-[#0C1B14]'
-                        }`}
-                      >
-                        {formatVND(priceBars[idx]?.price || 0)}
-                      </span>
-                    </div>
-
-                    <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-black/[0.07]">
-                      <div
-                        className="h-full rounded-full"
-                        style={{
-                          width: `${priceBars[idx]?.pct || 50}%`,
-                          backgroundColor: comp.isHero ? '#136F43' : '#94A3B8'
-                        }}
-                      />
-                    </div>
-
-                    <p className="mt-2 text-[11.5px] leading-snug text-[#465950]">
-                      <strong className="text-[#0C1B14]">USP:</strong> {comp.usp}
-                    </p>
-                    <p className="mt-1 text-[10.5px] text-[#465950]">{comp.origin}</p>
-                  </div>
-                ))}
-              </SlideBlock>
-
-              <SlideBlock index={1} className="grid flex-1 grid-cols-4 gap-3.5 overflow-hidden">
-                {SWOT_DATA.map((quad) => {
-                  const st = SWOT_STYLE[quad.key] || SWOT_STYLE.S;
+            <div className="flex h-full flex-col justify-between gap-7 py-2">
+              <SlideBlock index={0} className="grid flex-1 grid-cols-3 gap-6">
+                {plan.map((pl, idx) => {
+                  const Icon = CHANNEL_ICONS[idx % CHANNEL_ICONS.length];
                   return (
-                    <div
-                      key={quad.key}
-                      className={`flex flex-col rounded-2xl border p-4 ${st.card}`}
-                    >
-                      <div className="flex items-center gap-2.5">
-                        <span
-                          className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl font-display text-[14px] font-semibold ${st.badge}`}
-                        >
-                          {quad.key}
-                        </span>
-                        <div className="min-w-0">
-                          <div className="font-display text-[13.5px] font-semibold leading-tight text-[#0C1B14]">
-                            {quad.title.split(' (')[0]}
-                          </div>
-                          <div className="text-[10.5px] text-[#465950]">
-                            {quad.subtitle}
-                          </div>
+                    <div key={pl.name} className="flex flex-col justify-between rounded-3xl border border-black/[0.06] bg-white p-7 shadow-sm">
+                      <div>
+                        <div className="flex items-center justify-between">
+                          <span className="flex h-12 w-12 items-center justify-center rounded-2xl text-white" style={{ backgroundColor: pl.color }}>
+                            <Icon className="h-6 w-6" strokeWidth={1.8} />
+                          </span>
+                          <span className="rounded-full bg-[#F4FAF6] px-3.5 py-1 text-[13px] font-bold tabular-nums" style={{ color: pl.color }}>
+                            {pl.kpi}
+                          </span>
                         </div>
+                        <h3 className="mt-5 font-display text-[24px] font-semibold text-[#0C1B14]">{pl.name}</h3>
                       </div>
-
-                      <ul className="mt-3 space-y-2 border-t border-black/[0.07] pt-3">
-                        {quad.items.slice(0, 3).map((line) => (
-                          <li
-                            key={line}
-                            className="flex items-start gap-2 text-[11px] leading-snug text-[#0C1B14]"
-                          >
-                            <span className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${st.dot}`} />
-                            <span>{line}</span>
+                      <ul className="mt-4 space-y-3 border-t border-black/[0.07] pt-4">
+                        {pl.pts.map((p) => (
+                          <li key={p} className="flex items-start gap-2.5 text-[16px] font-medium text-[#33453D]">
+                            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" style={{ color: pl.color }} strokeWidth={2} />
+                            <span>{p}</span>
                           </li>
                         ))}
                       </ul>
@@ -1186,505 +1435,166 @@ export function buildDeckSlides(content) {
                   );
                 })}
               </SlideBlock>
+
+              <SlideBlock index={1} className="rounded-3xl border border-[#136F43]/20 bg-[#EAF5EF]/75 p-6">
+                <div className="mb-4 text-[12px] font-bold uppercase tracking-[0.12em] text-[#136F43]">
+                  Quy trình chuẩn 5 bước · Mục tiêu đánh giá ≥ 4,8★
+                </div>
+                <div className="grid grid-cols-5 gap-3.5">
+                  {steps.map((st, idx) => (
+                    <div key={st} className="flex items-center gap-3 rounded-2xl bg-white px-4 py-3.5 shadow-sm">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#136F43] text-[13px] font-bold text-white tabular-nums">
+                        {idx + 1}
+                      </span>
+                      <span className="text-[14.5px] font-semibold text-[#0C1B14]">{st}</span>
+                    </div>
+                  ))}
+                </div>
+              </SlideBlock>
             </div>
           </SlideShell>
         );
       }
     },
 
+    /* 16 — Phần 7B: Kịch bản Video 45s & Livestream */
     {
-      id: 'seo-listing',
-      num: '07',
-      sectionKey: 'keywordListing',
-      sectionTag: 'Phần 5 · Từ khóa & SEO Mall',
-      title: 'Công thức tiêu đề chuẩn SEO & bộ 5 ảnh sản phẩm',
-      subtitle: 'Phụ trách chuyên đề: Nguyễn Đình Khoa (MSSV: 23001379)',
-      shortTitle: 'SEO & Bộ ảnh Mall',
+      id: 'video-livestream',
+      num: '15',
+      sectionKey: 'pricingCreative',
+      sectionTag: 'Phần 7B · Nội dung video & Livestream',
+      title: 'Kịch bản Video 45s dẫn khách vào phiên live 20h–22h',
+      subtitle: 'TikTok Shop & Shopee Live',
+      shortTitle: 'Video 45s & Live',
       theme: 'light',
-      render: ({ slideIndex, totalSlides }) => (
-        <SlideShell
-          theme="light"
-          num="07"
-          sectionTag="Phần 5 · Từ khóa & SEO Mall"
-          title="Công thức tiêu đề chuẩn SEO & bộ 5 ảnh sản phẩm"
-          subtitle="Phụ trách chuyên đề: Nguyễn Đình Khoa (MSSV: 23001379)"
-          slideIndex={slideIndex}
-          totalSlides={totalSlides}
-        >
-          <div className="flex h-full flex-col justify-between gap-4">
-            <SlideBlock index={0} className="rounded-2xl border border-black/[0.06] bg-white p-5 shadow-sm">
-              <div className="mb-2.5 flex items-center justify-between">
-                <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#136F43]">
-                  Cấu trúc tiêu đề tối ưu tìm kiếm trên Shopee
-                </span>
-                <span className="text-[11px] text-[#465950]">
-                  5 thành phần chuẩn SEO
-                </span>
-              </div>
-              <div className="grid grid-cols-5 gap-2.5">
-                {SEO_TITLE_SEGMENTS.map((seg, idx) => (
-                  <div
-                    key={seg.role}
-                    className="rounded-xl border px-3 py-2.5"
-                    style={{
-                      borderColor: `${SEGMENT_COLORS[idx]}35`,
-                      backgroundColor: `${SEGMENT_COLORS[idx]}0D`
-                    }}
-                  >
-                    <div
-                      className="text-[10px] font-semibold uppercase tracking-[0.08em]"
-                      style={{ color: SEGMENT_COLORS[idx] }}
-                    >
-                      {idx + 1}. {seg.role}
-                    </div>
-                    <div className="mt-1 font-display text-[14.5px] font-semibold text-[#0C1B14]">
-                      {seg.text}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </SlideBlock>
-
-            <div className="grid flex-1 grid-cols-12 gap-5 overflow-hidden">
-              <SlideBlock
-                index={1}
-                className="col-span-6 flex flex-col rounded-2xl border border-black/[0.06] bg-white p-5 shadow-sm"
-              >
-                <div className="mb-3 flex items-center justify-between">
-                  <h3 className="font-display text-[17px] font-semibold text-[#0C1B14]">
-                    Top 6 từ khóa lượng tìm kiếm cao
-                  </h3>
-                  <span className="text-[11px] font-semibold text-[#136F43]">
-                    /tháng (ước tính)
+      render: ({ slideIndex, totalSlides }) => {
+        const scenes = [
+          { time: '0 – 3s', phase: 'Hook đúng mẹ bỉm', text: 'Bé nhẹ cân, lo mua online?' },
+          { time: '3 – 15s', phase: '3 nỗi lo lớn', text: 'Hàng giả · Cận date · Móp lon' },
+          { time: '15 – 30s', phase: 'Giải pháp FDI', text: "2'-FL HMO + FOS + MCT" },
+          { time: '30 – 40s', phase: 'Chứng thực thật', text: 'Đóng 2 lớp · Date mới' },
+          { time: '40 – 45s', phase: 'Kêu gọi chốt đơn', text: 'Chạm giỏ · Live 20h–22h' }
+        ];
+        return (
+          <SlideShell
+            theme="light"
+            num="15"
+            sectionTag="Phần 7B · Nội dung video & Livestream"
+            title="Kịch bản Video 45s dẫn khách vào phiên live 20h–22h"
+            subtitle="TikTok Shop & Shopee Live"
+            slideIndex={slideIndex}
+            totalSlides={totalSlides}
+          >
+            <div className="flex h-full flex-col justify-between gap-6 py-2">
+              <SlideBlock index={0} className="relative h-[250px] overflow-hidden rounded-3xl border border-black/[0.06] shadow-md">
+                <img src={livestreamSrc} alt="Phiên livestream GrowPLUS+ Đỏ" className="h-full w-full object-cover object-[center_22%]" draggable={false} />
+                <div className="absolute inset-0 bg-gradient-to-r from-[#0C1B14]/88 via-[#0C1B14]/55 to-transparent" />
+                <div className="absolute inset-y-0 left-9 flex flex-col justify-center text-white">
+                  <span className="inline-flex w-fit items-center gap-2 rounded-full bg-[#C8102E] px-4 py-1 text-[12.5px] font-bold uppercase">
+                    <Film className="h-4 w-4" strokeWidth={2} />
+                    <span>Livestream mỗi tối 20h – 22h</span>
                   </span>
-                </div>
-                <div className="flex flex-1 flex-col justify-between gap-2">
-                  {topKeywords.map((kw) => {
-                    const pct = Math.max(12, Math.round((kw.volume / maxKwVol) * 100));
-                    return (
-                      <div key={kw.id} className="rounded-xl bg-[#F6FAF7] px-3.5 py-2">
-                        <div className="flex items-center justify-between text-[12.5px]">
-                          <span className="font-semibold text-[#0C1B14]">{kw.keyword}</span>
-                          <span className="font-semibold text-[#136F43] tabular-nums">
-                            {formatNumber(kw.volume)}
-                          </span>
-                        </div>
-                        <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-black/[0.07]">
-                          <div
-                            className="h-full rounded-full bg-[#136F43]"
-                            style={{ width: `${pct}%` }}
-                          />
-                        </div>
-                      </div>
-                    );
-                  })}
+                  <div className="mt-3 font-display text-[32px] font-semibold leading-tight">
+                    Quay thật đóng gói · Tư vấn trực tiếp · Deal combo
+                  </div>
                 </div>
               </SlideBlock>
 
-              <SlideBlock
-                index={2}
-                className="col-span-6 flex flex-col justify-between gap-3 rounded-2xl border border-black/[0.06] bg-white p-5 shadow-sm"
-              >
-                <div>
-                  <h3 className="font-display text-[17px] font-semibold text-[#0C1B14]">
-                    Kịch bản 5 ảnh bìa tăng tỷ lệ chuyển đổi (CVR)
-                  </h3>
-                  <div className="mt-2.5 space-y-2">
-                    {LISTING_SLIDES.map((s) => (
-                      <div
-                        key={s.id}
-                        className="flex items-center gap-3 rounded-xl border border-black/[0.05] bg-[#F7FBF8] px-3.5 py-2"
-                      >
-                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#136F43] text-[11px] font-semibold text-white tabular-nums">
-                          {s.id}
-                        </span>
-                        <div className="min-w-0 flex-1">
-                          <span className="text-[12.5px] font-semibold text-[#0C1B14]">
-                            {s.tabTitle.replace(/^Ảnh \d+: /, '')}:{' '}
-                          </span>
-                          <span className="text-[11.5px] text-[#465950]">
-                            {s.subtitle}
-                          </span>
-                        </div>
+              <SlideBlock index={1} className="grid flex-1 grid-cols-5 gap-4">
+                {scenes.map((sc, idx) => (
+                  <div key={sc.time} className="flex flex-col justify-between rounded-3xl border border-black/[0.06] bg-white p-5 shadow-sm">
+                    <div>
+                      <span className={`inline-block rounded-full px-3 py-1 text-[12px] font-bold tabular-nums ${idx === 4 ? 'bg-[#C8102E] text-white' : 'bg-[#EAF5EF] text-[#136F43]'}`}>
+                        {sc.time}
+                      </span>
+                      <div className="mt-4 font-display text-[18px] font-semibold text-[#0C1B14]">
+                        {sc.phase}
                       </div>
-                    ))}
+                    </div>
+                    <div className="mt-3 rounded-xl bg-[#F4FAF6] px-3.5 py-2.5 text-[14px] font-medium text-[#33453D]">
+                      {sc.text}
+                    </div>
                   </div>
-                </div>
-
-                <div className="rounded-xl border border-[#136F43]/15 bg-[#EAF5EF]/70 px-4 py-2.5">
-                  <div className="text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#136F43]">
-                    Nguyên tắc viết tiêu đề
-                  </div>
-                  <p className="mt-1 text-[11.5px] leading-snug text-[#0C1B14]">
-                    {SEO_TITLE_RULES.slice(0, 3).join(' · ')}
-                  </p>
-                </div>
+                ))}
               </SlideBlock>
             </div>
-          </div>
-        </SlideShell>
-      )
+          </SlideShell>
+        );
+      }
     },
 
+    /* 17 — Phần 7C: Chăm sóc tái mua Zalo OA */
     {
-      id: 'pricing-promo',
-      num: '08',
+      id: 'zalo-retention',
+      num: '16',
       sectionKey: 'pricingCreative',
-      sectionTag: 'Phần 6 · Giá, KM & Đóng gói',
-      title: 'Chiến lược giá cạnh tranh, combo & cam kết FEFO',
-      subtitle: 'Phụ trách chuyên đề: Nguyễn Quốc Duy (MSSV: 23002304)',
-      shortTitle: 'Giá & Khuyến mãi',
+      sectionTag: 'Phần 7C · Chăm sóc lại Zalo OA',
+      title: 'Kéo khách quay lại ≥ 20% bằng tin nhắn đúng chu kỳ',
+      subtitle: 'Chi phí quảng cáo 0đ',
+      shortTitle: 'Zalo OA tái mua',
       theme: 'light',
       render: ({ slideIndex, totalSlides }) => (
         <SlideShell
           theme="light"
-          num="08"
-          sectionTag="Phần 6 · Giá, KM & Đóng gói"
-          title="Chiến lược giá cạnh tranh, combo & cam kết FEFO"
-          subtitle="Phụ trách chuyên đề: Nguyễn Quốc Duy (MSSV: 23002304)"
+          num="16"
+          sectionTag="Phần 7C · Chăm sóc lại Zalo OA"
+          title="Kéo khách quay lại ≥ 20% bằng tin nhắn đúng chu kỳ"
+          subtitle="Chi phí quảng cáo 0đ"
           slideIndex={slideIndex}
           totalSlides={totalSlides}
         >
-          <div className="grid h-full grid-cols-12 gap-5">
-            <SlideBlock
-              index={0}
-              className="col-span-7 flex flex-col justify-between gap-4"
-            >
-              <div className="flex-1 overflow-hidden rounded-2xl border border-black/[0.06] bg-white shadow-sm">
-                <div className="flex items-center justify-between border-b border-black/[0.07] px-5 py-3.5">
-                  <h3 className="font-display text-[17px] font-semibold text-[#0C1B14]">
-                    Bảng định giá 5 phân loại SKU chủ lực
-                  </h3>
-                  <span className="rounded-full bg-[#EAF5EF] px-2.5 py-0.5 text-[11px] font-semibold text-[#136F43] tabular-nums">
-                    Giá TB: 379K/lon · COGS: 295K/lon
-                  </span>
-                </div>
-                <table className="w-full text-left text-[12px]">
-                  <thead className="bg-[#F4FAF6] text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#465950]">
-                    <tr>
-                      <th className="px-5 py-2.5">Phân loại SKU</th>
-                      <th className="px-3 py-2.5 text-right">Niêm yết</th>
-                      <th className="px-3 py-2.5 text-right">Giá bán</th>
-                      <th className="px-5 py-2.5">Vai trò</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {skuPricing.slice(0, 5).map((row) => (
-                      <tr key={row.sku} className="border-t border-black/[0.06]">
-                        <td className="px-5 py-3">
-                          <div className="font-semibold text-[#0C1B14]">{row.sku}</div>
-                          <div className="text-[11px] text-[#465950]">{row.spec}</div>
-                        </td>
-                        <td className="px-3 py-3 text-right text-[#465950] line-through tabular-nums">
-                          {formatVND(row.listPrice)}
-                        </td>
-                        <td className="px-3 py-3 text-right font-semibold text-[#136F43] tabular-nums">
-                          {formatVND(row.salePrice)}
-                        </td>
-                        <td className="px-5 py-3">
-                          <span
-                            className={`inline-block whitespace-nowrap rounded-full border px-2 py-0.5 text-[10.5px] font-semibold ${
-                              ROLE_STYLES[row.roleTone] || ROLE_STYLES.blue
-                            }`}
-                          >
-                            {row.role}
-                          </span>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-
-              <div className="grid grid-cols-4 gap-2.5">
-                {LOGISTICS_POLICIES.map((pol) => (
-                  <div
-                    key={pol.title}
-                    className="rounded-xl border border-[#136F43]/15 bg-[#EAF5EF]/75 px-3.5 py-2.5"
-                  >
-                    <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#136F43]">
-                      {pol.metric}
-                    </div>
-                    <div className="mt-0.5 text-[11.5px] font-semibold leading-snug text-[#0C1B14]">
-                      {pol.title}
-                    </div>
+          <div className="grid h-full grid-cols-12 items-center gap-8 py-2">
+            <SlideBlock index={0} className="col-span-6 flex flex-col gap-4">
+              <div className="grid grid-cols-3 gap-4">
+                {[
+                  { val: '3–4 tuần', label: 'Chu kỳ 1 lon 850g/900g' },
+                  { val: 'Ngày 21–25', label: 'Gửi tin nhắc tự động' },
+                  { val: '≥ 20%', label: 'Mục tiêu quay lại T3' }
+                ].map((s) => (
+                  <div key={s.label} className="rounded-2xl border border-black/[0.06] bg-white p-5 shadow-sm">
+                    <div className="font-display text-[24px] font-bold text-[#136F43] tabular-nums">{s.val}</div>
+                    <div className="mt-1.5 text-[13.5px] text-[#33453D]">{s.label}</div>
                   </div>
                 ))}
               </div>
-            </SlideBlock>
-
-            <SlideBlock index={1} className="col-span-5 flex flex-col justify-between gap-3">
-              {PROMO_MECHANICS.map((pm, idx) => (
-                <div
-                  key={pm.title}
-                  className="flex-1 rounded-2xl border border-black/[0.06] bg-white px-5 py-3.5 shadow-sm"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-[#136F43] text-[11px] font-semibold text-white tabular-nums">
-                        0{idx + 1}
-                      </span>
-                      <h4 className="font-display text-[14px] font-semibold text-[#0C1B14]">
-                        {pm.title}
-                      </h4>
-                    </div>
-                    <span className="shrink-0 rounded-full bg-[#EAF5EF] px-2 py-0.5 text-[10px] font-semibold text-[#136F43]">
-                      {pm.tag}
-                    </span>
-                  </div>
-                  <p className="mt-2 text-[11.5px] leading-snug text-[#465950]">
-                    {pm.details[0]}
-                  </p>
-                </div>
-              ))}
-            </SlideBlock>
-          </div>
-        </SlideShell>
-      )
-    },
-
-    {
-      id: 'platforms-workflow',
-      num: '09',
-      sectionKey: 'pricingCreative',
-      sectionTag: 'Phần 7 · Kế hoạch 3 Sàn TMĐT',
-      title: 'Triển khai Shopee, TikTok Shop, Lazada & vận hành',
-      subtitle: 'Phụ trách chuyên đề: Nguyễn Hoàng Hải (MSSV: 23002296)',
-      shortTitle: '3 Sàn & Vận hành',
-      theme: 'light',
-      render: ({ slideIndex, totalSlides }) => (
-        <SlideShell
-          theme="light"
-          num="09"
-          sectionTag="Phần 7 · Kế hoạch 3 Sàn TMĐT"
-          title="Triển khai Shopee, TikTok Shop, Lazada & vận hành"
-          subtitle="Phụ trách chuyên đề: Nguyễn Hoàng Hải (MSSV: 23002296)"
-          slideIndex={slideIndex}
-          totalSlides={totalSlides}
-        >
-          <div className="flex h-full flex-col justify-between gap-5">
-            <SlideBlock index={0} className="grid grid-cols-3 gap-5">
-              {PLATFORM_ROLLOUT_PLAN.map((pl, idx) => {
-                const Icon = CHANNEL_ICONS[idx % CHANNEL_ICONS.length];
-                return (
-                  <div
-                    key={pl.platform}
-                    className={`rounded-2xl border p-5 shadow-sm ${
-                      idx === 0
-                        ? 'border-[#136F43]/30 bg-white ring-1 ring-[#136F43]/15'
-                        : 'border-black/[0.06] bg-white'
-                    }`}
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span
-                        className="flex h-10 w-10 items-center justify-center rounded-xl text-white"
-                        style={{ backgroundColor: CHANNEL_COLORS[idx % 3] }}
-                      >
-                        <Icon className="h-5 w-5" strokeWidth={1.7} />
-                      </span>
-                      <span className="rounded-full bg-[#EAF5EF] px-3 py-1 text-[11px] font-semibold text-[#136F43] tabular-nums">
-                        {pl.target}
-                      </span>
-                    </div>
-                    <h3 className="mt-3.5 font-display text-[17px] font-semibold text-[#0C1B14]">
-                      {pl.platform}
-                    </h3>
-                    <ul className="mt-3 space-y-2 border-t border-black/[0.07] pt-3">
-                      {pl.steps.map((st) => (
-                        <li
-                          key={st}
-                          className="flex items-start gap-2 text-[12px] leading-snug text-[#465950]"
-                        >
-                          <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#136F43]" strokeWidth={1.8} />
-                          <span>{st}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                );
-              })}
-            </SlideBlock>
-
-            <SlideBlock
-              index={1}
-              className="rounded-2xl border border-black/[0.06] bg-white p-6 shadow-sm"
-            >
-              <div className="mb-4 flex items-center justify-between">
-                <div className="flex items-center gap-2.5">
-                  <Store className="h-5 w-5 text-[#136F43]" strokeWidth={1.7} />
-                  <h3 className="font-display text-[18px] font-semibold text-[#0C1B14]">
-                    Quy trình 5 bước xử lý đơn hàng &amp; tiêu chuẩn CSKH
-                  </h3>
-                </div>
-                <div className="flex items-center gap-2 text-[11px] font-semibold">
-                  <span className="rounded-full bg-[#EAF5EF] px-3 py-1 text-[#136F43]">
-                    SLA phản hồi: &lt; 5–15 phút
-                  </span>
-                  <span className="rounded-full bg-amber-50 px-3 py-1 text-amber-800">
-                    Mục tiêu điểm shop: ≥ 4,8★
-                  </span>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-5 gap-3">
-                {ORDER_WORKFLOW_STEPS.map((step, idx) => (
-                  <div
-                    key={step}
-                    className="relative rounded-xl border border-black/[0.05] bg-[#F5FAF7] p-3.5"
-                  >
-                    <div className="flex items-center gap-2">
-                      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#136F43] text-[11.5px] font-semibold text-white tabular-nums">
-                        {idx + 1}
-                      </span>
-                      <span className="text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#136F43]">
-                        Bước 0{idx + 1}
-                      </span>
-                    </div>
-                    <p className="mt-2.5 text-[11.5px] leading-snug text-[#0C1B14]">
-                      {step}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </SlideBlock>
-          </div>
-        </SlideShell>
-      )
-    },
-
-    {
-      id: 'video-zalo',
-      num: '10',
-      sectionKey: 'pricingCreative',
-      sectionTag: 'Phần 7 · Nội dung & Chăm sóc lại',
-      title: 'Kịch bản Video 45s, Livestream & Zalo OA tái mua',
-      subtitle: 'Kéo chuyển đổi giờ vàng 20h–22h & giữ khách quay lại ≥ 20% vào Tháng 3',
-      shortTitle: 'Video & Zalo OA',
-      theme: 'light',
-      render: ({ slideIndex, totalSlides }) => (
-        <SlideShell
-          theme="light"
-          num="10"
-          sectionTag="Phần 7 · Nội dung & Chăm sóc lại"
-          title="Kịch bản Video 45s, Livestream & Zalo OA tái mua"
-          subtitle="Kéo chuyển đổi giờ vàng 20h–22h & giữ khách quay lại ≥ 20% vào Tháng 3"
-          slideIndex={slideIndex}
-          totalSlides={totalSlides}
-        >
-          <div className="grid h-full grid-cols-12 gap-5">
-            <SlideBlock index={0} className="col-span-7 flex flex-col gap-3.5">
-              <div className="relative h-[132px] overflow-hidden rounded-2xl border border-black/[0.06] shadow-sm">
-                <img
-                  src={livestreamSrc}
-                  alt="Phiên livestream GrowPLUS+ Đỏ khung 20h–22h"
-                  className="h-full w-full object-cover object-[center_25%]"
-                  draggable={false}
-                />
-                <div className="absolute inset-0 bg-gradient-to-r from-[#0C1B14]/85 via-[#0C1B14]/55 to-transparent" />
-                <div className="absolute inset-y-0 left-5 flex flex-col justify-center text-white">
-                  <div className="inline-flex w-fit items-center gap-1.5 rounded-full bg-[#C8102E] px-2.5 py-0.5 text-[10px] font-semibold uppercase">
-                    <Film className="h-3 w-3" strokeWidth={1.8} />
-                    <span>TikTok / Shopee Live 20h–22h</span>
-                  </div>
-                  <div className="mt-1.5 font-display text-[20px] font-semibold">
-                    Storyboard Video ngắn 45 giây chuẩn chuyển đổi
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex flex-1 flex-col justify-between gap-2">
-                {VIDEO_STORYBOARD.map((sc) => (
-                  <div
-                    key={sc.scene}
-                    className="flex items-start gap-3.5 rounded-xl border border-black/[0.06] bg-white px-4 py-2.5 shadow-sm"
-                  >
-                    <div className="w-[78px] shrink-0 rounded-lg bg-[#EAF5EF] px-2 py-1 text-center">
-                      <div className="text-[10px] font-semibold uppercase text-[#136F43]">
-                        {sc.scene}
-                      </div>
-                      <div className="text-[11px] font-semibold text-[#0C1B14] tabular-nums">
-                        {sc.time}
-                      </div>
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-2">
-                        <span className="text-[12.5px] font-semibold text-[#0C1B14]">
-                          {sc.phase}
-                        </span>
-                        <span className="rounded bg-black/[0.05] px-1.5 py-0.5 text-[10px] font-medium text-[#465950]">
-                          {sc.onScreenText}
-                        </span>
-                      </div>
-                      <p className="mt-0.5 line-clamp-2 text-[11.5px] leading-snug text-[#465950]">
-                        {sc.voiceover}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </SlideBlock>
-
-            <SlideBlock index={1} className="col-span-5 flex flex-col justify-between gap-3.5">
-              <div className="flex flex-1 flex-col justify-between rounded-3xl border border-[#136F43]/20 bg-white p-5 shadow-md">
+              <div className="flex items-center justify-between rounded-3xl bg-[#136F43] px-8 py-7 text-white shadow-lg">
                 <div>
-                  <div className="flex items-center justify-between border-b border-black/[0.07] pb-3">
-                    <div className="flex items-center gap-2.5">
-                      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0068FF] text-white">
-                        <MessageCircle className="h-5 w-5" strokeWidth={1.8} />
-                      </span>
-                      <div>
-                        <div className="text-[13.5px] font-semibold text-[#0C1B14]">
-                          {zaloOa.accountName}
-                        </div>
-                        <div className="text-[10.5px] text-[#465950]">
-                          Kích hoạt: {zaloOa.triggerTiming}
-                        </div>
-                      </div>
-                    </div>
-                    <span className="rounded-full bg-[#EAF5EF] px-2.5 py-0.5 text-[10px] font-semibold text-[#136F43]">
-                      Zalo OA
-                    </span>
+                  <div className="text-[12px] font-semibold uppercase tracking-[0.12em] text-emerald-100">
+                    Mã tri ân khách đã mua
                   </div>
-
-                  <div className="mt-4 rounded-2xl border border-[#0068FF]/15 bg-[#F2F7FF] p-4">
-                    <div className="font-display text-[14.5px] font-semibold text-[#0C1B14]">
-                      {zaloOa.greeting}
-                    </div>
-                    <p className="mt-1.5 text-[12px] leading-relaxed text-[#33463D]">
-                      {zaloOa.body}
-                    </p>
-                    <div className="mt-3 rounded-xl border border-[#136F43]/20 bg-white px-3.5 py-2.5">
-                      <div className="text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#136F43]">
-                        {zaloOa.offerBoxTitle}
-                      </div>
-                      <ul className="mt-1.5 space-y-1 text-[11px] text-[#465950]">
-                        {ZALO_OA_FLOW.offerBullets.map((b) => (
-                          <li key={b} className="flex items-start gap-1.5">
-                            <CheckCircle2 className="mt-0.5 h-3 w-3 shrink-0 text-[#136F43]" strokeWidth={1.8} />
-                            <span>{b}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
+                  <div className="mt-1 font-display text-[42px] font-bold tracking-wider text-[#FFCD00] tabular-nums">
+                    {zaloOa.voucherCode}
                   </div>
                 </div>
+                <div className="text-right text-[18px] font-semibold">
+                  Giảm ngay 20.000đ<br />
+                  <span className="text-[14px] font-normal text-emerald-100">cho đơn tái mua</span>
+                </div>
+              </div>
+            </SlideBlock>
 
-                <div className="mt-4 flex items-center justify-between rounded-2xl bg-[#136F43] px-4 py-3 text-white">
-                  <div>
-                    <div className="text-[10px] uppercase tracking-[0.1em] text-emerald-100">
-                      Mã tri ân tái mua
-                    </div>
-                    <div className="font-display text-[20px] font-semibold tracking-wider text-[#FFCD00] tabular-nums">
-                      {zaloOa.voucherCode}
+            <SlideBlock index={1} className="col-span-6 flex h-full flex-col justify-center">
+              <div className="rounded-3xl border border-[#0068FF]/20 bg-white p-7 shadow-lg">
+                <div className="flex items-center justify-between border-b border-black/[0.07] pb-4">
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#0068FF] text-white">
+                      <MessageCircle className="h-6 w-6" strokeWidth={1.8} />
+                    </span>
+                    <div>
+                      <div className="font-display text-[17px] font-semibold text-[#0C1B14]">{zaloOa.accountName}</div>
+                      <div className="text-[12.5px] text-[#33453D]">Tự động gửi sau khi giao 21–25 ngày</div>
                     </div>
                   </div>
-                  <div className="text-right">
-                    <div className="text-[10px] uppercase tracking-[0.1em] text-emerald-100">
-                      Mục tiêu Tháng 3
-                    </div>
-                    <div className="font-display text-[17px] font-semibold tabular-nums">
-                      Repeat ≥ 20%
-                    </div>
+                  <span className="rounded-full bg-[#EAF5EF] px-3 py-1 text-[12px] font-semibold text-[#136F43]">ZNS</span>
+                </div>
+                <div className="mt-5 rounded-2xl bg-[#F2F7FF] p-6">
+                  <div className="font-display text-[19px] font-semibold text-[#0C1B14]">{zaloOa.greeting},</div>
+                  <p className="mt-2 text-[16px] leading-relaxed text-[#33453D]">
+                    Lon GrowPLUS+ Đỏ của bé sắp hết rồi ạ. Tặng mẹ mã <strong className="text-[#C8102E]">{zaloOa.voucherCode}</strong> giảm 20K khi đặt lại — cam kết date mới &amp; đóng gói 2 lớp!
+                  </p>
+                  <div className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#136F43] px-5 py-2.5 text-[14px] font-semibold text-white">
+                    <Sparkles className="h-4 w-4 text-[#FFCD00]" strokeWidth={2} />
+                    <span>{zaloOa.ctaButton}</span>
                   </div>
                 </div>
               </div>
@@ -1694,13 +1604,14 @@ export function buildDeckSlides(content) {
       )
     },
 
+    /* 18 — Phần 8A: Lộ trình 3 tháng */
     {
       id: 'roadmap-3months',
-      num: '11',
+      num: '17',
       sectionKey: 'financialRoadmap',
-      sectionTag: 'Phần 8 · Lộ trình 3 tháng',
-      title: 'Tăng trưởng doanh thu từ 30,32 Tr lên 75,80 Tr',
-      subtitle: 'Phụ trách chuyên đề: Huỳnh Nghĩa Hiếu (MSSV: 23002410)',
+      sectionTag: 'Phần 8A · Lộ trình 3 tháng',
+      title: 'Doanh thu tăng 2,5× từ 30,32 Tr lên 75,80 Tr',
+      subtitle: 'Mục tiêu · Huỳnh Nghĩa Hiếu',
       shortTitle: 'Lộ trình 3 tháng',
       theme: 'light',
       render: ({ slideIndex, totalSlides }) => {
@@ -1708,128 +1619,71 @@ export function buildDeckSlides(content) {
         return (
           <SlideShell
             theme="light"
-            num="11"
-            sectionTag="Phần 8 · Lộ trình 3 tháng"
-            title="Tăng trưởng doanh thu từ 30,32 Tr lên 75,80 Tr"
-            subtitle="Phụ trách chuyên đề: Huỳnh Nghĩa Hiếu (MSSV: 23002410)"
+            num="17"
+            sectionTag="Phần 8A · Lộ trình 3 tháng"
+            title="Doanh thu tăng 2,5× từ 30,32 Tr lên 75,80 Tr"
+            subtitle="Mục tiêu · Huỳnh Nghĩa Hiếu"
             slideIndex={slideIndex}
             totalSlides={totalSlides}
           >
-            <div className="grid h-full grid-cols-12 gap-5">
-              <SlideBlock
-                index={0}
-                className="col-span-5 flex flex-col justify-between rounded-2xl border border-black/[0.06] bg-white p-6 shadow-sm"
-              >
-                <div>
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <div className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#136F43]">
-                        Biểu đồ tăng trưởng
-                      </div>
-                      <h3 className="font-display text-[18px] font-semibold text-[#0C1B14]">
-                        Doanh thu &amp; sản lượng theo tháng
-                      </h3>
-                    </div>
-                    <TrendingUp className="h-5 w-5 text-[#136F43]" strokeWidth={1.8} />
-                  </div>
-
-                  <svg viewBox="0 0 380 280" className="mt-4 h-auto w-full" aria-label="Biểu đồ doanh thu 3 tháng">
-                    <line x1="24" y1="226" x2="356" y2="226" stroke="rgba(12,27,20,0.12)" strokeWidth="1.2" />
-                    {monthlyForecast.map((m, idx) => {
-                      const barH = Math.max(36, Math.round(((Number(m.revenue) || 0) / maxRev) * 165));
-                      const x = 44 + idx * 112;
-                      const y = 226 - barH;
-                      const fill = idx === 2 ? '#136F43' : idx === 1 ? '#1E8C56' : '#7BC29E';
-                      return (
-                        <g key={m.month}>
-                          <rect x={x} y={y} width="68" height={barH} rx="12" fill={fill} />
-                          <text
-                            x={x + 34}
-                            y={y - 12}
-                            textAnchor="middle"
-                            fill="#0C1B14"
-                            fontSize="14"
-                            fontWeight="600"
-                          >
-                            {formatDecimalVi(m.revenue, 2)} Tr
-                          </text>
-                          <text
-                            x={x + 34}
-                            y="248"
-                            textAnchor="middle"
-                            fill="#0C1B14"
-                            fontSize="12.5"
-                            fontWeight="600"
-                          >
-                            {m.month}
-                          </text>
-                          <text
-                            x={x + 34}
-                            y="265"
-                            textAnchor="middle"
-                            fill="#465950"
-                            fontSize="11"
-                          >
-                            {formatNumber(m.orders)} lon
-                          </text>
-                        </g>
-                      );
-                    })}
-                  </svg>
+            <div className="grid h-full grid-cols-12 gap-7 py-2">
+              <SlideBlock index={0} className="col-span-6 flex flex-col justify-between rounded-3xl border border-black/[0.06] bg-white p-7 shadow-sm">
+                <div className="flex items-center justify-between">
+                  <span className="font-display text-[19px] font-semibold text-[#0C1B14]">
+                    Tăng trưởng doanh thu (Triệu VNĐ)
+                  </span>
+                  <TrendingUp className="h-5 w-5 text-[#C8102E]" strokeWidth={2} />
                 </div>
-
-                <div className="grid grid-cols-3 gap-2 border-t border-black/[0.07] pt-4 text-center">
-                  {monthlyForecast.map((m) => (
-                    <div key={m.month} className="rounded-xl bg-[#EAF5EF]/75 px-2 py-2">
-                      <div className="text-[10px] font-semibold text-[#465950]">Lãi {m.month}</div>
-                      <div className="mt-0.5 font-display text-[14px] font-semibold text-[#136F43] tabular-nums">
-                        +{formatDecimalVi(m.profit, 2)} Tr
-                      </div>
-                      <div className="text-[10px] text-[#465950] tabular-nums">
-                        ROAS {formatROAS(m.roas)}
-                      </div>
-                    </div>
-                  ))}
+                <svg viewBox="0 0 420 290" className="my-2 h-auto w-full" aria-label="Biểu đồ doanh thu 3 tháng">
+                  <line x1="24" y1="226" x2="396" y2="226" stroke="rgba(12,27,20,0.12)" strokeWidth="1.5" />
+                  {monthlyForecast.map((m, idx) => {
+                    const barH = Math.max(42, Math.round(((Number(m.revenue) || 0) / maxRev) * 165));
+                    const x = 44 + idx * 128;
+                    const y = 226 - barH;
+                    const fill = idx === 2 ? '#C8102E' : idx === 1 ? '#136F43' : '#7BC29E';
+                    return (
+                      <g key={m.month}>
+                        <rect x={x} y={y} width="76" height={barH} rx="14" fill={fill} />
+                        <text x={x + 38} y={y - 12} textAnchor="middle" fill="#0C1B14" fontSize="16" fontWeight="700">
+                          {formatDecimalVi(m.revenue, 2)} Tr
+                        </text>
+                        <text x={x + 38} y="252" textAnchor="middle" fill="#0C1B14" fontSize="15" fontWeight="700">
+                          {m.month}
+                        </text>
+                        <text x={x + 38} y="274" textAnchor="middle" fill="#33453D" fontSize="13.5">
+                          {formatNumber(m.orders)} lon
+                        </text>
+                      </g>
+                    );
+                  })}
+                </svg>
+                <div className="text-center text-[13.5px] font-medium text-[#33453D]">
+                  ROAS = doanh thu tạo ra trên mỗi đồng chi phí quảng cáo
                 </div>
               </SlideBlock>
 
-              <SlideBlock index={1} className="col-span-7 flex flex-col justify-between gap-3.5">
+              <SlideBlock index={1} className="col-span-6 flex flex-col justify-between gap-4">
                 {monthlyForecast.map((m, idx) => (
                   <div
                     key={m.month}
-                    className={`flex-1 rounded-2xl border p-5 shadow-sm ${
-                      idx === 2
-                        ? 'border-[#136F43]/35 bg-[#EAF5EF]/75'
-                        : 'border-black/[0.06] bg-white'
+                    className={`flex flex-1 flex-col justify-center rounded-3xl border px-7 py-5 shadow-sm ${
+                      idx === 2 ? 'border-[#C8102E]/30 bg-[#FEF2F4]/80' : 'border-black/[0.06] bg-white'
                     }`}
                   >
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="flex items-center gap-3">
-                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#136F43] font-display text-[13px] font-semibold text-white tabular-nums">
-                          T{idx + 1}
-                        </span>
-                        <div>
-                          <div className="text-[10.5px] font-semibold uppercase tracking-[0.1em] text-[#136F43]">
-                            {m.month} · {m.phase}
-                          </div>
-                          <h3 className="font-display text-[16px] font-semibold text-[#0C1B14]">
-                            {m.focus}
-                          </h3>
-                        </div>
-                      </div>
-                      <span className="shrink-0 rounded-full bg-white px-3 py-1 text-[11.5px] font-semibold text-[#136F43] shadow-sm tabular-nums">
-                        {formatNumber(m.orders)} lon · {formatDecimalVi(m.revenue, 2)} Tr
+                    <div className="flex items-center justify-between">
+                      <span className="text-[12.5px] font-bold uppercase tracking-[0.1em]" style={{ color: idx === 2 ? '#C8102E' : '#136F43' }}>
+                        {m.month} · {m.phase}
+                      </span>
+                      <span className="rounded-full bg-white px-3 py-1 text-[13px] font-bold text-[#0C1B14] shadow-sm tabular-nums">
+                        ROAS {formatROAS(m.roas)}
                       </span>
                     </div>
-
-                    <ul className="mt-3 grid grid-cols-3 gap-2.5 border-t border-black/[0.07] pt-3">
-                      {(m.milestones || []).slice(0, 3).map((ms) => (
-                        <li key={ms} className="text-[11px] leading-snug text-[#465950]">
-                          <span className="mr-1 font-semibold text-[#136F43]">•</span>
-                          {ms}
-                        </li>
-                      ))}
-                    </ul>
+                    <div className="mt-2 font-display text-[20px] font-semibold text-[#0C1B14]">
+                      {m.focus}
+                    </div>
+                    <div className="mt-1.5 text-[15px] font-semibold text-[#33453D] tabular-nums">
+                      Lãi ròng: <span className="text-[#136F43]">+{formatDecimalVi(m.profit, 2)} Tr</span> · {formatNumber(m.orders)} lon
+                    </div>
                   </div>
                 ))}
               </SlideBlock>
@@ -1839,253 +1693,292 @@ export function buildDeckSlides(content) {
       }
     },
 
+    /* 19 — Phần 8B: Cơ cấu ngân sách 29,6 Tr */
     {
-      id: 'budget-pnl',
-      num: '12',
+      id: 'budget-alloc',
+      num: '18',
       sectionKey: 'financialRoadmap',
-      sectionTag: 'Phần 8 · Ngân sách & P&L',
-      title: 'Ngân sách 29,6 Tr & dự toán kết quả kinh doanh',
-      subtitle: 'COGS 295K/lon · Lợi nhuận gộp 35,28 Tr (22,2%) · Lãi ròng 5,68 Tr (3,6%)',
-      shortTitle: 'Ngân sách & P&L',
+      sectionTag: 'Phần 8B · Ngân sách vận hành & MKT',
+      title: 'Ưu tiên 57,5% ngân sách cho Quảng cáo & KOC',
+      subtitle: 'Giả định · Tổng 29,6 Tr',
+      shortTitle: 'Ngân sách 29,6 Tr',
       theme: 'light',
       render: ({ slideIndex, totalSlides }) => (
         <SlideShell
           theme="light"
-          num="12"
-          sectionTag="Phần 8 · Ngân sách & P&L"
-          title="Ngân sách 29,6 Tr & dự toán kết quả kinh doanh"
-          subtitle="COGS 295K/lon · Lợi nhuận gộp 35,28 Tr (22,2%) · Lãi ròng 5,68 Tr (3,6%)"
+          num="18"
+          sectionTag="Phần 8B · Ngân sách vận hành & MKT"
+          title="Ưu tiên 57,5% ngân sách cho Quảng cáo & KOC"
+          subtitle="Giả định · Tổng 29,6 Tr"
           slideIndex={slideIndex}
           totalSlides={totalSlides}
         >
-          <div className="grid h-full grid-cols-12 gap-5">
-            <SlideBlock
-              index={0}
-              className="col-span-5 flex flex-col justify-between rounded-2xl border border-black/[0.06] bg-white p-5 shadow-sm"
-            >
-              <div className="text-center">
-                <div className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#136F43]">
-                  Cơ cấu ngân sách vận hành &amp; MKT
+          <div className="grid h-full grid-cols-12 items-center gap-8 py-2">
+            <SlideBlock index={0} className="col-span-5 flex h-full items-center justify-center rounded-3xl border border-black/[0.06] bg-white p-6 shadow-sm">
+              <div className="relative h-[300px] w-[300px]">
+                <svg viewBox="0 0 260 260" className="h-full w-full" aria-label="Biểu đồ cơ cấu ngân sách 29,6 Tr">
+                  {budgetSlices.map((sl) => (
+                    <path key={sl.name} d={sl.d} fill={sl.color} />
+                  ))}
+                </svg>
+                <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
+                  <span className="text-[12px] font-bold uppercase tracking-[0.1em] text-[#33453D]">Tổng NS</span>
+                  <span className="font-display text-[40px] font-bold text-[#0C1B14] tabular-nums">
+                    {formatDecimalVi(budgetTotal, 1)} Tr
+                  </span>
+                  <span className="text-[13.5px] font-semibold text-[#C8102E]">18,6% doanh thu</span>
                 </div>
-                <div className="relative mx-auto mt-2 h-[200px] w-[200px]">
-                  <svg viewBox="0 0 220 220" className="h-full w-full" aria-label="Biểu đồ cơ cấu ngân sách 29,6 Tr">
-                    {budgetSlices.map((sl) => (
-                      <path key={sl.name} d={sl.d} fill={sl.color} />
-                    ))}
-                  </svg>
-                  <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-                    <span className="text-[10.5px] font-semibold uppercase text-[#465950]">
-                      Tổng NS
-                    </span>
-                    <span className="font-display text-[26px] font-semibold text-[#0C1B14] tabular-nums">
-                      {formatDecimalVi(budgetTotal, 1)} Tr
-                    </span>
-                    <span className="text-[10.5px] text-[#136F43]">18,6% doanh thu</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="space-y-2 border-t border-black/[0.07] pt-3">
-                {BUDGET_ALLOCATION.map((item, idx) => (
-                  <div key={item.name} className="flex items-center justify-between gap-2 text-[11.5px]">
-                    <div className="flex min-w-0 items-center gap-2">
-                      <span
-                        className="h-2.5 w-2.5 shrink-0 rounded-full"
-                        style={{ backgroundColor: BUDGET_COLORS[idx % BUDGET_COLORS.length] }}
-                      />
-                      <span className="truncate text-[#0C1B14]">{item.name}</span>
-                    </div>
-                    <span className="shrink-0 font-semibold text-[#0C1B14] tabular-nums">
-                      {formatDecimalVi(item.amount, 2)} Tr ({formatDecimalVi(item.share, 1)}%)
-                    </span>
-                  </div>
-                ))}
               </div>
             </SlideBlock>
 
-            <SlideBlock
-              index={1}
-              className="col-span-7 flex flex-col overflow-hidden rounded-2xl border border-black/[0.06] bg-white shadow-sm"
-            >
-              <div className="flex items-center justify-between border-b border-black/[0.07] px-5 py-4">
-                <div>
-                  <div className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#136F43]">
-                    Báo cáo lãi lỗ dự toán
+            <SlideBlock index={1} className="col-span-7 flex flex-col justify-between gap-3.5">
+              {BUDGET_ALLOCATION.map((item, idx) => (
+                <div key={item.name} className="flex items-center justify-between gap-4 rounded-2xl border border-black/[0.06] bg-white px-6 py-4 shadow-sm">
+                  <div className="flex items-center gap-4">
+                    <span className="h-4 w-4 shrink-0 rounded-full" style={{ backgroundColor: BUDGET_COLORS[idx % BUDGET_COLORS.length] }} />
+                    <span className="font-display text-[17.5px] font-semibold text-[#0C1B14]">{item.name}</span>
                   </div>
-                  <h3 className="font-display text-[19px] font-semibold text-[#0C1B14]">
-                    Tổng hợp P&amp;L 3 tháng (đơn vị: VNĐ)
-                  </h3>
+                  <div className="shrink-0 text-right font-display text-[19px] font-bold tabular-nums" style={{ color: BUDGET_COLORS[idx % BUDGET_COLORS.length] }}>
+                    {formatDecimalVi(item.amount, 2)} Tr{' '}
+                    <span className="text-[14px] font-semibold text-[#33453D]">({formatDecimalVi(item.share, 1)}%)</span>
+                  </div>
                 </div>
-                <span className="rounded-full bg-[#EAF5EF] px-3 py-1 text-[11.5px] font-semibold text-[#136F43]">
-                  Hòa vốn ngay Tháng 1
-                </span>
-              </div>
-
-              <div className="flex-1 overflow-hidden">
-                <table className="h-full w-full text-left text-[12px]">
-                  <thead className="bg-[#F4FAF6] text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#465950]">
-                    <tr>
-                      <th className="px-5 py-3">Chỉ tiêu</th>
-                      <th className="px-2.5 py-3 text-right">Tháng 1</th>
-                      <th className="px-2.5 py-3 text-right">Tháng 2</th>
-                      <th className="px-2.5 py-3 text-right">Tháng 3</th>
-                      <th className="px-3 py-3 text-right">Tổng 3T</th>
-                      <th className="px-4 py-3 text-right">% DT</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {PNL_SUMMARY_ROWS.map((row) => {
-                      const rowClass =
-                        row.highlight === 'profit'
-                          ? 'bg-[#136F43] font-semibold text-white'
-                          : row.highlight === 'revenue'
-                            ? 'bg-[#EAF5EF] font-semibold text-[#0C1B14]'
-                            : 'border-t border-black/[0.06] text-[#0C1B14]';
-                      return (
-                        <tr key={row.label} className={rowClass}>
-                          <td className="px-5 py-2.5">{row.label}</td>
-                          <td className="px-2.5 py-2.5 text-right tabular-nums">{row.m1}</td>
-                          <td className="px-2.5 py-2.5 text-right tabular-nums">{row.m2}</td>
-                          <td className="px-2.5 py-2.5 text-right tabular-nums">{row.m3}</td>
-                          <td className="px-3 py-2.5 text-right font-semibold tabular-nums">
-                            {row.total}
-                          </td>
-                          <td className="px-4 py-2.5 text-right tabular-nums">{row.pct}</td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
-
-              <div className="border-t border-black/[0.07] bg-[#F7FBF8] px-5 py-3 text-[11px] text-[#465950]">
-                {ACADEMIC_DISCLAIMER}
-              </div>
+              ))}
             </SlideBlock>
           </div>
         </SlideShell>
       )
     },
 
+    /* 20 — Phần 8C: Bảng P&L 3 tháng */
     {
-      id: 'risk-conclusion',
-      num: '13',
-      sectionKey: 'conclusionRisk',
-      sectionTag: 'Phần 9 · Rủi ro & Tổng kết',
-      title: 'Kiểm soát 5 rủi ro vận hành & sẵn sàng triển khai',
-      subtitle: 'Phụ trách chuyên đề: Nguyễn Lê Yến Trang (MSSV: 23000023)',
-      shortTitle: 'Rủi ro & Tổng kết',
+      id: 'pnl-summary',
+      num: '19',
+      sectionKey: 'financialRoadmap',
+      sectionTag: 'Phần 8C · Dự toán lãi lỗ (P&L)',
+      title: 'Hòa vốn ngay Tháng 1, lãi ròng 5,68 Tr sau 3 tháng',
+      subtitle: 'Giả định · Đơn vị: VNĐ',
+      shortTitle: 'Dự toán P&L',
       theme: 'light',
-      render: ({ slideIndex, totalSlides, onOpenRoster, onSwitchToReport }) => (
+      render: ({ slideIndex, totalSlides }) => (
         <SlideShell
           theme="light"
-          num="13"
-          sectionTag="Phần 9 · Rủi ro & Tổng kết"
-          title="Kiểm soát 5 rủi ro vận hành & sẵn sàng triển khai"
-          subtitle="Phụ trách chuyên đề: Nguyễn Lê Yến Trang (MSSV: 23000023)"
+          num="19"
+          sectionTag="Phần 8C · Dự toán lãi lỗ (P&L)"
+          title="Hòa vốn ngay Tháng 1, lãi ròng 5,68 Tr sau 3 tháng"
+          subtitle="Giả định · Đơn vị: VNĐ"
           slideIndex={slideIndex}
           totalSlides={totalSlides}
         >
-          <div className="grid h-full grid-cols-12 gap-5">
-            <SlideBlock index={0} className="col-span-7 flex flex-col justify-between gap-2.5">
-              {risks.slice(0, 5).map((r, idx) => (
-                <div
-                  key={`${r.risk}-${idx}`}
-                  className="rounded-2xl border border-black/[0.06] bg-white px-4 py-3 shadow-sm"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2.5">
-                      <AlertTriangle
-                        className={`h-4 w-4 shrink-0 ${
-                          r.severity === 'Cao' ? 'text-[#C8102E]' : 'text-[#136F43]'
-                        }`}
-                        strokeWidth={1.8}
-                      />
-                      <h4 className="font-display text-[14px] font-semibold text-[#0C1B14]">
-                        0{idx + 1}. {r.risk}
-                      </h4>
-                    </div>
-                    <span
-                      className={`shrink-0 rounded-full border px-2.5 py-0.5 text-[10px] font-semibold ${
-                        IMPACT_STYLES[r.severity] || IMPACT_STYLES['Trung bình']
-                      }`}
-                    >
-                      {r.severity}
-                    </span>
-                  </div>
-                  <p className="mt-1 pl-6 text-[11.5px] leading-snug text-[#465950]">
-                    <strong className="text-[#136F43]">Giải pháp:</strong> {r.mitigation}
-                  </p>
-                </div>
-              ))}
-
-              <div className="flex items-center gap-2.5 rounded-xl border border-[#136F43]/20 bg-[#EAF5EF]/80 px-4 py-2.5 text-[11.5px] text-[#0C1B14]">
-                <Scale className="h-4 w-4 shrink-0 text-[#136F43]" strokeWidth={1.8} />
-                <span>
-                  Tuân thủ <strong>Nghị định 100/2014/NĐ-CP</strong> · Không quảng cáo thay thế sữa mẹ · Minh bạch thông tin &amp; đánh giá thật.
-                </span>
+          <div className="flex h-full flex-col justify-between gap-4 py-1">
+            <SlideBlock index={0} className="grid grid-cols-3 gap-5">
+              <div className="rounded-2xl border border-black/[0.06] bg-white px-6 py-4 shadow-sm">
+                <div className="text-[12px] font-bold uppercase text-[#33453D]">Doanh thu 3 tháng</div>
+                <div className="mt-1 font-display text-[32px] font-bold text-[#0C1B14] tabular-nums">159,18 Tr</div>
+              </div>
+              <div className="rounded-2xl border border-[#136F43]/25 bg-[#EAF5EF]/80 px-6 py-4">
+                <div className="text-[12px] font-bold uppercase text-[#136F43]">Lãi gộp (22,2%)</div>
+                <div className="mt-1 font-display text-[32px] font-bold text-[#136F43] tabular-nums">35,28 Tr</div>
+              </div>
+              <div className="rounded-2xl border border-[#C8102E]/25 bg-[#FEF2F4] px-6 py-4">
+                <div className="text-[12px] font-bold uppercase text-[#C8102E]">Lãi ròng (3,6%)</div>
+                <div className="mt-1 font-display text-[32px] font-bold text-[#C8102E] tabular-nums">5,68 Tr</div>
               </div>
             </SlideBlock>
 
-            <SlideBlock
-              index={1}
-              className="nutifood-brand-panel col-span-5 flex flex-col justify-between rounded-3xl p-7 text-white shadow-xl"
-            >
-              <div>
-                <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/15 px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.1em] text-[#FFCD00]">
-                  <ShieldCheck className="h-3.5 w-3.5" strokeWidth={1.8} />
+            <SlideBlock index={1} className="flex-1 overflow-hidden rounded-3xl border border-black/[0.06] bg-white shadow-sm">
+              <table className="h-full w-full text-left text-[14.5px]">
+                <thead className="bg-[#F4FAF6] text-[11.5px] font-bold uppercase tracking-[0.08em] text-[#33453D]">
+                  <tr>
+                    <th className="px-6 py-3">Chỉ tiêu</th>
+                    <th className="px-4 py-3 text-right">Tháng 1</th>
+                    <th className="px-4 py-3 text-right">Tháng 2</th>
+                    <th className="px-4 py-3 text-right">Tháng 3</th>
+                    <th className="px-6 py-3 text-right">Tổng 3T</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {corePnlRows.map((row) => (
+                    <tr
+                      key={row.label}
+                      className={
+                        row.highlight === 'profit'
+                          ? 'bg-[#C8102E] font-bold text-white'
+                          : row.highlight === 'revenue'
+                            ? 'bg-[#EAF5EF] font-semibold text-[#0C1B14]'
+                            : 'border-t border-black/[0.06] text-[#0C1B14]'
+                      }
+                    >
+                      <td className="px-6 py-2.5">{row.label}</td>
+                      <td className="px-4 py-2.5 text-right tabular-nums">{row.m1}</td>
+                      <td className="px-4 py-2.5 text-right tabular-nums">{row.m2}</td>
+                      <td className="px-4 py-2.5 text-right tabular-nums">{row.m3}</td>
+                      <td className="px-6 py-2.5 text-right font-bold tabular-nums">{row.total}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </SlideBlock>
+
+            <div className="text-center text-[12.5px] text-[#33453D]">
+              Số liệu giả định học thuật · COGS = giá vốn hàng bán (295K/lon).
+            </div>
+          </div>
+        </SlideShell>
+      )
+    },
+
+    /* 21 — Phần 9A: 5 Rủi ro & Đạo đức */
+    {
+      id: 'risks-ethics',
+      num: '20',
+      sectionKey: 'conclusionRisk',
+      sectionTag: 'Phần 9A · Rủi ro & Đạo đức',
+      title: '5 rủi ro vận hành đều có chốt kiểm soát cụ thể',
+      subtitle: 'Nguyễn Lê Yến Trang · 23000023',
+      shortTitle: 'Rủi ro & Đạo đức',
+      theme: 'light',
+      render: ({ slideIndex, totalSlides }) => {
+        const fixes = [
+          'Bóng khí 2 lớp + carton cứng + quay clip đóng gói',
+          'Không phá giá; bán combo 2–3 lon & date mới',
+          'Giới hạn ngân sách ngày, theo dõi CIR & ROAS',
+          'Ảnh lô/date rõ, phản hồi chat < 5–15 phút',
+          'Nhập sát nhu cầu & xuất kho FEFO (hạn gần trước)'
+        ];
+        return (
+          <SlideShell
+            theme="light"
+            num="20"
+            sectionTag="Phần 9A · Rủi ro & Đạo đức"
+            title="5 rủi ro vận hành đều có chốt kiểm soát cụ thể"
+            subtitle="Nguyễn Lê Yến Trang · 23000023"
+            slideIndex={slideIndex}
+            totalSlides={totalSlides}
+          >
+            <div className="flex h-full flex-col justify-between gap-4 py-1">
+              <div className="flex flex-1 flex-col justify-between gap-3">
+                {risks.slice(0, 5).map((r, idx) => (
+                  <SlideBlock
+                    key={`${r.risk}-${idx}`}
+                    index={idx}
+                    className="grid grid-cols-[120px_330px_1fr] items-center gap-4 rounded-2xl border border-black/[0.06] bg-white px-6 py-4 shadow-sm"
+                  >
+                    <span className={`w-fit rounded-full border px-3 py-1 text-[11.5px] font-bold ${SEVERITY_BADGE[r.severity] || SEVERITY_BADGE['Trung bình']}`}>
+                      {r.severity}
+                    </span>
+                    <div className="flex items-center gap-2.5 font-display text-[17.5px] font-semibold text-[#0C1B14]">
+                      <AlertTriangle className={`h-4 w-4 shrink-0 ${r.severity === 'Cao' ? 'text-[#C8102E]' : 'text-[#136F43]'}`} strokeWidth={2} />
+                      <span className="truncate">{r.risk}</span>
+                    </div>
+                    <div className="text-[15.5px] font-medium text-[#136F43]">
+                      → {fixes[idx] || r.mitigation}
+                    </div>
+                  </SlideBlock>
+                ))}
+              </div>
+
+              <SlideBlock index={5} className="flex items-center justify-center gap-3 rounded-2xl border border-[#136F43]/25 bg-[#EAF5EF] px-6 py-3.5 text-[14.5px] font-medium text-[#0C1B14]">
+                <Scale className="h-5 w-5 shrink-0 text-[#136F43]" strokeWidth={2} />
+                <span>
+                  Tuân thủ <strong>Nghị định 100/2014/NĐ-CP</strong> · Không quảng cáo thay thế sữa mẹ · CIR = tỷ lệ chi phí QC/doanh thu.
+                </span>
+              </SlideBlock>
+            </div>
+          </SlideShell>
+        );
+      }
+    },
+
+    /* 22 — Phần 9B: Tổng kết & Cảm ơn */
+    {
+      id: 'conclusion',
+      num: '21',
+      sectionKey: 'conclusionRisk',
+      sectionTag: 'Tổng kết & Cảm ơn',
+      title: 'Sẵn sàng triển khai kế hoạch 3 tháng',
+      subtitle: 'Kết thúc trình chiếu',
+      shortTitle: 'Tổng kết & Cảm ơn',
+      theme: 'brand',
+      render: ({ slideIndex, totalSlides, onOpenRoster, onSwitchToReport }) => (
+        <SlideShell
+          theme="brand"
+          hideHeader
+          num="21"
+          sectionTag="Tổng kết & Cảm ơn"
+          slideIndex={slideIndex}
+          totalSlides={totalSlides}
+          footerText="Cảm ơn Thầy/Cô và các bạn đã lắng nghe!"
+        >
+          <div className="grid h-full grid-cols-12 items-center gap-10">
+            <div className="col-span-7 flex flex-col justify-center">
+              <SlideBlock index={0}>
+                <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/12 px-4 py-1.5 text-[12px] font-bold uppercase tracking-[0.12em] text-[#FFCD00]">
+                  <ShieldCheck className="h-4 w-4" strokeWidth={2} />
                   <span>{content.conclusionTag}</span>
                 </div>
+              </SlideBlock>
 
-                <h3 className="mt-5 font-display text-[28px] font-semibold leading-[1.15] tracking-[-0.025em]">
+              <SlideBlock index={1}>
+                <h2 className="mt-6 font-display text-[46px] font-semibold leading-[1.08] tracking-[-0.03em] text-white">
                   {content.conclusionTitle}
-                </h3>
+                </h2>
+              </SlideBlock>
 
-                <p className="mt-3 text-[13px] leading-relaxed text-emerald-50/90">
-                  {content.conclusionDescription}
-                </p>
-
-                <div className="mt-6 grid grid-cols-2 gap-3">
-                  {heroKpis.slice(0, 4).map((kpi, idx) => (
-                    <div
-                      key={`${kpi.label}-${idx}`}
-                      className="rounded-2xl border border-white/20 bg-white/10 px-3.5 py-3 backdrop-blur-md"
-                    >
-                      <div className="font-display text-[22px] font-semibold text-[#FFCD00] tabular-nums">
-                        {formatKpiValue(kpi)}
-                      </div>
-                      <div className="mt-0.5 text-[10.5px] leading-tight text-emerald-50/85">
-                        {kpi.label}
-                      </div>
+              <SlideBlock index={2}>
+                <div className="mt-8 grid grid-cols-3 gap-4">
+                  {[
+                    { val: formatKpiValue(kpiRev), label: 'Doanh thu mục tiêu' },
+                    { val: formatKpiValue(kpiOrders), label: 'Sản lượng 3 tháng' },
+                    { val: formatKpiValue(kpiProfit), label: 'Lãi ròng ước tính' }
+                  ].map((k) => (
+                    <div key={k.label} className="rounded-2xl border border-white/25 bg-white/12 px-5 py-4 backdrop-blur-md">
+                      <div className="font-display text-[32px] font-bold text-[#FFCD00] tabular-nums">{k.val}</div>
+                      <div className="mt-1 text-[13.5px] text-emerald-50/90">{k.label}</div>
                     </div>
                   ))}
                 </div>
-              </div>
+              </SlideBlock>
 
-              <div className="mt-5 flex flex-col gap-2.5">
-                <div className="grid grid-cols-2 gap-2.5">
+              <SlideBlock index={3}>
+                <div className="mt-8 flex items-center gap-4">
                   <button
                     type="button"
                     onClick={onOpenRoster}
-                    className="inline-flex h-10 items-center justify-center gap-2 rounded-full bg-white text-[12.5px] font-semibold text-[#136F43] transition-opacity hover:opacity-95"
+                    className="inline-flex h-12 items-center gap-2.5 rounded-full bg-[#C8102E] px-7 text-[14.5px] font-semibold text-white shadow-lg transition-opacity hover:opacity-95"
                   >
-                    <Users className="h-4 w-4" strokeWidth={1.8} />
+                    <Users className="h-4 w-4" strokeWidth={2} />
                     <span>Thành viên (10)</span>
                   </button>
                   <button
                     type="button"
                     onClick={onSwitchToReport}
-                    className="inline-flex h-10 items-center justify-center gap-2 rounded-full border border-white/35 bg-white/15 text-[12.5px] font-semibold text-white transition-colors hover:bg-white/25"
+                    className="inline-flex h-12 items-center gap-2.5 rounded-full border border-white/35 bg-white/12 px-7 text-[14.5px] font-semibold text-white transition-colors hover:bg-white/25"
                   >
-                    <FileText className="h-4 w-4" strokeWidth={1.8} />
-                    <span>Xem Báo cáo</span>
+                    <FileText className="h-4 w-4" strokeWidth={2} />
+                    <span>Xem Báo cáo Web</span>
                   </button>
                 </div>
-                <div className="text-center text-[11px] text-emerald-100/80">
+              </SlideBlock>
+
+              <SlideBlock index={4}>
+                <p className="mt-7 text-[20px] font-semibold text-[#FFCD00]">
                   Cảm ơn Thầy/Cô và các bạn đã lắng nghe!
-                </div>
-              </div>
-            </SlideBlock>
+                </p>
+              </SlideBlock>
+            </div>
+
+            <div className="col-span-5 flex items-center justify-center">
+              <SlideBlock index={2} className="relative flex items-center justify-center">
+                <div aria-hidden="true" className="hero-can-spotlight pointer-events-none absolute -inset-6 rounded-full opacity-95" />
+                <img
+                  src={PRODUCT_CAN}
+                  alt="Lon sữa bột Nutifood GrowPLUS+ Đỏ 900g"
+                  className="product-drop-shadow relative z-10 h-[420px] w-auto select-none object-contain"
+                  draggable={false}
+                />
+              </SlideBlock>
+            </div>
           </div>
         </SlideShell>
       )

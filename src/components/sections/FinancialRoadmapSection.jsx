@@ -22,7 +22,8 @@ import { useShouldReduceMotion } from '@animate-ui/react/utils/motion';
 import {
   BUDGET_ALLOCATION,
   ESTIMATOR_ITEMS,
-  PNL_SUMMARY_ROWS
+  PNL_SUMMARY_ROWS,
+  SECTION_TAKEAWAYS
 } from '../../data/planData';
 import { useSiteContent } from '../../context/SiteContentContext';
 import {
@@ -146,7 +147,7 @@ function BudgetSimulatorGrid() {
                       <div className="text-sm font-semibold text-[#0C1B14]">
                         {item.label}
                       </div>
-                      <div className="mt-0.5 text-xs text-[#465950]">
+                      <div className="mt-0.5 text-xs text-[#33453D]">
                         {item.description}
                       </div>
                       <div className="mt-2 h-[3px] w-full max-w-[220px] overflow-hidden rounded-full bg-black/[0.06]">
@@ -191,7 +192,7 @@ function BudgetSimulatorGrid() {
                   <div className="text-sm font-semibold text-[#0C1B14]">
                     Giá bán trung bình / lon (850g &amp; 900g)
                   </div>
-                  <div className="mt-0.5 text-xs text-[#465950]">
+                  <div className="mt-0.5 text-xs text-[#33453D]">
                     Giữa mức 369.000đ/lon 900g và 389.000đ/lon 850g (COGS cố định 295.000đ)
                   </div>
                   <div className="mt-2 h-[3px] w-full max-w-[220px] overflow-hidden rounded-full bg-black/[0.06]">
@@ -396,11 +397,11 @@ export default function FinancialRoadmapSection() {
 
       <div className="relative z-10 mx-auto max-w-[1200px] px-5 sm:px-8">
         <Reveal y={16}>
-          <div className="flex items-center text-[11px] font-semibold uppercase tracking-[0.14em] text-[#465950]">
-            <span className="shrink-0 whitespace-nowrap text-[#136F43]">/ 05</span>
+          <div className="flex items-center text-[11px] font-semibold uppercase tracking-[0.14em] text-[#33453D]">
+            <span className="shrink-0 whitespace-nowrap font-bold text-[#C8102E]">/ 05</span>
             <span
               aria-hidden="true"
-              className="mx-2.5 inline-block h-px w-5 shrink-0 bg-[#136F43]/35 align-middle"
+              className="mx-2.5 inline-block h-px w-5 shrink-0 bg-[#C8102E]/40 align-middle"
             />
             <span>Phần 8 · Kế hoạch 3 tháng &amp; Ngân sách (Huỳnh Nghĩa Hiếu)</span>
           </div>
@@ -411,9 +412,23 @@ export default function FinancialRoadmapSection() {
               <br />
               Minh bạch từng đồng ngân sách.
             </h2>
-            <p className="max-w-md text-[15px] leading-[1.6] text-[#465950]">
-              Lộ trình 3 tháng từ 80 &rarr; 140 &rarr; 200 lon (tổng 420 lon, doanh thu 159,18 Tr VNĐ, lãi ròng 5,68 Tr VNĐ) đồng bộ giữa Phần 8 và Phần 9.
+            <p className="max-w-md text-[15px] leading-[1.6] text-[#33453D]">
+              ROAS (doanh thu trên mỗi đồng quảng cáo) · COGS (giá vốn hàng bán): 295.000đ/lon.
             </p>
+          </div>
+
+          <div className="mt-5 max-w-3xl rounded-2xl border border-[#C8102E]/15 border-l-4 border-l-[#C8102E] bg-white/80 px-5 py-3.5 text-[15px] leading-relaxed text-[#0C1B14] shadow-sm backdrop-blur-sm">
+            <span className="font-semibold text-[#C8102E]">Kết luận chính: </span>
+            {SECTION_TAKEAWAYS['section-05']}
+          </div>
+
+          <div className="mt-4 flex flex-wrap items-center gap-2 text-[12px]">
+            <span className="rounded-full border border-[#D99B26]/35 bg-[#FFF8DB] px-3 py-1 font-semibold text-[#8A5A00]">
+              Giả định mô hình: Giá TB 379K · COGS 295K · Phí sàn 5% · Đóng gói 4K/lon
+            </span>
+            <span className="rounded-full border border-[#C8102E]/25 bg-[#FEF2F4] px-3 py-1 font-semibold text-[#C8102E]">
+              Mục tiêu 3 tháng: 420 lon · 159,18 Tr DT · 5,68 Tr lãi ròng
+            </span>
           </div>
         </Reveal>
 
@@ -444,7 +459,7 @@ export default function FinancialRoadmapSection() {
                               block: 'nearest'
                             })
                           }
-                          className="relative z-[1] inline-flex min-h-[44px] items-center whitespace-nowrap rounded-full px-4 py-1.5 text-xs font-semibold text-[#465950] transition-colors data-[state=active]:text-white sm:min-h-[36px]"
+                          className="relative z-[1] inline-flex min-h-[44px] items-center whitespace-nowrap rounded-full px-4 py-1.5 text-xs font-semibold text-[#33453D] transition-colors data-[state=active]:text-white sm:min-h-[36px]"
                         >
                           {m.month} &middot; {m.phase}
                         </TabsTrigger>
@@ -473,25 +488,25 @@ export default function FinancialRoadmapSection() {
                           style={{ borderTop: '1px solid var(--hairline)' }}
                         >
                           <div>
-                            <div className="text-[11px] text-[#465950]">Doanh thu</div>
+                            <div className="text-[11px] text-[#33453D]">Doanh thu</div>
                             <div className="mt-0.5 font-display text-xl font-semibold text-[#136F43]">
                               {formatDecimalVi(m.revenue, 2)} Tr
                             </div>
                           </div>
                           <div>
-                            <div className="text-[11px] text-[#465950]">Sản lượng</div>
+                            <div className="text-[11px] text-[#33453D]">Sản lượng</div>
                             <div className="mt-0.5 font-display text-xl font-semibold text-[#0C1B14]">
                               {formatNumber(m.orders)} lon
                             </div>
                           </div>
                           <div>
-                            <div className="text-[11px] text-[#465950]">Giá bán TB / lon</div>
+                            <div className="text-[11px] text-[#33453D]">Giá bán TB / lon</div>
                             <div className="mt-0.5 font-display text-xl font-semibold text-[#0C1B14]">
                               {formatVND(m.aov)}
                             </div>
                           </div>
                           <div>
-                            <div className="text-[11px] text-[#465950]">Lãi ròng</div>
+                            <div className="text-[11px] text-[#33453D]">Lãi ròng</div>
                             <div className="mt-0.5 font-display text-xl font-semibold text-[#C8102E]">
                               {formatDecimalVi(m.profit, 2)} Tr
                             </div>
@@ -503,7 +518,7 @@ export default function FinancialRoadmapSection() {
                     <div className="lg:col-span-7">
                       <div className="liquid-glass-inset flex h-full flex-col justify-between rounded-2xl p-5 sm:p-6">
                         <div>
-                          <div className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#465950]">
+                          <div className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#33453D]">
                             Đầu việc hành động {m.month}
                           </div>
                           <ul className="mt-4 space-y-3.5">
@@ -523,7 +538,7 @@ export default function FinancialRoadmapSection() {
                         </div>
 
                         <div
-                          className="mt-5 flex flex-wrap items-center justify-between gap-2 pt-3 text-xs text-[#465950] tabular-nums"
+                          className="mt-5 flex flex-wrap items-center justify-between gap-2 pt-3 text-xs text-[#33453D] tabular-nums"
                           style={{ borderTop: '1px solid var(--hairline)' }}
                         >
                           <span>Tổng VH &amp; MKT: {formatMillions(m.marketing)}</span>
@@ -547,7 +562,7 @@ export default function FinancialRoadmapSection() {
             <LiquidGlassCard interactive={false} className="print-avoid-break h-full p-6 sm:p-8">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#465950]">
+                  <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#33453D]">
                     Tăng trưởng doanh thu &amp; lợi nhuận ròng 3 tháng
                   </div>
                   <p className="mt-2 font-display text-base font-semibold leading-snug text-[#0C1B14] sm:text-lg">
@@ -645,7 +660,7 @@ export default function FinancialRoadmapSection() {
                         <text
                           x="12"
                           y={gridY + 3.5}
-                          fill="#465950"
+                          fill="#33453D"
                           fontSize="10"
                           fontWeight="400"
                           fontFamily="'Plus Jakarta Sans', sans-serif"
@@ -696,7 +711,7 @@ export default function FinancialRoadmapSection() {
                         val: m.marketing,
                         fill: '#8CCCAE',
                         capFill: '#1E8C56',
-                        labelFill: '#465950'
+                        labelFill: '#33453D'
                       },
                       {
                         clipId: `prof-clip-${idx}`,
@@ -818,7 +833,7 @@ export default function FinancialRoadmapSection() {
                           x={cx}
                           y={chartBaseY + 37}
                           textAnchor="middle"
-                          fill="#465950"
+                          fill="#33453D"
                           fontSize="11"
                           fontWeight="400"
                           fontFamily="'Plus Jakarta Sans', sans-serif"
@@ -832,7 +847,7 @@ export default function FinancialRoadmapSection() {
               </div>
 
               <div
-                className="mt-4 flex flex-wrap items-center justify-between gap-3 pt-4 text-xs text-[#465950]"
+                className="mt-4 flex flex-wrap items-center justify-between gap-3 pt-4 text-xs text-[#33453D]"
                 style={{ borderTop: '1px solid var(--hairline)' }}
               >
                 <div className="flex flex-wrap items-center gap-4">
@@ -859,7 +874,7 @@ export default function FinancialRoadmapSection() {
           <div className="lg:col-span-5">
             <LiquidGlassCard interactive={false} className="print-avoid-break flex h-full flex-col justify-between p-6 sm:p-8">
               <div>
-                <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#465950]">
+                <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#33453D]">
                   Phân bổ ngân sách VH &amp; Marketing (chưa tính COGS)
                 </div>
                 <p className="mt-2 font-display text-base font-semibold leading-snug text-[#0C1B14]">
@@ -942,7 +957,7 @@ export default function FinancialRoadmapSection() {
                       x="95"
                       y="110"
                       textAnchor="middle"
-                      fill="#465950"
+                      fill="#33453D"
                       fontSize="11"
                       fontWeight="400"
                       fontFamily="'Plus Jakarta Sans', sans-serif"
@@ -1015,17 +1030,19 @@ export default function FinancialRoadmapSection() {
                 </h3>
               </div>
               <div className="flex flex-col items-start gap-1 sm:items-end">
-                <span className="text-xs text-[#465950]">Đơn vị: VNĐ (TB 379.000đ/lon)</span>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D99B26]/35 bg-[#FFF8DB] px-2.5 py-0.5 text-[11.5px] font-semibold text-[#8A5A00]">
+                  Hòa vốn &amp; lãi dương ngay Tháng 1
+                </span>
                 <span className="text-[11px] font-semibold text-[#136F43] md:hidden">
                   Vuốt ngang xem đủ 6 cột &rarr;
                 </span>
               </div>
             </div>
             <div className="overflow-x-auto" style={{ borderTop: '1px solid var(--hairline)' }}>
-              <table className="w-full min-w-[700px] text-left text-xs tabular-nums">
+              <table className="w-full min-w-[700px] text-left text-[13.5px] tabular-nums">
                 <thead>
                   <tr
-                    className="bg-white/45 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#465950]"
+                    className="bg-white/45 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#33453D]"
                     style={{ borderBottom: '1px solid var(--hairline)' }}
                   >
                     <th className="px-6 py-3 sm:px-8">Hạng mục</th>
@@ -1042,10 +1059,10 @@ export default function FinancialRoadmapSection() {
                       key={row.label}
                       className={
                         row.highlight === 'profit'
-                          ? 'bg-[#EAF5EF]/80 font-semibold text-[#136F43]'
+                          ? 'bg-[#FEF2F4] font-semibold text-[#C8102E]'
                           : row.highlight === 'revenue'
-                            ? 'bg-white/60 font-semibold text-[#0C1B14]'
-                            : 'bg-white/20 text-[#465950]'
+                            ? 'bg-white/75 font-semibold text-[#0C1B14]'
+                            : 'bg-white/20 text-[#33453D]'
                       }
                       style={{ borderBottom: '1px solid var(--hairline)' }}
                     >
@@ -1060,7 +1077,7 @@ export default function FinancialRoadmapSection() {
                 </tbody>
               </table>
             </div>
-            <div className="bg-[#F4FAF6]/80 px-6 py-4 text-xs leading-relaxed text-[#465950] sm:px-8">
+            <div className="bg-[#F4FAF6]/80 px-6 py-4 text-xs leading-relaxed text-[#33453D] sm:px-8">
               <strong className="font-semibold text-[#0C1B14]">Nhận xét:</strong> Tháng 1 lợi nhuận ròng còn mỏng (820.000đ) vì gian hàng mới ưu tiên chi phí quảng cáo và voucher kéo khách, tạo đánh giá. Sang Tháng 2–3, khi đã có độ tin cậy và khách mua lại theo chu kỳ dùng sữa 3–4 tuần/lon, lợi nhuận ròng tăng mạnh lên 3.300.000đ vào Tháng 3.
             </div>
           </LiquidGlassCard>

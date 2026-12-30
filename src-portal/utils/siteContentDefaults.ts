@@ -7,7 +7,7 @@ export const DEFAULT_SITE_CONTENT: SiteContentConfig = {
   heroTitleHighlight: 'Nutifood',
   heroTitleAccent: 'GrowPLUS+ Đỏ.',
   heroSubtitle:
-    'Kế hoạch kinh doanh 3 tháng quy mô gian hàng trực tuyến cho sữa bột Nutifood GrowPLUS+ Đỏ (1+ tuổi) lon 850g/900g ứng dụng công thức FDI sáng chế USPTO trên Shopee, TikTok Shop và Lazada.',
+    'Kế hoạch 3 tháng quy mô shop trực tuyến cho sữa bột Nutifood GrowPLUS+ Đỏ (1+ tuổi) trên Shopee, TikTok Shop và Lazada — công thức FDI (Nền tảng Tiêu hóa & Miễn dịch) sáng chế USPTO (Cơ quan Sáng chế Hoa Kỳ).',
   heroBadgeTop: 'Công thức FDI · Bằng sáng chế USPTO',
   footerAuthor: 'Hoàng Trọng Tín',
   footerRightText: 'Kế hoạch bán hàng 3 tháng · Shopee, TikTok Shop & Lazada',
@@ -74,9 +74,9 @@ export const DEFAULT_SITE_CONTENT: SiteContentConfig = {
   overviewChartHeadline:
     'Shopee và TikTok Shop đóng góp 90% tổng doanh thu mục tiêu 159,18 Tr VNĐ (420 lon).',
   overviewParagraph1:
-    "Nutifood GrowPLUS+ Đỏ là dòng sản phẩm dinh dưỡng của Công ty CP Thực phẩm Dinh dưỡng NutiFood (thành lập 29/03/2000), dành cho trẻ suy dinh dưỡng, thấp còi trên 1 tuổi với công thức FDI được USPTO (Mỹ) cấp bằng sáng chế gồm 2'-FL HMO, FOS/Inulin, MCT, DHA, Kẽm và Canxi.",
+    "Nutifood GrowPLUS+ Đỏ (Công ty CP Thực phẩm Dinh dưỡng NutiFood, thành lập 29/03/2000) là thực phẩm dùng cho chế độ ăn đặc biệt cho trẻ suy dinh dưỡng, thấp còi trên 1 tuổi (CBSP 56-26/NTF/2025).",
   overviewParagraph2:
-    'Ở quy mô gian hàng khởi chạy 3 tháng, nhóm tập trung vào nhóm cha mẹ trẻ 25–38 tuổi mua sữa định kỳ trên Shopee, TikTok Shop và Lazada, giải quyết 3 rào cản lớn nhất: nguồn gốc chính hãng, hạn sử dụng xa và đóng gói chống móp lon thiếc.',
+    'Kế hoạch 3 tháng tập trung nhóm phụ huynh 25–38 tuổi trên 3 sàn, giải quyết 3 rào cản chính: hàng chính hãng, date mới theo FEFO (hàng hạn gần xuất trước) và đóng gói chống móp.',
   persona: {
     name: 'Cha mẹ trẻ & Người chăm sóc trẻ (25 – 38 tuổi)',
     locations: 'TP.HCM, Hà Nội, Đà Nẵng, Cần Thơ, Bình Dương & đô thị',
@@ -115,7 +115,7 @@ export const DEFAULT_SITE_CONTENT: SiteContentConfig = {
       salePrice: 389000,
       role: 'SKU biên lợi nhuận tốt',
       roleTone: 'navy',
-      note: 'Phối hợp cùng lon 900g để tạo mức giá bán trung bình dự toán 379.000đ/lon (COGS 295.000đ/lon).'
+      note: 'Phối hợp lon 900g tạo giá bán TB 379.000đ/lon (COGS – giá vốn hàng bán: 295.000đ/lon).'
     },
     {
       sku: 'Combo 2 Lon GrowPLUS+ Đỏ (850g/900g)',
@@ -124,7 +124,7 @@ export const DEFAULT_SITE_CONTENT: SiteContentConfig = {
       salePrice: 745000,
       role: 'Nâng giá trị đơn (AOV)',
       roleTone: 'gold',
-      note: 'Đẩy mạnh từ Tháng 2 giúp tối ưu chi phí đóng gói & phí ship trên mỗi đơn vị lon sữa.'
+      note: 'Tăng AOV (giá trị đơn hàng trung bình) từ Tháng 2, tối ưu phí đóng gói & vận chuyển.'
     },
     {
       sku: 'Combo 3 Lon Tiết Kiệm + Quà',
@@ -165,9 +165,9 @@ export const DEFAULT_SITE_CONTENT: SiteContentConfig = {
       roas: 8.66,
       focus: 'Hoàn thiện gian hàng chuẩn SEO, có đơn hàng & đánh giá đầu tiên',
       milestones: [
-        'Hoàn thiện gian hàng Shopee, TikTok Shop chuẩn SEO (từ khóa, hình ảnh, mô tả & hồ sơ ngành sữa).',
-        'Chạy chương trình mở bán: voucher giảm 15K–20K, hỗ trợ freeship và đăng video giới thiệu.',
-        'Seeding Facebook/Zalo/TikTok, test Shopee Ads ngân sách nhỏ (3,5 Tr Ads & TT) · Mục tiêu: 80 lon, đánh giá ≥ 4,8/5 và 20–30 review kèm ảnh.'
+        'Hoàn thiện Shopee & TikTok Shop chuẩn SEO (từ khóa, ảnh thật, hồ sơ ngành sữa).',
+        'Mở bán kèm voucher giảm 15K–20K, freeship và video đóng gói thật.',
+        'Test Shopee Ads 3,5 Tr · Mục tiêu: 80 lon, ≥ 4,8/5★ và 20–30 review có ảnh.'
       ]
     },
     {
@@ -181,9 +181,9 @@ export const DEFAULT_SITE_CONTENT: SiteContentConfig = {
       roas: 8.84,
       focus: 'Tăng lưu lượng truy cập (traffic) và tối ưu tỷ lệ chuyển đổi (CVR)',
       milestones: [
-        'Tăng ngân sách quảng cáo (6,0 Tr Ads & TT) vào nhóm từ khóa tìm kiếm có chuyển đổi tốt.',
-        'Triển khai combo 2–3 lon tặng quà nhỏ/giảm giá có kiểm soát, giữ vững biên lợi nhuận.',
-        'Hợp tác KOC mẹ & bé review ngắn trên TikTok, livestream khung 20h–22h, phản hồi chat dưới 5–15 phút · Mục tiêu: 140 lon (+75%), hủy đơn < 3%.'
+        'Tăng ngân sách quảng cáo 6,0 Tr vào nhóm từ khóa có chuyển đổi tốt.',
+        'Đẩy combo 2–3 lon quà nhỏ có kiểm soát để giữ vững biên lợi nhuận.',
+        'Booking KOC mẹ & bé, live 20h–22h, trả lời chat < 5–15 phút · Mục tiêu: 140 lon.'
       ]
     },
     {
@@ -197,9 +197,9 @@ export const DEFAULT_SITE_CONTENT: SiteContentConfig = {
       roas: 10.11,
       focus: 'Tăng tỷ lệ khách mua lại (repeat) và tối ưu lợi nhuận ròng',
       milestones: [
-        'Chạy remarketing và gửi voucher tri ân (GROW20K) cho khách T1–T2 đúng chu kỳ hết sữa 3–4 tuần/lon.',
-        'Tổ chức mini-game/tích điểm đổi quà khi đánh giá trung thực; cắt giảm từ khóa tốn tiền ít ra đơn.',
-        'Tổng kết số liệu, kiểm soát tồn kho theo nguyên tắc FEFO · Mục tiêu: 200 lon (+43%), tỷ lệ quay lại ≥ 20%, lãi ròng 3,30 Tr VNĐ.'
+        'Remarketing & gửi mã GROW20K cho khách T1–T2 đúng chu kỳ 3–4 tuần/lon.',
+        'Cắt nhóm từ khóa kém hiệu quả; khuyến khích đánh giá trung thực có ảnh.',
+        'Xuất kho FEFO (hàng hạn gần trước) · Mục tiêu: 200 lon, quay lại ≥ 20%.'
       ]
     }
   ],

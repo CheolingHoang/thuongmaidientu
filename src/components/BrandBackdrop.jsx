@@ -10,11 +10,11 @@ export default function BrandBackdrop() {
       style={{
         backgroundColor: '#EDF6F1',
         backgroundImage: [
-          'radial-gradient(ellipse 56% 46% at 14% 14%, rgba(19, 111, 67, 0.22), transparent 72%)',
-          'radial-gradient(ellipse 54% 42% at 64% 74%, rgba(255, 205, 0, 0.22), transparent 70%)',
-          'radial-gradient(ellipse 46% 40% at 88% 20%, rgba(30, 140, 86, 0.16), transparent 72%)',
-          'radial-gradient(ellipse 36% 34% at 16% 88%, rgba(200, 16, 46, 0.07), transparent 72%)',
-          'linear-gradient(135deg, #DCEEE4 0%, #EDF6F1 38%, #F6F7EE 70%, #DAEBE1 100%)'
+          'radial-gradient(ellipse 56% 46% at 14% 14%, rgba(19, 111, 67, 0.2), transparent 72%)',
+          'radial-gradient(ellipse 54% 42% at 64% 74%, rgba(255, 205, 0, 0.18), transparent 70%)',
+          'radial-gradient(ellipse 46% 40% at 88% 20%, rgba(200, 16, 46, 0.1), transparent 72%)',
+          'radial-gradient(ellipse 38% 36% at 16% 88%, rgba(200, 16, 46, 0.08), transparent 72%)',
+          'linear-gradient(135deg, #DCEEE4 0%, #EDF6F1 38%, #FBF8F3 72%, #DAEBE1 100%)'
         ].join(', ')
       }}
     >

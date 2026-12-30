@@ -243,7 +243,7 @@ export default function Navbar({ onOpenRoster, onPrint, onSwitchToSlides }) {
           : 'liquid-glass-nav rounded-t-[32px]'
       }`}
     >
-      <div className="mx-auto flex h-[72px] max-w-[1200px] items-center justify-between gap-2 px-3.5 sm:gap-4 sm:px-8">
+      <div className="mx-auto flex h-[72px] max-w-[1260px] items-center justify-between gap-2 px-3.5 sm:gap-3 sm:px-6 lg:px-8">
         <a
           href="#section-hero"
           onClick={(e) => {
@@ -264,8 +264,9 @@ export default function Navbar({ onOpenRoster, onPrint, onSwitchToSlides }) {
             aria-hidden="true"
             className="hidden h-5 w-px bg-black/10 xl:inline-block"
           />
-          <span className="hidden text-[11px] font-semibold tracking-tight text-[#465950] xl:inline-block">
-            {content.brandLabel}
+          <span className="hidden items-center gap-1.5 whitespace-nowrap text-[11.5px] font-bold tracking-tight text-[#C8102E] xl:inline-flex">
+            <span className="h-2 w-2 rounded-full bg-[#C8102E]" aria-hidden="true" />
+            <span>{content.brandLabel}</span>
           </span>
         </a>
 
@@ -291,10 +292,10 @@ export default function Navbar({ onOpenRoster, onPrint, onSwitchToSlides }) {
                         handleAnchor(item.href, e);
                       }}
                       aria-current={isActive ? 'page' : undefined}
-                      className={`relative z-[1] block whitespace-nowrap rounded-full px-3.5 py-1.5 text-[13px] transition-colors ${
+                      className={`relative z-[1] block whitespace-nowrap rounded-full px-2.5 py-1.5 text-[12.5px] transition-colors xl:px-3 ${
                         isActive
                           ? 'font-semibold text-white'
-                          : 'font-normal text-[#465950] hover:text-[#0C1B14]'
+                          : 'font-medium text-[#33453D] hover:text-[#0C1B14]'
                       }`}
                     >
                       {item.label}
@@ -311,7 +312,7 @@ export default function Navbar({ onOpenRoster, onPrint, onSwitchToSlides }) {
             <Button
               type="button"
               onClick={onSwitchToSlides}
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#136F43]/25 bg-[#EAF5EF]/95 px-3.5 text-[13px] font-semibold text-[#136F43] shadow-sm transition-colors hover:border-[#136F43] hover:bg-[#136F43] hover:text-white sm:px-4 lg:h-10 lg:min-h-0"
+              className="inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-full border border-[#C8102E]/30 bg-[#FEF2F4] px-3 text-[12.5px] font-semibold text-[#C8102E] shadow-sm transition-colors hover:border-[#C8102E] hover:bg-[#C8102E] hover:text-white sm:px-3.5 lg:h-10 lg:min-h-0"
             >
               <Presentation className="h-4 w-4" strokeWidth={1.6} />
               <span className="sm:hidden">Slide</span>
@@ -322,7 +323,7 @@ export default function Navbar({ onOpenRoster, onPrint, onSwitchToSlides }) {
           <Button
             type="button"
             onClick={onOpenRoster}
-            className="liquid-glass-pill hidden min-h-[44px] items-center gap-2 rounded-full px-4 text-[13px] font-semibold text-[#0C1B14] transition-colors hover:text-[#136F43] sm:inline-flex lg:h-10 lg:min-h-0"
+            className="liquid-glass-pill hidden min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-[12.5px] font-semibold text-[#0C1B14] transition-colors hover:text-[#136F43] sm:inline-flex lg:h-10 lg:min-h-0 lg:px-3.5"
           >
             <Users className="h-4 w-4 text-[#136F43]" strokeWidth={1.5} />
             <span>Thành viên</span>
@@ -331,7 +332,7 @@ export default function Navbar({ onOpenRoster, onPrint, onSwitchToSlides }) {
           <Button
             type="button"
             onClick={onPrint}
-            className="liquid-glass-btn-primary inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-3 text-[13px] font-semibold text-white transition-opacity hover:opacity-95 sm:gap-2 sm:px-5 lg:h-10 lg:min-h-0"
+            className="liquid-glass-btn-primary inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-[12.5px] font-semibold text-white transition-opacity hover:opacity-95 sm:px-4 lg:h-10 lg:min-h-0"
           >
             <Printer className="h-4 w-4" strokeWidth={1.5} />
             <span className="max-[399px]:hidden">Xuất PDF</span>
@@ -362,7 +363,7 @@ export default function Navbar({ onOpenRoster, onPrint, onSwitchToSlides }) {
           scaleX: reduce || isTouchDevice ? scrollYProgress : smoothProgress,
           transformOrigin: '0% 50%'
         }}
-        className="h-[2px] w-full will-change-transform bg-gradient-to-r from-[#136F43] via-[#1E8C56] to-[#FFCD00]"
+        className="h-[2.5px] w-full will-change-transform bg-gradient-to-r from-[#136F43] via-[#C8102E] to-[#FFCD00]"
       />
 
       <AnimatePresence initial={false}>
@@ -403,7 +404,7 @@ export default function Navbar({ onOpenRoster, onPrint, onSwitchToSlides }) {
                     <span>{item.label}</span>
                     <span
                       className={`text-[11px] font-semibold tracking-[0.1em] tabular-nums ${
-                        isActive ? 'text-[#136F43]' : 'text-[#465950]'
+                        isActive ? 'text-[#C8102E]' : 'text-[#33453D]'
                       }`}
                     >
                       / {String(idx).padStart(2, '0')}

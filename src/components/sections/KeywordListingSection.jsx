@@ -28,6 +28,7 @@ import { useShouldReduceMotion } from '@animate-ui/react/utils/motion';
 import {
   KEYWORDS_DATA,
   LISTING_SLIDES,
+  SECTION_TAKEAWAYS,
   SEO_QUERY_EXAMPLES,
   SEO_TITLE_RULES,
   SEO_TITLE_SEGMENTS
@@ -86,35 +87,33 @@ const COMPETITION_BADGE = {
 };
 
 function SlideVisualMockup({ slideId }) {
-  const content = useSiteContent();
   const baseImg = `${import.meta.env.BASE_URL}images/`;
-  const productImageSrc =
-    content.images.productShowcaseUrl ||
-    `${baseImg}product-studio-showcase.webp`;
 
   if (slideId === 1) {
     return (
-      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-black/[0.07] bg-[#F2F7F4]">
+      <div className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-2xl border border-[#C8102E]/15 bg-gradient-to-b from-white via-[#FFF7F8] to-[#EAF5EF]">
+        <div
+          aria-hidden="true"
+          className="hero-can-spotlight pointer-events-none absolute inset-4 rounded-full"
+        />
         <img
-          src={productImageSrc}
-          alt="Sản phẩm Nutifood GrowPLUS+ Đỏ chuẩn Mall"
-          width={1200}
-          height={900}
+          src={`${baseImg}product-can-cutout.webp`}
+          alt="Lon sữa bột Nutifood GrowPLUS+ Đỏ 900g chuẩn ảnh bìa Mall"
           loading="lazy"
           decoding="async"
-          className="h-full w-full object-contain object-center pb-8 pt-7"
+          className="product-drop-shadow relative z-10 h-[72%] w-auto object-contain"
         />
-        <div className="absolute left-3 right-3 top-2.5 flex flex-wrap items-center justify-between gap-2">
-          <span className="rounded-full bg-[#C8102E] px-2.5 py-0.5 text-[10.5px] font-semibold text-white shadow-sm">
+        <div className="absolute left-3 right-3 top-2.5 z-20 flex flex-wrap items-center justify-between gap-2">
+          <span className="rounded-full bg-[#C8102E] px-2.5 py-0.5 text-[11px] font-semibold text-white shadow-sm">
             GrowPLUS+ Đỏ · Chính Hãng
           </span>
-          <span className="liquid-glass-smoked rounded-full px-2.5 py-0.5 text-[10.5px] font-semibold text-white">
-            FDI Bằng sáng chế USPTO
+          <span className="rounded-full border border-[#D99B26]/35 bg-[#FFF8DB] px-2.5 py-0.5 text-[11px] font-semibold text-[#8A5A00]">
+            FDI · USPTO
           </span>
         </div>
-        <div className="liquid-glass-frosted absolute bottom-2.5 left-3 right-3 flex flex-wrap items-center justify-between gap-2 rounded-xl px-3 py-2 text-[11px]">
+        <div className="liquid-glass-frosted absolute bottom-2.5 left-3 right-3 z-20 flex flex-wrap items-center justify-between gap-2 rounded-xl px-3 py-2 text-[11.5px]">
           <span className="font-semibold text-[#0C1B14]">
-            Lon 850g / 900g (1+ tuổi)
+            Lon 850g / 900g (trẻ trên 1 tuổi)
           </span>
           <span className="rounded-full bg-[#136F43] px-2.5 py-0.5 text-[10.5px] font-semibold text-white">
             Date mới · Bóng khí 2 lớp
@@ -129,11 +128,11 @@ function SlideVisualMockup({ slideId }) {
       {
         title: 'Tăng cân khỏe mạnh',
         detail: 'Đạm chất lượng cao & chất béo MCT hấp thu nhanh',
-        tone: 'text-[#C8102E] bg-rose-50'
+        tone: 'text-[#C8102E] bg-[#FEF2F4]'
       },
       {
         title: 'Đề kháng vững vàng',
-        detail: "HMO (2'-FL) kết hợp Kẽm, Vitamin A-C-E",
+        detail: "2'-FL HMO kết hợp Kẽm, Vitamin A-C-E",
         tone: 'text-[#136F43] bg-[#EAF5EF]'
       },
       {
@@ -143,24 +142,29 @@ function SlideVisualMockup({ slideId }) {
       }
     ];
     return (
-      <div className="rounded-2xl border border-white/80 bg-gradient-to-br from-[#F2F7F4]/70 to-white/55 p-5">
+      <div className="rounded-2xl border border-white/80 bg-gradient-to-br from-[#F2F7F4]/80 to-white/75 p-5">
         <div className="flex items-center justify-between gap-3">
-          <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#136F43]">
-            Infographic 3 giây nhận diện USP
+          <div>
+            <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#C8102E]">
+              Infographic 3 giây nhận diện USP
+            </div>
+            <div className="mt-0.5 text-xs text-[#33453D]">
+              Lon thật kết hợp 3 lợi ích FDI
+            </div>
           </div>
           <img
-            src={`${baseImg}product-nutrition-back.webp`}
-            alt="Nhãn dinh dưỡng thật GrowPLUS+ Đỏ"
+            src={`${baseImg}product-can-cutout.webp`}
+            alt="Lon sữa bột Nutifood GrowPLUS+ Đỏ 900g"
             loading="lazy"
             decoding="async"
-            className="h-10 w-10 shrink-0 rounded-lg border border-black/[0.07] bg-white object-contain p-0.5 shadow-sm"
+            className="h-16 w-auto shrink-0 object-contain drop-shadow-md"
           />
         </div>
-        <div className="mt-4 space-y-3">
+        <div className="mt-4 space-y-2.5">
           {benefits.map((b, idx) => (
             <div
               key={b.title}
-              className="flex items-start gap-3 rounded-xl border border-white/80 bg-white/75 p-3.5"
+              className="flex items-start gap-3 rounded-xl border border-white/80 bg-white/85 p-3"
             >
               <span
                 className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs font-semibold tabular-nums ${b.tone}`}
@@ -168,8 +172,8 @@ function SlideVisualMockup({ slideId }) {
                 0{idx + 1}
               </span>
               <div>
-                <div className="text-sm font-semibold text-[#0C1B14]">{b.title}</div>
-                <div className="mt-0.5 text-xs text-[#465950]">{b.detail}</div>
+                <div className="text-[13.5px] font-semibold text-[#0C1B14]">{b.title}</div>
+                <div className="mt-0.5 text-[12.5px] text-[#33453D]">{b.detail}</div>
               </div>
             </div>
           ))}
@@ -181,50 +185,51 @@ function SlideVisualMockup({ slideId }) {
   if (slideId === 3) {
     const skus = [
       {
-        spec: 'Lon 900g (Sữa bột)',
+        spec: 'Lon 900g / 850g (Sữa bột)',
         age: 'Trẻ 1+ tuổi',
-        use: 'SKU chủ lực hút khách · Tham chiếu 369.000đ/lon',
-        thumb: 'product-can-900g.webp'
-      },
-      {
-        spec: 'Lon 850g (Sữa bột)',
-        age: 'Công thức FDI',
-        use: 'Cân bằng biên lợi nhuận · Tham chiếu 389.000đ/lon',
-        thumb: 'product-can-900g.webp'
+        use: 'SKU chủ lực tại nhà · Tham chiếu 369K–389K/lon',
+        thumb: 'product-can-cutout.webp'
       },
       {
         spec: 'Pha sẵn 110ml / 180ml',
         age: 'Hộp giấy tiện lợi',
         use: 'Bán kèm mang đi học & kéo đánh giá đơn đầu',
-        thumb: 'product-rtd-cartons.webp'
+        thumb: 'product-rtd-cutout.webp'
       }
     ];
     return (
-      <div className="rounded-2xl border border-white/80 bg-gradient-to-br from-[#F2F7F4]/70 to-white/55 p-5">
+      <div className="rounded-2xl border border-white/80 bg-gradient-to-br from-[#F2F7F4]/80 to-white/75 p-5">
         <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.12em] text-[#136F43]">
-          <span>Bảng chọn quy cách sản phẩm</span>
-          <Layers className="h-4 w-4" strokeWidth={1.5} />
+          <span>So sánh cùng tỷ lệ lon bột &amp; hộp pha sẵn</span>
+          <Layers className="h-4 w-4" strokeWidth={1.6} />
         </div>
-        <div className="mt-4 grid gap-3">
+        <div className="mt-4 grid grid-cols-2 items-end justify-items-center gap-4 rounded-2xl bg-white/80 px-4 py-5">
+          <img
+            src={`${baseImg}product-can-cutout.webp`}
+            alt="Lon sữa bột GrowPLUS+ Đỏ 900g"
+            loading="lazy"
+            decoding="async"
+            className="product-drop-shadow h-36 w-auto object-contain"
+          />
+          <img
+            src={`${baseImg}product-rtd-cutout.webp`}
+            alt="Hộp sữa pha sẵn GrowPLUS+ Đỏ 180ml"
+            loading="lazy"
+            decoding="async"
+            className="product-drop-shadow h-32 w-auto object-contain"
+          />
+        </div>
+        <div className="mt-3 space-y-2">
           {skus.map((item) => (
             <div
               key={item.spec}
-              className="flex items-center justify-between gap-3 rounded-xl border border-white/80 bg-white/75 p-3"
+              className="flex items-center justify-between gap-2 rounded-xl border border-white/80 bg-white/85 px-3.5 py-2.5"
             >
-              <div className="flex min-w-0 items-center gap-3">
-                <img
-                  src={`${baseImg}${item.thumb}`}
-                  alt={item.spec}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-12 w-12 shrink-0 rounded-xl border border-black/[0.06] bg-white object-contain p-0.5"
-                />
-                <div className="min-w-0">
-                  <div className="text-sm font-semibold text-[#0C1B14]">{item.spec}</div>
-                  <div className="mt-0.5 text-xs text-[#465950]">{item.use}</div>
-                </div>
+              <div className="min-w-0">
+                <div className="text-[13px] font-semibold text-[#0C1B14]">{item.spec}</div>
+                <div className="text-[12px] text-[#33453D]">{item.use}</div>
               </div>
-              <span className="shrink-0 rounded-full bg-[#EAF5EF] px-2.5 py-1 text-[11px] font-semibold text-[#136F43]">
+              <span className="shrink-0 rounded-full bg-[#EAF5EF] px-2.5 py-0.5 text-[11px] font-semibold text-[#136F43]">
                 {item.age}
               </span>
             </div>
@@ -236,60 +241,73 @@ function SlideVisualMockup({ slideId }) {
 
   if (slideId === 4) {
     return (
-      <div className="rounded-2xl border border-white/80 bg-gradient-to-br from-[#FFF5F6]/70 via-white/55 to-[#EAF5EF]/70 p-5">
+      <div className="rounded-2xl border border-[#C8102E]/15 bg-gradient-to-br from-[#FFF5F6]/80 via-white/80 to-[#EAF5EF]/70 p-5">
         <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.12em] text-[#C8102E]">
-          <span>Chiến thuật Combo tăng giá trị đơn</span>
-          <Gift className="h-4 w-4" strokeWidth={1.5} />
+          <span>Chiến thuật Combo tăng AOV (giá trị đơn)</span>
+          <Gift className="h-4 w-4" strokeWidth={1.6} />
         </div>
-        <div className="mt-4 grid gap-3 sm:grid-cols-2">
-          <div className="rounded-xl border border-white/80 bg-white/75 p-4">
-            <div className="text-xs font-semibold text-[#465950]">1 Lon lẻ (TB dự toán)</div>
-            <div className="mt-1 font-display text-xl font-semibold text-[#0C1B14] tabular-nums">
+        <div className="my-3 flex items-center justify-center">
+          <img
+            src={`${baseImg}product-combo-cutout.webp`}
+            alt="Combo lon bột và hộp pha sẵn GrowPLUS+ Đỏ"
+            loading="lazy"
+            decoding="async"
+            className="product-drop-shadow h-36 w-auto object-contain"
+          />
+        </div>
+        <div className="grid gap-2.5 sm:grid-cols-2">
+          <div className="rounded-xl border border-white/90 bg-white/90 p-3">
+            <div className="text-xs font-semibold text-[#33453D]">1 Lon lẻ (TB giả định)</div>
+            <div className="mt-0.5 font-display text-lg font-semibold text-[#0C1B14] tabular-nums">
               379.000đ
             </div>
-            <div className="mt-2 text-xs text-[#465950]">
-              Voucher mở bán 15K–20K + Hỗ trợ freeship
-            </div>
           </div>
-
-          <div className="rounded-xl border border-[#136F43]/30 bg-[#EAF5EF]/70 p-4">
-            <div className="text-xs font-semibold text-[#136F43]">
-              Combo 2 Lon (850g/900g)
-            </div>
-            <div className="mt-1 font-display text-xl font-semibold text-[#136F43] tabular-nums">
+          <div className="rounded-xl border border-[#C8102E]/25 bg-[#FEF2F4] p-3">
+            <div className="text-xs font-semibold text-[#C8102E]">Combo 2 Lon (850g/900g)</div>
+            <div className="mt-0.5 font-display text-lg font-semibold text-[#C8102E] tabular-nums">
               745.000đ
             </div>
-            <div className="mt-2 text-xs font-semibold text-[#0C1B14]">
-              Tối ưu phí đóng gói &amp; quà tặng nhỏ
-            </div>
           </div>
-        </div>
-        <div className="mt-3 rounded-xl bg-white/75 px-3.5 py-2.5 text-xs text-[#465950]">
-          Combo 3 Lon tiết kiệm 1.105.000đ · Gửi mã GROW20K tri ân khách mua lại
         </div>
       </div>
     );
   }
 
   return (
-    <div className="rounded-2xl border border-white/90 bg-gradient-to-br from-[#0B4D2E] to-[#136F43] p-6 text-white">
+    <div className="rounded-2xl border border-white/90 bg-gradient-to-br from-[#0B4D2E] to-[#136F43] p-5 text-white">
       <div className="flex items-center justify-between">
-        <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-emerald-100">
+        <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#FFCD00]">
           Bảo chứng niềm tin shop mới
         </span>
-        <ShieldCheck className="h-5 w-5 text-[#FFCD00]" strokeWidth={1.5} />
+        <ShieldCheck className="h-5 w-5 text-[#FFCD00]" strokeWidth={1.6} />
       </div>
-      <div className="mt-4 font-display text-xl font-semibold leading-snug">
-        Chính hãng &middot; Date mới theo FEFO
+      <div className="mt-3 flex items-center gap-4">
+        <div className="shrink-0 rounded-xl bg-white/95 p-1.5 shadow-md">
+          <img
+            src={`${baseImg}product-nutrition-cutout.webp`}
+            alt="Mặt sau nhãn dinh dưỡng lon GrowPLUS+ Đỏ"
+            loading="lazy"
+            decoding="async"
+            className="h-24 w-auto object-contain"
+          />
+        </div>
+        <div className="min-w-0">
+          <div className="font-display text-lg font-semibold leading-snug">
+            Chính hãng &middot; Date mới theo FEFO
+          </div>
+          <p className="mt-1 text-xs leading-relaxed text-emerald-100">
+            FEFO: hàng hạn gần xuất trước · Nhãn CBSP 56-26/NTF/2025
+          </p>
+        </div>
       </div>
-      <div className="mt-4 space-y-2.5 text-xs text-emerald-100">
-        <div className="flex items-center gap-2 rounded-xl bg-white/10 px-3.5 py-2.5">
-          <PackageCheck className="h-4 w-4 shrink-0 text-[#FFCD00]" strokeWidth={1.5} />
+      <div className="mt-4 space-y-2 text-[12.5px] text-emerald-50">
+        <div className="flex items-center gap-2 rounded-xl bg-white/12 px-3 py-2">
+          <PackageCheck className="h-4 w-4 shrink-0 text-[#FFCD00]" strokeWidth={1.6} />
           <span>Đóng gói 2 lớp bóng khí + hộp carton cứng chống móp</span>
         </div>
-        <div className="flex items-center gap-2 rounded-xl bg-white/10 px-3.5 py-2.5">
-          <CheckCircle2 className="h-4 w-4 shrink-0 text-[#FFCD00]" strokeWidth={1.5} />
-          <span>Quay video đóng hàng &middot; Đổi trả minh bạch kèm video mở hộp</span>
+        <div className="flex items-center gap-2 rounded-xl bg-white/12 px-3 py-2">
+          <CheckCircle2 className="h-4 w-4 shrink-0 text-[#FFCD00]" strokeWidth={1.6} />
+          <span>Quay video đóng hàng &middot; Đổi trả kèm video mở hộp</span>
         </div>
       </div>
     </div>
@@ -302,6 +320,7 @@ export default function KeywordListingSection() {
   const [categoryFilter, setCategoryFilter] = useState('all');
   const [platformFilter, setPlatformFilter] = useState('Tất cả sàn');
   const [activeSegmentIdx, setActiveSegmentIdx] = useState(0);
+  const [showAllKeywords, setShowAllKeywords] = useState(false);
   const [shopeeProofOpen, setShopeeProofOpen] = useState(false);
   const reduce = useShouldReduceMotion();
   const isPrinting = useIsPrinting();
@@ -346,9 +365,20 @@ export default function KeywordListingSection() {
   const content = useSiteContent();
   const activeSegment = SEO_TITLE_SEGMENTS[activeSegmentIdx] || SEO_TITLE_SEGMENTS[0];
   const activeSegmentStyle = SEGMENT_STYLES[activeSegmentIdx] || SEGMENT_STYLES[0];
-  const seoAnalyticsSrc =
-    content.images.seoAnalyticsUrl ||
-    `${import.meta.env.BASE_URL}images/bento-seo-analytics.webp`;
+  const baseImg = `${import.meta.env.BASE_URL}images/`;
+  const customSeoUrl = content.images.seoAnalyticsUrl;
+  const topSixKeywords = useMemo(
+    () => [...KEYWORDS_DATA].sort((a, b) => b.volume - a.volume).slice(0, 6),
+    []
+  );
+  const hasActiveFilter =
+    Boolean(deferredSearchTerm.trim()) ||
+    categoryFilter !== 'all' ||
+    platformFilter !== 'Tất cả sàn';
+  const displayedKeywords =
+    showAllKeywords || hasActiveFilter || isPrinting
+      ? filteredKeywords
+      : filteredKeywords.slice(0, 6);
 
   return (
     <section
@@ -367,11 +397,11 @@ export default function KeywordListingSection() {
 
       <div className="relative z-10 mx-auto max-w-[1200px] px-5 sm:px-8">
         <Reveal y={16}>
-          <div className="flex items-center text-[11px] font-semibold uppercase tracking-[0.14em] text-[#465950]">
-            <span className="shrink-0 whitespace-nowrap text-[#136F43]">/ 03</span>
+          <div className="flex items-center text-[11px] font-semibold uppercase tracking-[0.14em] text-[#33453D]">
+            <span className="shrink-0 whitespace-nowrap font-bold text-[#C8102E]">/ 03</span>
             <span
               aria-hidden="true"
-              className="mx-2.5 inline-block h-px w-5 shrink-0 bg-[#136F43]/35 align-middle"
+              className="mx-2.5 inline-block h-px w-5 shrink-0 bg-[#C8102E]/40 align-middle"
             />
             <span>Phần 5 · Từ khóa &amp; Tối ưu SEO sản phẩm (Nguyễn Đình Khoa)</span>
           </div>
@@ -382,9 +412,13 @@ export default function KeywordListingSection() {
               <br />
               Chuẩn hóa từng điểm chạm Mall.
             </h2>
-            <p className="max-w-md text-[15px] leading-[1.6] text-[#465950]">
-              Phân lớp 15 từ khóa tìm kiếm thực tế kết hợp cấu trúc tiêu đề SEO và bộ 5 ảnh chuẩn hóa giúp tăng CTR và tỷ lệ chuyển đổi gian hàng.
+            <p className="max-w-md text-[15px] leading-[1.6] text-[#33453D]">
+              15 từ khóa trọng điểm kết hợp tiêu đề 5 mảnh ghép và bộ 5 ảnh sản phẩm thật.
             </p>
+          </div>
+          <div className="mt-5 max-w-3xl rounded-2xl border border-[#C8102E]/15 border-l-4 border-l-[#C8102E] bg-white/80 px-5 py-3.5 text-[15px] leading-relaxed text-[#0C1B14] shadow-sm backdrop-blur-sm">
+            <span className="font-semibold text-[#C8102E]">Kết luận chính: </span>
+            {SECTION_TAKEAWAYS['section-03']}
           </div>
         </Reveal>
 
@@ -392,57 +426,89 @@ export default function KeywordListingSection() {
         <LiquidGlassCard interactive={false} className="print-avoid-break p-5 sm:p-6">
           <div className="grid items-center gap-6 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-black/[0.07]">
-                <img
-                  src={seoAnalyticsSrc}
-                  alt="Minh họa phân tích tăng trưởng tìm kiếm từ khóa SEO trên sàn TMĐT"
-                  width={1200}
-                  height={675}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-full w-full object-cover object-center"
-                />
-                <div className="liquid-glass-smoked absolute bottom-3 left-3 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold text-white tabular-nums">
-                  <span className="h-2 w-2 rounded-full bg-[#FFCD00]" />
-                  <span>Phân tích {formatNumber(allKeywordsVolume)} lượt tìm kiếm/tháng</span>
+              {customSeoUrl ? (
+                <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-black/[0.07]">
+                  <img
+                    src={customSeoUrl}
+                    alt="Minh họa SEO gian hàng Nutifood GrowPLUS+ Đỏ"
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover object-center"
+                  />
                 </div>
-              </div>
+              ) : (
+                <div className="relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden rounded-2xl border border-[#C8102E]/15 bg-gradient-to-br from-white via-[#FFF7F8] to-[#EAF5EF] p-4">
+                  <div
+                    aria-hidden="true"
+                    className="hero-can-spotlight pointer-events-none absolute inset-3 rounded-full"
+                  />
+                  <img
+                    src={`${baseImg}product-combo-cutout.webp`}
+                    alt="Bộ sản phẩm thật Nutifood GrowPLUS+ Đỏ lon bột và hộp pha sẵn"
+                    loading="lazy"
+                    decoding="async"
+                    className="product-drop-shadow relative z-10 h-full max-h-[210px] w-auto object-contain"
+                  />
+                  <div className="liquid-glass-smoked absolute bottom-3 left-3 z-20 inline-flex items-center gap-2 rounded-full px-3 py-1 text-[11.5px] font-semibold text-white tabular-nums">
+                    <span className="h-2 w-2 rounded-full bg-[#FFCD00]" />
+                    <span>{formatNumber(allKeywordsVolume)} lượt tìm/tháng (ước tính)</span>
+                  </div>
+                </div>
+              )}
             </div>
 
             <div className="lg:col-span-7">
-              <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#136F43]">
-                Chiến lược phủ sóng tìm kiếm đa sàn
+              <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#136F43]">
+                <span>Chiến lược phủ sóng tìm kiếm đa sàn</span>
+                <span className="rounded-full border border-[#D99B26]/35 bg-[#FFF8DB] px-2 py-0.5 text-[10px] tracking-normal text-[#8A5A00]">
+                  Giả định / Mục tiêu
+                </span>
               </div>
               <h3 className="mt-1 font-display text-xl font-semibold tracking-tight text-[#0C1B14]">
-                Từ khóa chính kéo lượng truy cập &middot; Từ khóa ngách chốt đơn
+                Từ khóa chính kéo lượt xem &middot; Từ khóa ngách chốt đơn
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#465950]">
-                Phối hợp đấu thầu Shopee Search Ads cho từ khóa thương hiệu kết hợp tối ưu tiêu đề Mall 4 mảnh ghép và ảnh bìa chuẩn nhận diện để khuếch đại tỷ lệ nhấp và chuyển đổi.
+              <p className="mt-2 text-[14.5px] leading-relaxed text-[#33453D]">
+                Đấu thầu Shopee Search Ads cho từ khóa thương hiệu kết hợp tiêu đề 5 mảnh ghép và ảnh sản phẩm thật để tăng CTR (tỷ lệ nhấp vào sản phẩm) và CR (tỷ lệ chuyển đổi thành đơn hàng).
               </p>
 
               <div className="mt-5 grid grid-cols-1 gap-4 border-t border-black/[0.08] pt-4 sm:grid-cols-3 tabular-nums">
                 <div>
-                  <div className="font-display text-2xl font-semibold tracking-tight text-[#136F43]">
-                    49.500
+                  <div className="flex items-center gap-2">
+                    <span className="font-display text-2xl font-semibold tracking-tight text-[#136F43]">
+                      49.500
+                    </span>
+                    <span className="rounded-full border border-[#D99B26]/35 bg-[#FFF8DB] px-2 py-0.5 text-[10px] font-semibold text-[#8A5A00]">
+                      Giả định
+                    </span>
                   </div>
-                  <div className="mt-0.5 text-xs text-[#465950]">
-                    Từ khóa dẫn đầu/tháng
-                  </div>
-                </div>
-                <div className="sm:border-l sm:border-black/[0.08] sm:pl-4">
-                  <div className="font-display text-2xl font-semibold tracking-tight text-[#0C1B14]">
-                    4,6%
-                  </div>
-                  <div className="mt-0.5 text-xs text-[#465950]">
-                    CTR mục tiêu chuẩn Mall
+                  <div className="mt-0.5 text-[13px] text-[#33453D]">
+                    Lượt tìm từ khóa đầu/tháng
                   </div>
                 </div>
                 <div className="sm:border-l sm:border-black/[0.08] sm:pl-4">
-                  <div className="font-display text-2xl font-semibold tracking-tight text-[#C8102E]">
-                    5,2%
+                  <div className="flex items-center gap-2">
+                    <span className="font-display text-2xl font-semibold tracking-tight text-[#0C1B14]">
+                      4,6%
+                    </span>
+                    <span className="rounded-full border border-[#C8102E]/25 bg-[#FEF2F4] px-2 py-0.5 text-[10px] font-semibold text-[#C8102E]">
+                      Mục tiêu
+                    </span>
                   </div>
-                  <div className="mt-0.5 text-xs text-[#465950]">
-                    CR chuyển đổi kỳ vọng
+                  <div className="mt-0.5 text-[13px] text-[#33453D]">
+                    CTR (tỷ lệ nhấp sản phẩm)
+                  </div>
+                </div>
+                <div className="sm:border-l sm:border-black/[0.08] sm:pl-4">
+                  <div className="flex items-center gap-2">
+                    <span className="font-display text-2xl font-semibold tracking-tight text-[#C8102E]">
+                      5,2%
+                    </span>
+                    <span className="rounded-full border border-[#C8102E]/25 bg-[#FEF2F4] px-2 py-0.5 text-[10px] font-semibold text-[#C8102E]">
+                      Mục tiêu
+                    </span>
+                  </div>
+                  <div className="mt-0.5 text-[13px] text-[#33453D]">
+                    CR (tỷ lệ chuyển đổi đơn)
                   </div>
                 </div>
               </div>
@@ -476,7 +542,7 @@ export default function KeywordListingSection() {
           <div className="no-print mt-6 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
             <div className="relative w-full lg:max-w-xs">
               <Search
-                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#465950]"
+                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#33453D]"
                 strokeWidth={1.5}
               />
               <input
@@ -485,14 +551,14 @@ export default function KeywordListingSection() {
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Tìm từ khóa hoặc nhu cầu mẹ bỉm..."
                 aria-label="Tìm kiếm từ khóa SEO"
-                className="h-11 w-full rounded-full border border-white/80 bg-white/70 pl-10 pr-11 text-base text-[#0C1B14] placeholder:text-[#465950] backdrop-blur-md transition-shadow focus:border-[#136F43] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#136F43]/15 sm:h-10 sm:pr-9 sm:text-xs"
+                className="h-11 w-full rounded-full border border-white/80 bg-white/70 pl-10 pr-11 text-base text-[#0C1B14] placeholder:text-[#33453D] backdrop-blur-md transition-shadow focus:border-[#136F43] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#136F43]/15 sm:h-10 sm:pr-9 sm:text-xs"
               />
               {searchTerm && (
                 <button
                   type="button"
                   onClick={() => setSearchTerm('')}
                   aria-label="Xóa từ khóa tìm kiếm"
-                  className="absolute right-0.5 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-[#465950] transition-colors hover:bg-black/5 hover:text-[#0C1B14] sm:right-2 sm:h-7 sm:w-7"
+                  className="absolute right-0.5 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-[#33453D] transition-colors hover:bg-black/5 hover:text-[#0C1B14] sm:right-2 sm:h-7 sm:w-7"
                 >
                   <X className="h-3.5 w-3.5" strokeWidth={1.75} />
                 </button>
@@ -521,7 +587,7 @@ export default function KeywordListingSection() {
                             block: 'nearest'
                           });
                         }}
-                        className="relative z-[1] inline-flex min-h-[44px] items-center whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold text-[#465950] transition-colors data-[active=true]:text-white sm:min-h-[34px]"
+                        className="relative z-[1] inline-flex min-h-[44px] items-center whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold text-[#33453D] transition-colors data-[active=true]:text-white sm:min-h-[34px]"
                       >
                         {cat.label}
                       </button>
@@ -541,7 +607,7 @@ export default function KeywordListingSection() {
                       className={`inline-flex min-h-[44px] items-center rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors sm:min-h-[34px] ${
                         isActive
                           ? 'border-[#136F43] bg-[#EAF5EF] text-[#136F43]'
-                          : 'border-white/75 bg-white/55 text-[#465950] backdrop-blur-sm hover:text-[#0C1B14]'
+                          : 'border-white/75 bg-white/55 text-[#33453D] backdrop-blur-sm hover:text-[#0C1B14]'
                       }`}
                     >
                       {pf}
@@ -552,18 +618,55 @@ export default function KeywordListingSection() {
             </div>
           </div>
 
+          <div className="mt-6 rounded-2xl border border-black/[0.06] bg-[#F8FBF9]/90 p-4 sm:p-5">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span className="font-semibold text-[#0C1B14]">
+                Biểu đồ Top 6 từ khóa có lượt tìm kiếm ước tính cao nhất / tháng
+              </span>
+              <span className="rounded-full border border-[#D99B26]/35 bg-[#FFF8DB] px-2 py-0.5 text-[10.5px] font-semibold text-[#8A5A00]">
+                Số liệu giả định tham khảo
+              </span>
+            </div>
+            <div className="grid gap-2.5 sm:grid-cols-2">
+              {topSixKeywords.map((kw, idx) => {
+                const pct = Math.max(12, Math.round((kw.volume / maxKeywordVolume) * 100));
+                return (
+                  <div key={kw.id} className="rounded-xl bg-white/85 px-3.5 py-2.5">
+                    <div className="flex items-center justify-between gap-2 text-[13px]">
+                      <span className="truncate font-semibold text-[#0C1B14]">
+                        {idx + 1}. {kw.keyword}
+                      </span>
+                      <span className="shrink-0 font-semibold text-[#C8102E] tabular-nums">
+                        {formatNumber(kw.volume)}
+                      </span>
+                    </div>
+                    <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-black/[0.06]">
+                      <div
+                        className="h-full rounded-full"
+                        style={{
+                          width: `${pct}%`,
+                          backgroundColor: idx === 0 ? '#C8102E' : '#136F43'
+                        }}
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
           <div className="mt-4 text-[11px] font-semibold text-[#136F43] md:hidden">
             Vuốt ngang để xem đủ 6 cột &rarr;
           </div>
 
           <div
-            className="mt-2 overflow-x-auto md:mt-6"
+            className="mt-2 overflow-x-auto md:mt-5"
             style={{ borderTop: '1px solid var(--hairline)' }}
           >
             <table className="w-full min-w-[820px] text-left text-sm">
               <thead>
                 <tr
-                  className="bg-white/45 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#465950]"
+                  className="bg-white/45 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#33453D]"
                   style={{ borderBottom: '1px solid var(--hairline)' }}
                 >
                   <th className="py-3.5 pl-4 pr-3">#</th>
@@ -575,7 +678,7 @@ export default function KeywordListingSection() {
                 </tr>
               </thead>
               <tbody>
-                {filteredKeywords.map((kw, index) => {
+                {displayedKeywords.map((kw, index) => {
                   const widthPercent = Math.max(
                     8,
                     Math.round((kw.volume / maxKeywordVolume) * 100)
@@ -586,12 +689,12 @@ export default function KeywordListingSection() {
                       className="bg-white/20 transition-colors hover:bg-white/50"
                       style={{ borderBottom: '1px solid var(--hairline)' }}
                     >
-                      <td className="py-3.5 pl-4 pr-3 text-xs text-[#465950] tabular-nums">
+                      <td className="py-3.5 pl-4 pr-3 text-xs text-[#33453D] tabular-nums">
                         {String(index + 1).padStart(2, '0')}
                       </td>
                       <td className="px-3 py-3.5">
                         <div className="font-semibold text-[#0C1B14]">{kw.keyword}</div>
-                        <div className="mt-0.5 text-xs text-[#465950]">{kw.intent}</div>
+                        <div className="mt-0.5 text-xs text-[#33453D]">{kw.intent}</div>
                       </td>
                       <td className="px-3 py-3.5">
                         <div className="text-xs font-semibold text-[#136F43]">
@@ -639,7 +742,7 @@ export default function KeywordListingSection() {
                           {kw.competition}
                         </span>
                       </td>
-                      <td className="px-4 py-3.5 text-xs text-[#465950]">
+                      <td className="px-4 py-3.5 text-xs text-[#33453D]">
                         {kw.placement}
                       </td>
                     </tr>
@@ -648,7 +751,7 @@ export default function KeywordListingSection() {
                 {filteredKeywords.length === 0 && (
                   <tr>
                     <td colSpan={6} className="py-10 text-center">
-                      <p className="text-sm text-[#465950]">
+                      <p className="text-sm text-[#33453D]">
                         Không có từ khóa phù hợp bộ lọc hiện tại.
                       </p>
                       <button
@@ -668,6 +771,20 @@ export default function KeywordListingSection() {
               </tbody>
             </table>
           </div>
+
+          {!hasActiveFilter && !isPrinting && filteredKeywords.length > 6 && (
+            <div className="no-print mt-4 flex justify-center">
+              <button
+                type="button"
+                onClick={() => setShowAllKeywords((prev) => !prev)}
+                className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-[#136F43]/25 bg-[#EAF5EF] px-5 text-xs font-semibold text-[#136F43] transition-colors hover:bg-[#136F43] hover:text-white"
+              >
+                {showAllKeywords
+                  ? 'Thu gọn về Top 6 từ khóa'
+                  : `Xem đủ ${filteredKeywords.length} từ khóa`}
+              </button>
+            </div>
+          )}
         </LiquidGlassCard>
         </Reveal>
 
@@ -725,7 +842,7 @@ export default function KeywordListingSection() {
                         Thành phần 0{activeSegmentIdx + 1}: {activeSegment.role}
                       </span>
                     </div>
-                    <p className="mt-2 text-sm leading-relaxed text-[#465950]">
+                    <p className="mt-2 text-sm leading-relaxed text-[#33453D]">
                       {activeSegment.description}
                     </p>
                   </motion.div>
@@ -747,7 +864,7 @@ export default function KeywordListingSection() {
                       <TabsHighlightItem value="before">
                         <TabsTrigger
                           value="before"
-                          className="relative z-[1] inline-flex min-h-[44px] items-center rounded-full px-3 py-1 text-xs font-semibold text-[#465950] transition-colors data-[state=active]:text-white sm:min-h-[34px]"
+                          className="relative z-[1] inline-flex min-h-[44px] items-center rounded-full px-3 py-1 text-xs font-semibold text-[#33453D] transition-colors data-[state=active]:text-white sm:min-h-[34px]"
                         >
                           Trước tối ưu
                         </TabsTrigger>
@@ -755,7 +872,7 @@ export default function KeywordListingSection() {
                       <TabsHighlightItem value="after">
                         <TabsTrigger
                           value="after"
-                          className="relative z-[1] inline-flex min-h-[44px] items-center rounded-full px-3 py-1 text-xs font-semibold text-[#465950] transition-colors data-[state=active]:text-white sm:min-h-[34px]"
+                          className="relative z-[1] inline-flex min-h-[44px] items-center rounded-full px-3 py-1 text-xs font-semibold text-[#33453D] transition-colors data-[state=active]:text-white sm:min-h-[34px]"
                         >
                           Sau tối ưu Mall
                         </TabsTrigger>
@@ -776,13 +893,13 @@ export default function KeywordListingSection() {
                       </p>
                       <div className="mt-4 grid grid-cols-2 gap-3 border-t border-rose-200/60 pt-3 text-xs tabular-nums">
                         <div>
-                          <div className="text-[#465950]">Hạn chế chính</div>
+                          <div className="text-[#33453D]">Hạn chế chính</div>
                           <div className="mt-0.5 text-xs font-semibold text-[#0C1B14]">
                             Viết hoa toàn bộ, thiếu tên hãng
                           </div>
                         </div>
                         <div>
-                          <div className="text-[#465950]">Độ tin cậy</div>
+                          <div className="text-[#33453D]">Độ tin cậy</div>
                           <div className="mt-0.5 text-xs font-semibold text-[#C8102E]">
                             Dễ bị nghi ngờ hàng trôi nổi
                           </div>
@@ -802,13 +919,13 @@ export default function KeywordListingSection() {
                       </p>
                       <div className="mt-4 grid grid-cols-2 gap-3 border-t border-[#136F43]/15 pt-3 text-xs tabular-nums">
                         <div>
-                          <div className="text-[#465950]">Tối ưu tìm kiếm</div>
+                          <div className="text-[#33453D]">Tối ưu tìm kiếm</div>
                           <div className="mt-0.5 text-xs font-semibold text-[#136F43]">
                             Đủ từ khóa chính + thương hiệu
                           </div>
                         </div>
                         <div>
-                          <div className="text-[#465950]">Nhận diện SKU</div>
+                          <div className="text-[#33453D]">Nhận diện SKU</div>
                           <div className="mt-0.5 text-xs font-semibold text-[#0C1B14]">
                             Rõ dòng đỏ &amp; khối lượng 900g
                           </div>
@@ -858,7 +975,7 @@ export default function KeywordListingSection() {
                   {SEO_QUERY_EXAMPLES.map((ex) => (
                     <div key={ex.query} className="liquid-glass-inset rounded-xl p-3.5 text-xs">
                       <div className="font-semibold text-[#136F43]">{ex.query}</div>
-                      <p className="mt-1 leading-relaxed text-[#465950]">{ex.action}</p>
+                      <p className="mt-1 leading-relaxed text-[#33453D]">{ex.action}</p>
                     </div>
                   ))}
                 </div>
@@ -869,7 +986,7 @@ export default function KeywordListingSection() {
                       <span className="h-2 w-2 rounded-full bg-rose-400" />
                       <span className="h-2 w-2 rounded-full bg-amber-400" />
                       <span className="h-2 w-2 rounded-full bg-emerald-400" />
-                      <span className="ml-1.5 truncate font-semibold text-[#465950]">
+                      <span className="ml-1.5 truncate font-semibold text-[#33453D]">
                         Shopee Search · Từ khóa thực tế
                       </span>
                     </div>
@@ -898,7 +1015,7 @@ export default function KeywordListingSection() {
                       className="aspect-[2/1] w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
                     />
                   </button>
-                  <div className="px-3 py-2 text-[11px] text-[#465950]">
+                  <div className="px-3 py-2 text-[11px] text-[#33453D]">
                     Ảnh chụp thực tế kết quả tìm kiếm Shopee cho từ khóa chuẩn SEO
                   </div>
                 </div>
@@ -934,7 +1051,7 @@ export default function KeywordListingSection() {
                               block: 'nearest'
                             })
                           }
-                          className="relative z-[1] inline-flex min-h-[44px] items-center whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold text-[#465950] transition-colors data-[state=active]:text-white sm:min-h-[34px]"
+                          className="relative z-[1] inline-flex min-h-[44px] items-center whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold text-[#33453D] transition-colors data-[state=active]:text-white sm:min-h-[34px]"
                         >
                           {slide.tabTitle}
                         </TabsTrigger>
@@ -962,7 +1079,7 @@ export default function KeywordListingSection() {
                       <h4 className="mt-4 font-display text-2xl font-semibold tracking-tight text-[#0C1B14]">
                         {slide.tabTitle}
                       </h4>
-                      <p className="mt-2.5 text-[15px] leading-relaxed text-[#465950]">
+                      <p className="mt-2.5 text-[15px] leading-relaxed text-[#33453D]">
                         {slide.goal}
                       </p>
 

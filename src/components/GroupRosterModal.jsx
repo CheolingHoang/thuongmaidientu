@@ -306,26 +306,26 @@ export default function GroupRosterModal({ isOpen, onClose }) {
                 </div>
                 <div className="grid gap-2.5 sm:grid-cols-3">
                   <div className="rounded-xl border border-black/10 bg-white/80 px-3.5 py-2.5">
-                    <div className="text-[11px] text-[#465950]">Đơn vị đào tạo</div>
+                    <div className="text-[11px] text-[#33453D]">Đơn vị đào tạo</div>
                     <div className="mt-0.5 text-xs font-semibold leading-snug text-[#0C1B14]">
                       {academic.school} &middot; {academic.faculty}
                     </div>
                   </div>
                   <div className="rounded-xl border border-black/10 bg-white/80 px-3.5 py-2.5">
-                    <div className="text-[11px] text-[#465950]">Học phần &amp; Niên khóa</div>
+                    <div className="text-[11px] text-[#33453D]">Học phần &amp; Niên khóa</div>
                     <div className="mt-0.5 text-xs font-semibold leading-snug text-[#0C1B14]">
                       {academic.subject} &middot; {academic.academicYear}
                     </div>
                   </div>
                   <div className="rounded-xl border border-black/10 bg-white/80 px-3.5 py-2.5">
-                    <div className="text-[11px] text-[#465950]">Cơ cấu nhân sự</div>
+                    <div className="text-[11px] text-[#33453D]">Cơ cấu nhân sự</div>
                     <div className="mt-0.5 text-xs font-semibold leading-snug text-[#0C1B14] tabular-nums">
                       {members.length} thành viên &middot; 1 Nhóm trưởng &amp; 9 chuyên đề
                     </div>
                   </div>
                 </div>
                 {(academic.classCode || academic.groupName || academic.lecturer) && (
-                  <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-[#465950]">
+                  <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-[#33453D]">
                     {academic.classCode && <span>Lớp: <strong className="text-[#0C1B14]">{academic.classCode}</strong></span>}
                     {academic.groupName && <span>Nhóm: <strong className="text-[#0C1B14]">{academic.groupName}</strong></span>}
                     {academic.lecturer && <span>GVHD: <strong className="text-[#0C1B14]">{academic.lecturer}</strong></span>}
@@ -401,13 +401,13 @@ export default function GroupRosterModal({ isOpen, onClose }) {
                       <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-12 text-center">
                         {activeMember && (
                           <>
-                            <span className="max-w-[120px] truncate text-[11px] font-semibold text-[#465950]">
+                            <span className="max-w-[120px] truncate text-[11px] font-semibold text-[#33453D]">
                               {activeMember.name}
                             </span>
                             <span className="mt-0.5 font-display text-2xl font-semibold text-[#136F43] tabular-nums">
                               {formatDecimalVi(activeMember.totalPoints, 1)} / 10 đ
                             </span>
-                            <span className="text-[11px] text-[#465950] tabular-nums">
+                            <span className="text-[11px] text-[#33453D] tabular-nums">
                               {formatPercentVi(activeMember.percentage)} &middot; {formatDecimalVi(totalTeamPoints, 1)}/{members.length * 10} đ
                             </span>
                           </>
@@ -452,7 +452,7 @@ export default function GroupRosterModal({ isOpen, onClose }) {
                     </div>
                   </div>
 
-                  <div className="rounded-2xl border border-[#136F43]/15 bg-[#F4FAF6] p-4 text-xs text-[#465950]">
+                  <div className="rounded-2xl border border-[#136F43]/15 bg-[#F4FAF6] p-4 text-xs text-[#33453D]">
                     <div className="flex items-center gap-2 font-semibold text-[#0C1B14]">
                       <TrendingUp className="h-4 w-4 text-[#136F43]" strokeWidth={1.6} />
                       <span>Thang điểm 10 / người &middot; Tổng {members.length * 10} điểm</span>
@@ -552,12 +552,12 @@ export default function GroupRosterModal({ isOpen, onClose }) {
                                       <span>Nhóm trưởng</span>
                                     </span>
                                   )}
-                                  <span className="text-[11px] text-[#465950] tabular-nums">
+                                  <span className="text-[11px] text-[#33453D] tabular-nums">
                                     MSSV: {member.mssv}
                                   </span>
                                 </div>
 
-                                <div className="mt-0.5 text-xs text-[#465950]">
+                                <div className="mt-0.5 text-xs text-[#33453D]">
                                   {member.roleLabel}
                                 </div>
 
@@ -592,21 +592,21 @@ export default function GroupRosterModal({ isOpen, onClose }) {
                                 <div className="text-sm font-semibold text-[#136F43] tabular-nums">
                                   {formatDecimalVi(member.totalPoints, 1)} / 10 đ
                                 </div>
-                                <div className="text-xs text-[#465950] tabular-nums">
+                                <div className="text-xs text-[#33453D] tabular-nums">
                                   {formatPercentVi(member.percentage)}
                                 </div>
                               </div>
                               {isExpanded ? (
                                 <ChevronUp className="h-4 w-4 text-[#136F43]" strokeWidth={1.6} />
                               ) : (
-                                <ChevronDown className="h-4 w-4 text-[#465950]" strokeWidth={1.6} />
+                                <ChevronDown className="h-4 w-4 text-[#33453D]" strokeWidth={1.6} />
                               )}
                             </div>
                           </button>
 
                           {isExpanded && (
                             <div className="border-t border-black/10 bg-white/85 px-4 py-3.5 text-xs">
-                              <p className="leading-relaxed text-[#465950]">
+                              <p className="leading-relaxed text-[#33453D]">
                                 {member.taskDescription}
                               </p>
 
@@ -640,13 +640,13 @@ export default function GroupRosterModal({ isOpen, onClose }) {
 
                               <div className="mt-3 grid gap-2 sm:grid-cols-2">
                                 <div className="flex items-center justify-between rounded-xl border border-black/[0.08] bg-white px-3 py-2">
-                                  <span className="text-[#465950]">1. Nền tảng / Điều phối</span>
+                                  <span className="text-[#33453D]">1. Nền tảng / Điều phối</span>
                                   <span className="font-semibold text-[#0C1B14] tabular-nums">
                                     +{formatDecimalVi(member.baseCredit, 1)} đ
                                   </span>
                                 </div>
                                 <div className="flex items-center justify-between rounded-xl border border-black/[0.08] bg-white px-3 py-2">
-                                  <span className="text-[#465950]">2. Tiến độ &amp; Duyệt bài</span>
+                                  <span className="text-[#33453D]">2. Tiến độ &amp; Duyệt bài</span>
                                   <span className="font-semibold text-[#0C1B14] tabular-nums">
                                     +
                                     {formatDecimalVi(
@@ -659,7 +659,7 @@ export default function GroupRosterModal({ isOpen, onClose }) {
                                   </span>
                                 </div>
                                 <div className="flex items-center justify-between rounded-xl border border-black/[0.08] bg-white px-3 py-2">
-                                  <span className="text-[#465950]">
+                                  <span className="text-[#33453D]">
                                     3. Phản hồi ({member.feedbackReplyCount}) &amp; Sửa (
                                     {member.resolvedRevisionCount})
                                   </span>
@@ -668,7 +668,7 @@ export default function GroupRosterModal({ isOpen, onClose }) {
                                   </span>
                                 </div>
                                 <div className="flex items-center justify-between rounded-xl border border-black/[0.08] bg-white px-3 py-2">
-                                  <span className="inline-flex items-center gap-1 text-[#465950]">
+                                  <span className="inline-flex items-center gap-1 text-[#33453D]">
                                     <Sparkles className="h-3.5 w-3.5 text-[#D97706]" strokeWidth={1.6} />
                                     <span>4. Điểm thưởng đánh giá</span>
                                   </span>
@@ -702,7 +702,7 @@ export default function GroupRosterModal({ isOpen, onClose }) {
               className="flex flex-wrap items-center justify-between gap-3 border-t border-black/10 bg-white/80 px-5 pt-3.5 backdrop-blur-xl sm:px-6"
               style={{ paddingBottom: 'max(0.875rem, env(safe-area-inset-bottom))' }}
             >
-              <span className="text-xs text-[#465950]">
+              <span className="text-xs text-[#33453D]">
                 Trang thông tin chỉ xem &middot; Dữ liệu đóng góp được quản lý từ Cổng Nhiệm Vụ Nhóm
               </span>
               <Button

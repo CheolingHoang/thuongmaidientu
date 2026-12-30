@@ -123,10 +123,12 @@ export default function SlideDeckView({
     };
 
     updateScale();
+    const rafId = requestAnimationFrame(updateScale);
     const ro = new ResizeObserver(updateScale);
     ro.observe(el);
     window.addEventListener('resize', updateScale, { passive: true });
     return () => {
+      cancelAnimationFrame(rafId);
       ro.disconnect();
       window.removeEventListener('resize', updateScale);
     };
@@ -134,12 +136,16 @@ export default function SlideDeckView({
 
   useEffect(() => {
     const handleFsChange = () => {
-      const active = Boolean(document.fullscreenElement);
+      const active = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
       setIsFullscreen(active);
       if (!active) setChromeDimmed(false);
     };
     document.addEventListener('fullscreenchange', handleFsChange);
-    return () => document.removeEventListener('fullscreenchange', handleFsChange);
+    document.addEventListener('webkitfullscreenchange', handleFsChange);
+    return () => {
+      document.removeEventListener('fullscreenchange', handleFsChange);
+      document.removeEventListener('webkitfullscreenchange', handleFsChange);
+    };
   }, []);
 
   useEffect(() => {
@@ -152,7 +158,7 @@ export default function SlideDeckView({
     const wakeChrome = () => {
       setChromeDimmed(false);
       if (idleTimerRef.current) clearTimeout(idleTimerRef.current);
-      idleTimerRef.current = setTimeout(() => setChromeDimmed(true), 3000);
+      idleTimerRef.current = setTimeout(() => setChromeDimmed(true), 2500);
     };
 
     wakeChrome();
@@ -199,16 +205,37 @@ export default function SlideDeckView({
   }, []);
 
   const toggleFullscreen = useCallback(async () => {
-    try {
-      if (!document.fullscreenElement) {
-        await (rootRef.current?.requestFullscreen?.() ?? document.documentElement.requestFullscreen?.());
-      } else {
-        await document.exitFullscreen?.();
+    const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+    if (!isFullscreen) {
+      setIsFullscreen(true);
+      setChromeDimmed(false);
+      try {
+        const target = rootRef.current ?? document.documentElement;
+        if (target?.requestFullscreen) {
+          await target.requestFullscreen();
+        } else if (target?.webkitRequestFullscreen) {
+          await target.webkitRequestFullscreen();
+        }
+      } catch {
+        // Fallback to full-viewport slideshow if browser fullscreen API is blocked
       }
-    } catch {
-      // Ignore if fullscreen API is unavailable or blocked
+      return;
     }
-  }, []);
+
+    setIsFullscreen(false);
+    setChromeDimmed(false);
+    if (fsEl) {
+      try {
+        if (document.exitFullscreen) {
+          await document.exitFullscreen();
+        } else if (document.webkitExitFullscreen) {
+          await document.webkitExitFullscreen();
+        }
+      } catch {
+        // Ignore if exiting fullscreen fails
+      }
+    }
+  }, [isFullscreen]);
 
   useEffect(() => {
     if (!isAutoPlaying || gridOpen || isRosterOpen) return undefined;
@@ -247,6 +274,9 @@ export default function SlideDeckView({
         if (gridOpen) {
           e.preventDefault();
           setGridOpen(false);
+        } else if (isFullscreen) {
+          e.preventDefault();
+          void toggleFullscreen();
         }
         return;
       }
@@ -265,10 +295,16 @@ export default function SlideDeckView({
 
       if (gridOpen) return;
 
-      if (e.key === 'ArrowRight' || e.key === 'PageDown') {
-        e.preventDefault();
-        goNext();
-      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === 'Enter') {
+        const onInteractive =
+          e.key === 'Enter' &&
+          target instanceof HTMLElement &&
+          Boolean(target.closest('button, a'));
+        if (!onInteractive) {
+          e.preventDefault();
+          goNext();
+        }
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp' || e.key === 'Backspace') {
         e.preventDefault();
         goPrev();
       } else if (e.key === 'Home') {
@@ -289,7 +325,25 @@ export default function SlideDeckView({
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [gridOpen, isRosterOpen, goNext, goPrev, goToSlide, totalSlides, toggleFullscreen]);
+  }, [gridOpen, isFullscreen, isRosterOpen, goNext, goPrev, goToSlide, totalSlides, toggleFullscreen]);
+
+  const handleStageClick = (e) => {
+    if (!isFullscreen || gridOpen) return;
+    const target = e.target;
+    if (
+      target instanceof HTMLElement &&
+      Boolean(target.closest('button, a, [data-slide-hud]'))
+    ) {
+      return;
+    }
+    const rect = stageRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    if (e.clientX - rect.left < rect.width * 0.25) {
+      goPrev();
+    } else {
+      goNext();
+    }
+  };
 
   const handleTouchStart = (e) => {
     if (e.touches.length !== 1) return;
@@ -316,8 +370,10 @@ export default function SlideDeckView({
   );
   const progressPct = totalSlides > 0 ? ((currentIndex + 1) / totalSlides) * 100 : 0;
 
-  const chromeClass = chromeDimmed
-    ? 'opacity-15 hover:opacity-100 focus-within:opacity-100 transition-opacity duration-300'
+  const chromeClass = isFullscreen
+    ? chromeDimmed
+      ? 'opacity-0 pointer-events-none transition-opacity duration-300'
+      : 'opacity-100 transition-opacity duration-200'
     : 'opacity-100 transition-opacity duration-200';
 
   if (!currentSlide) return null;
@@ -325,11 +381,14 @@ export default function SlideDeckView({
   return (
     <div
       ref={rootRef}
-      className="no-print fixed inset-0 z-30 flex h-[100dvh] w-screen select-none flex-col overflow-hidden bg-[#0D1511] text-white"
+      className={`no-print fixed inset-0 z-30 flex h-[100dvh] w-screen select-none flex-col overflow-hidden text-white ${
+        isFullscreen ? 'bg-black' : 'bg-[#0D1511]'
+      }`}
     >
-      {/* Top Canva-style toolbar */}
+      {/* Top Canva-style toolbar (hidden in PowerPoint fullscreen mode) */}
+      {!isFullscreen && (
       <header
-        className={`relative z-30 flex h-[56px] shrink-0 items-center justify-between gap-2 border-b border-white/10 bg-[#121D17]/95 px-3 backdrop-blur-md sm:h-[60px] sm:px-5 ${chromeClass}`}
+        className="relative z-30 flex h-[56px] shrink-0 items-center justify-between gap-2 border-b border-white/10 bg-[#121D17]/95 px-3 backdrop-blur-md sm:h-[60px] sm:px-5"
       >
         {/* Left: Brand & current slide title */}
         <div className="flex min-w-0 items-center gap-2.5">
@@ -429,8 +488,10 @@ export default function SlideDeckView({
           </button>
         </div>
       </header>
+      )}
 
       {/* Mobile-only slide context strip */}
+      {!isFullscreen && (
       <div className="shrink-0 border-b border-white/10 bg-[#101914]/95 px-4 py-2 sm:hidden">
         <div className="truncate text-[10px] font-semibold uppercase tracking-[0.12em] text-[#FFCD00]">
           {currentSlide.sectionTag}
@@ -439,25 +500,33 @@ export default function SlideDeckView({
           {currentSlide.title}
         </div>
       </div>
+      )}
 
       {/* Main 16:9 Stage */}
       <div
         ref={stageRef}
+        onClick={handleStageClick}
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
-        className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden px-3 py-3 sm:px-14 sm:py-4"
+        className={`relative flex min-h-0 flex-1 items-center justify-center overflow-hidden ${
+          isFullscreen
+            ? `p-0 ${chromeDimmed && !gridOpen ? 'cursor-none' : 'cursor-pointer'}`
+            : 'px-3 py-3 sm:px-14 sm:py-4'
+        }`}
         style={{
-          background:
-            'radial-gradient(ellipse 70% 60% at 50% 42%, #192921 0%, #0D1511 72%)'
+          background: isFullscreen
+            ? '#000000'
+            : 'radial-gradient(ellipse 70% 60% at 50% 42%, #192921 0%, #0D1511 72%)'
         }}
       >
         {/* Left flanking arrow */}
         <button
           type="button"
+          data-slide-hud
           onClick={() => goPrev()}
           disabled={currentIndex === 0}
           aria-label="Slide trước"
-          className={`absolute left-3 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-black/35 text-white backdrop-blur-md transition-all hover:scale-105 hover:bg-[#136F43] disabled:pointer-events-none disabled:opacity-25 sm:flex ${chromeClass}`}
+          className={`absolute left-3 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-black/45 text-white backdrop-blur-md transition-all hover:scale-105 hover:bg-[#136F43] disabled:pointer-events-none disabled:opacity-25 sm:flex ${chromeClass}`}
         >
           <ChevronLeft className="h-5 w-5" strokeWidth={2} />
         </button>
@@ -465,17 +534,22 @@ export default function SlideDeckView({
         {/* Right flanking arrow */}
         <button
           type="button"
+          data-slide-hud
           onClick={() => goNext()}
           disabled={currentIndex >= totalSlides - 1}
           aria-label="Slide tiếp theo"
-          className={`absolute right-3 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-black/35 text-white backdrop-blur-md transition-all hover:scale-105 hover:bg-[#136F43] disabled:pointer-events-none disabled:opacity-25 sm:flex ${chromeClass}`}
+          className={`absolute right-3 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-black/45 text-white backdrop-blur-md transition-all hover:scale-105 hover:bg-[#136F43] disabled:pointer-events-none disabled:opacity-25 sm:flex ${chromeClass}`}
         >
           <ChevronRight className="h-5 w-5" strokeWidth={2} />
         </button>
 
         {/* Auto-scaled 16:9 canvas frame */}
         <div
-          className="relative overflow-hidden rounded-xl shadow-[0_32px_90px_-20px_rgba(0,0,0,0.8)] ring-1 ring-white/15 sm:rounded-2xl"
+          className={`relative overflow-hidden ${
+            isFullscreen
+              ? 'rounded-none ring-0 shadow-none'
+              : 'rounded-xl shadow-[0_32px_90px_-20px_rgba(0,0,0,0.8)] ring-1 ring-white/15 sm:rounded-2xl'
+          }`}
           style={{
             width: Math.round(SLIDE_WIDTH * stageScale),
             height: Math.round(SLIDE_HEIGHT * stageScale)
@@ -514,17 +588,83 @@ export default function SlideDeckView({
             </AnimatePresence>
           </div>
         </div>
+        {/* Floating PowerPoint-style mini HUD in fullscreen mode */}
+        {isFullscreen && (
+          <div
+            data-slide-hud
+            className={`absolute bottom-5 left-1/2 z-30 flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-white/15 bg-black/65 px-2.5 py-1.5 text-white shadow-2xl backdrop-blur-md ${chromeClass}`}
+          >
+            <button
+              type="button"
+              onClick={() => goPrev()}
+              disabled={currentIndex === 0}
+              aria-label="Slide trước"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full transition-colors hover:bg-white/15 disabled:opacity-30"
+            >
+              <ChevronLeft className="h-4 w-4" strokeWidth={2} />
+            </button>
+            <span className="min-w-[60px] text-center text-[12px] font-semibold tracking-wide tabular-nums">
+              {String(currentIndex + 1).padStart(2, '0')} / {String(totalSlides).padStart(2, '0')}
+            </span>
+            <button
+              type="button"
+              onClick={() => goNext()}
+              disabled={currentIndex >= totalSlides - 1}
+              aria-label="Slide tiếp theo"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full transition-colors hover:bg-white/15 disabled:opacity-30"
+            >
+              <ChevronRight className="h-4 w-4" strokeWidth={2} />
+            </button>
+            <span aria-hidden="true" className="mx-0.5 h-4 w-px bg-white/20" />
+            <button
+              type="button"
+              onClick={() => setGridOpen(true)}
+              title="Tổng quan tất cả slide (G)"
+              aria-label="Tổng quan tất cả slide"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full transition-colors hover:bg-white/15"
+            >
+              <LayoutGrid className="h-3.5 w-3.5" strokeWidth={2} />
+            </button>
+            <button
+              type="button"
+              onClick={() => setIsAutoPlaying((prev) => !prev)}
+              disabled={!isAutoPlaying && currentIndex >= totalSlides - 1}
+              title={isAutoPlaying ? 'Tạm dừng tự chạy' : 'Tự động trình chiếu'}
+              aria-label={isAutoPlaying ? 'Tạm dừng tự chạy' : 'Tự động trình chiếu'}
+              className={`inline-flex h-8 w-8 items-center justify-center rounded-full transition-colors disabled:opacity-30 ${
+                isAutoPlaying ? 'bg-[#FFCD00]/20 text-[#FFCD00]' : 'hover:bg-white/15'
+              }`}
+            >
+              {isAutoPlaying ? (
+                <Pause className="h-3.5 w-3.5" strokeWidth={2} />
+              ) : (
+                <Play className="h-3.5 w-3.5" strokeWidth={2} />
+              )}
+            </button>
+            <button
+              type="button"
+              onClick={() => void toggleFullscreen()}
+              title="Thoát toàn màn hình (Esc)"
+              aria-label="Thoát toàn màn hình"
+              className="inline-flex h-8 items-center gap-1 rounded-full bg-white/15 px-3 text-[11.5px] font-semibold transition-colors hover:bg-[#C8102E]"
+            >
+              <Minimize2 className="h-3.5 w-3.5" strokeWidth={2} />
+              <span className="hidden sm:inline">Thoát (Esc)</span>
+            </button>
+          </div>
+        )}
       </div>
 
-      {/* Bottom Dock + Collapsible Filmstrip */}
+      {/* Bottom Dock + Collapsible Filmstrip (hidden in PowerPoint fullscreen mode) */}
+      {!isFullscreen && (
       <div
-        className={`relative z-30 shrink-0 border-t border-white/10 bg-[#121D17]/95 backdrop-blur-md ${chromeClass}`}
+        className="relative z-30 shrink-0 border-t border-white/10 bg-[#121D17]/95 backdrop-blur-md"
         style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
       >
         {/* Continuous Progress Bar */}
         <div className="h-[2.5px] w-full overflow-hidden bg-white/10">
           <motion.div
-            className="h-full bg-gradient-to-r from-[#136F43] via-[#1E8C56] to-[#FFCD00]"
+            className="h-full bg-gradient-to-r from-[#136F43] via-[#C8102E] to-[#FFCD00]"
             animate={{ width: `${progressPct}%` }}
             transition={{ duration: reduce ? 0.01 : 0.35, ease: EDITORIAL_EASE }}
           />
@@ -664,7 +804,7 @@ export default function SlideDeckView({
                         </span>
                         <span
                           className={`truncate text-[9px] font-semibold uppercase tracking-wide ${
-                            isBrand ? 'text-emerald-100/80' : 'text-[#465950]'
+                            isBrand ? 'text-emerald-100/80' : 'text-[#33453D]'
                           }`}
                         >
                           {sl.num}
@@ -681,6 +821,7 @@ export default function SlideDeckView({
           )}
         </AnimatePresence>
       </div>
+      )}
 
       {/* Grid Overview Overlay */}
       <AnimatePresence>
@@ -744,7 +885,7 @@ export default function SlideDeckView({
                         </span>
                         <span
                           className={`truncate text-[10px] font-medium ${
-                            isBrand ? 'text-emerald-100/80' : 'text-[#465950]'
+                            isBrand ? 'text-emerald-100/80' : 'text-[#33453D]'
                           }`}
                         >
                           {sl.sectionTag.split(' · ')[0]}
@@ -756,7 +897,7 @@ export default function SlideDeckView({
                         </div>
                         <div
                           className={`mt-1 line-clamp-2 text-[11px] leading-snug ${
-                            isBrand ? 'text-emerald-50/80' : 'text-[#465950]'
+                            isBrand ? 'text-emerald-50/80' : 'text-[#33453D]'
                           }`}
                         >
                           {sl.title}

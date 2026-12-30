@@ -14,7 +14,8 @@ import { useShouldReduceMotion } from '@animate-ui/react/utils/motion';
 import {
   ACADEMIC_DISCLAIMER,
   ETHICS_POINTS,
-  REFERENCES_DATA
+  REFERENCES_DATA,
+  SECTION_TAKEAWAYS
 } from '../../data/planData';
 import { useSiteContent } from '../../context/SiteContentContext';
 import LiquidGlassCard from '../ui/LiquidGlassCard';
@@ -72,11 +73,11 @@ export default function ConclusionRiskSection({ onOpenRoster, onPrint }) {
 
       <div className="relative z-10 mx-auto max-w-[1200px] px-5 sm:px-8">
         <Reveal y={16}>
-          <div className="flex items-center text-[11px] font-semibold uppercase tracking-[0.14em] text-[#465950]">
-            <span className="shrink-0 whitespace-nowrap text-[#136F43]">/ 06</span>
+          <div className="flex items-center text-[11px] font-semibold uppercase tracking-[0.14em] text-[#33453D]">
+            <span className="shrink-0 whitespace-nowrap font-bold text-[#C8102E]">/ 06</span>
             <span
               aria-hidden="true"
-              className="mx-2.5 inline-block h-px w-5 shrink-0 bg-[#136F43]/35 align-middle"
+              className="mx-2.5 inline-block h-px w-5 shrink-0 bg-[#C8102E]/40 align-middle"
             />
             <span>Phần 9 · Rủi ro, Tổng kết &amp; Tài liệu (Nguyễn Lê Yến Trang)</span>
           </div>
@@ -87,9 +88,13 @@ export default function ConclusionRiskSection({ onOpenRoster, onPrint }) {
               <br />
               Chuẩn mực đạo đức ngành sữa.
             </h2>
-            <p className="max-w-md text-[15px] leading-[1.6] text-[#465950]">
-              Phương án ứng phó {risks.length} rủi ro trọng yếu trên sàn TMĐT kết hợp tuân thủ Nghị định 100/2014/NĐ-CP và nguồn tài liệu tham khảo đồng bộ Phần 8.
+            <p className="max-w-md text-[15px] leading-[1.6] text-[#33453D]">
+              Thuật ngữ: CIR (tỷ lệ chi phí quảng cáo/doanh thu) · FEFO (hàng hạn gần xuất trước).
             </p>
+          </div>
+          <div className="mt-5 max-w-3xl rounded-2xl border border-[#C8102E]/15 border-l-4 border-l-[#C8102E] bg-white/80 px-5 py-3.5 text-[15px] leading-relaxed text-[#0C1B14] shadow-sm backdrop-blur-sm">
+            <span className="font-semibold text-[#C8102E]">Kết luận chính: </span>
+            {SECTION_TAKEAWAYS['section-06']}
           </div>
         </Reveal>
 
@@ -112,7 +117,7 @@ export default function ConclusionRiskSection({ onOpenRoster, onPrint }) {
                         <AlertTriangle className="h-4 w-4" strokeWidth={1.5} />
                       )}
                     </span>
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#465950] tabular-nums">
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#33453D] tabular-nums">
                       Rủi ro 0{idx + 1}
                     </span>
                   </div>
@@ -130,17 +135,17 @@ export default function ConclusionRiskSection({ onOpenRoster, onPrint }) {
                   {item.risk}
                 </h3>
 
-                <p className="mt-2 text-xs leading-relaxed text-[#465950]">
+                <p className="mt-2 text-[13.5px] leading-relaxed text-[#33453D]">
                   <strong className="font-semibold text-[#C8102E]">Tác động:</strong>{' '}
                   {item.impact}
                 </p>
 
                 <div
-                  className="mt-4 pt-4 text-xs leading-relaxed text-[#0C1B14]"
+                  className="mt-4 pt-4 text-[13.5px] leading-relaxed text-[#0C1B14]"
                   style={{ borderTop: '1px solid var(--hairline)' }}
                 >
                   <span className="font-semibold text-[#136F43]">Phương án kiểm soát: </span>
-                  <span className="text-[#465950]">{item.mitigation}</span>
+                  <span className="text-[#33453D]">{item.mitigation}</span>
                 </div>
               </LiquidGlassCard>
             </StaggerItem>
@@ -178,7 +183,7 @@ export default function ConclusionRiskSection({ onOpenRoster, onPrint }) {
                             <h4 className="text-sm font-semibold leading-snug text-[#0C1B14]">
                               {pt.title}
                             </h4>
-                            <p className="mt-1 text-xs leading-relaxed text-[#465950]">
+                            <p className="mt-1 text-xs leading-relaxed text-[#33453D]">
                               {pt.detail}
                             </p>
                           </div>
@@ -188,7 +193,7 @@ export default function ConclusionRiskSection({ onOpenRoster, onPrint }) {
                   </div>
                 </div>
 
-                <div className="liquid-glass-inset mt-6 rounded-2xl px-4 py-3 text-xs leading-relaxed text-[#465950]">
+                <div className="liquid-glass-inset mt-6 rounded-2xl px-4 py-3 text-xs leading-relaxed text-[#33453D]">
                   <span className="font-semibold text-[#136F43]">
                     Quy trình kiểm duyệt nội dung:{' '}
                   </span>
@@ -222,13 +227,13 @@ export default function ConclusionRiskSection({ onOpenRoster, onPrint }) {
                         {String(idx + 1).padStart(2, '0')}
                       </span>
                       <div className="min-w-0">
-                        <div className="text-xs font-semibold text-[#0C1B14]">
+                        <div className="text-[13px] font-semibold text-[#0C1B14]">
                           {ref.source}
                         </div>
-                        <div className="mt-0.5 text-xs leading-snug text-[#465950]">
+                        <div className="mt-0.5 text-[13px] leading-snug text-[#33453D]">
                           {ref.title}
                         </div>
-                        <div className="mt-0.5 text-[11px] text-[#465950]">
+                        <div className="mt-0.5 text-xs text-[#33453D]">
                           {ref.detail}
                         </div>
                       </div>
@@ -236,7 +241,7 @@ export default function ConclusionRiskSection({ onOpenRoster, onPrint }) {
                   </div>
                 ))}
               </div>
-              <div className="liquid-glass-inset mt-5 rounded-2xl px-4 py-3 text-[11px] leading-relaxed text-[#465950]">
+              <div className="liquid-glass-inset mt-5 rounded-2xl px-4 py-3 text-[11px] leading-relaxed text-[#33453D]">
                 {ACADEMIC_DISCLAIMER}
               </div>
             </LiquidGlassCard>
@@ -245,7 +250,7 @@ export default function ConclusionRiskSection({ onOpenRoster, onPrint }) {
         </Reveal>
 
         <Reveal y={22} className="mt-14">
-          <div className="nutifood-brand-panel relative overflow-hidden rounded-[28px] px-6 py-10 text-white sm:px-10 sm:py-12">
+          <div className="nutifood-brand-panel relative overflow-hidden rounded-[28px] border-t-4 border-t-[#C8102E] px-6 py-10 text-white sm:px-10 sm:py-12">
             <svg
               aria-hidden="true"
               viewBox="0 0 420 180"
@@ -277,9 +282,9 @@ export default function ConclusionRiskSection({ onOpenRoster, onPrint }) {
                   <Button
                     type="button"
                     onClick={onOpenRoster}
-                    className="inline-flex h-11 items-center gap-2 rounded-full bg-white px-5 text-xs font-semibold text-[#0C1B14] shadow-sm transition-colors hover:bg-[#EAF5EF]"
+                    className="inline-flex h-11 items-center gap-2 rounded-full bg-[#C8102E] px-5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#A10D24]"
                   >
-                    <Users className="h-4 w-4 text-[#136F43]" strokeWidth={1.5} />
+                    <Users className="h-4 w-4 text-white" strokeWidth={1.6} />
                     <span>Xem đóng góp &amp; thành viên</span>
                   </Button>
 
@@ -317,7 +322,7 @@ export default function ConclusionRiskSection({ onOpenRoster, onPrint }) {
                       className="rounded-2xl border border-white bg-white/95 p-4 text-[#0C1B14] shadow-[0_14px_30px_-12px_rgba(8,66,37,0.3)] tabular-nums"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-[11px] font-semibold text-[#465950]">
+                        <span className="text-[11px] font-semibold text-[#33453D]">
                           {tile.label}
                         </span>
                         <span

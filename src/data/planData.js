@@ -7,6 +7,67 @@ export const SECTIONS = [
   { id: 'section-06', num: '06', shortLabel: 'Rủi ro', title: 'Rủi Ro, Đạo Đức, Tổng Kết & Tài Liệu' }
 ];
 
+export const SECTION_TAKEAWAYS = {
+  'section-01':
+    'GrowPLUS+ Đỏ giải đúng bài toán trẻ suy dinh dưỡng trên 1 tuổi với công thức FDI sáng chế USPTO; kế hoạch tập trung 90% doanh thu vào Shopee và TikTok Shop.',
+  'section-02':
+    'Sữa công thức TMĐT tăng +63% và tập trung mạnh vào Shop Mall; GrowPLUS+ Đỏ có lợi thế giá ~375K–379K/lon, mềm hơn một nửa so với PediaSure (~825K).',
+  'section-03':
+    '15 từ khóa trọng điểm kết hợp tiêu đề 5 mảnh ghép và bộ 5 ảnh thật giúp tối ưu CTR (tỷ lệ nhấp) và CR (tỷ lệ chuyển đổi) ngay từ tháng đầu.',
+  'section-04':
+    'Giữ giá trung bình 379K/lon, đẩy combo 2–3 lon kèm đóng gói 2 lớp chống móp và chăm sóc Zalo OA chu kỳ 3–4 tuần để bảo vệ biên lợi nhuận.',
+  'section-05':
+    'Mô hình 3 tháng khả thi ở quy mô shop mới: bán 420 lon, đạt doanh thu 159,18 Tr VNĐ, ngân sách 29,6 Tr và lãi ròng 5,68 Tr (dương ngay Tháng 1).',
+  'section-06':
+    '5 rủi ro vận hành trọng yếu đều có chốt kiểm soát cụ thể, đồng thời tuân thủ nghiêm Nghị định 100/2014/NĐ-CP và công bố chính thức từ nhãn sản phẩm.'
+};
+
+export const DATA_KIND_STYLES = {
+  actual: {
+    label: 'Thực tế',
+    className: 'border-[#136F43]/25 bg-[#EAF5EF] text-[#136F43]'
+  },
+  assumption: {
+    label: 'Giả định',
+    className: 'border-[#D99B26]/35 bg-[#FFF8DB] text-[#8A5A00]'
+  },
+  target: {
+    label: 'Mục tiêu',
+    className: 'border-[#C8102E]/25 bg-[#FEF2F4] text-[#C8102E]'
+  }
+};
+
+export const GLOSSARY_TERMS = [
+  { term: 'FDI', definition: 'Foundation of Digestion & Immunity — Nền tảng Tiêu hóa & Miễn dịch (công thức kết hợp 2\'-FL HMO và FOS/Inulin).' },
+  { term: 'USPTO', definition: 'Cơ quan Sáng chế & Nhãn hiệu Hoa Kỳ (nơi cấp bằng sáng chế bảo hộ độc quyền Công thức FDI).' },
+  { term: 'COGS', definition: 'Cost of Goods Sold — Giá vốn hàng bán (295.000đ/lon trong mô hình giả định).' },
+  { term: 'FEFO', definition: 'First Expired, First Out — Nguyên tắc xuất kho hàng có hạn sử dụng gần trước.' },
+  { term: 'CTR', definition: 'Click-Through Rate — Tỷ lệ nhấp vào sản phẩm trên lượt hiển thị.' },
+  { term: 'CR', definition: 'Conversion Rate — Tỷ lệ chuyển đổi từ lượt xem sang đơn hàng.' },
+  { term: 'AOV', definition: 'Average Order Value — Giá trị đơn hàng trung bình.' },
+  { term: 'ROAS', definition: 'Return on Ad Spend — Doanh thu tạo ra trên mỗi đồng chi phí quảng cáo.' },
+  { term: 'CIR', definition: 'Cost-to-Income Ratio — Tỷ lệ chi phí quảng cáo trên doanh thu.' }
+];
+
+export const OVERVIEW_KEY_BULLETS = [
+  {
+    label: 'Thương hiệu & sản phẩm',
+    text: 'NutiFood (thành lập 29/03/2000); GrowPLUS+ Đỏ là thực phẩm dùng cho chế độ ăn đặc biệt cho trẻ suy dinh dưỡng, thấp còi trên 1 tuổi (CBSP 56-26/NTF/2025).'
+  },
+  {
+    label: 'Lợi thế khoa học',
+    text: 'Công thức FDI (Foundation of Digestion & Immunity – Nền tảng Tiêu hóa & Miễn dịch) do Viện NNRIS Thụy Điển phát triển, được USPTO (Cơ quan Sáng chế & Nhãn hiệu Hoa Kỳ) cấp bằng bảo hộ.'
+  },
+  {
+    label: 'Tập trung 3 sàn TMĐT',
+    text: 'Shopee (60%) và TikTok Shop (30%) tạo 90% doanh thu mục tiêu, Lazada (10%) mở rộng tệp khách ưu tiên chính hãng.'
+  },
+  {
+    label: '3 rào cản shop mới cần gỡ',
+    text: 'Chứng minh nguồn gốc chính hãng, cam kết date mới theo FEFO (hàng hạn gần xuất trước) và đóng gói 2 lớp bóng khí chống móp lon.'
+  }
+];
+
 export const DEFAULT_GROUP_INFO = {
   school: 'Trường Cao đẳng Bách Khoa Sài Gòn (BKC)',
   faculty: 'Khoa Kinh tế',
@@ -302,22 +363,22 @@ export const NUTRITION_TABLE = [
 /* PHẦN 3 – NGUYỄN LƯU THANH TRÚC: Thị trường sữa VN & xu hướng mua online */
 export const BRAND_PILLARS = [
   {
-    title: 'Thị trường sữa 133.000 tỷ & TMĐT tăng trưởng +63%',
-    badge: 'Dữ liệu Metric VN',
+    title: 'Thị trường 133.000 tỷ & TMĐT tăng +63%',
+    badge: 'Thực tế · Metric.vn 2024–2025',
     description:
-      'Toàn ngành sữa Việt Nam đạt ~133.000 tỷ đồng (năm 2025), riêng sữa công thức trên sàn TMĐT đạt gần 7.000 tỷ/12 tháng (+63%). Mức tiêu thụ 27–29 lít/người/năm vẫn thấp hơn Thái Lan (35 lít) và Singapore (45 lít) nên dư địa còn rất lớn.'
+      'Ngành sữa VN đạt ~133.000 tỷ (2025); sữa công thức TMĐT gần 7.000 tỷ/12 tháng (+63%). Mức tiêu thụ 27–29 lít/người/năm vẫn thấp hơn Thái Lan (35 lít) và Singapore (45 lít).'
   },
   {
     title: 'Xu hướng "Shop Mall hóa" & hành vi AISAS',
-    badge: '84,7% doanh thu sữa nước',
+    badge: 'Thực tế · 84,7% doanh thu',
     description:
-      'Hơn 73% giao dịch online thực hiện qua điện thoại; trên Shopee, nhóm gian hàng Mall chiếm tới 84,7% doanh thu ngành sữa nước. Phụ huynh mua sữa theo mô hình AISAS: tiếp cận qua video ngắn, tìm kiếm thành phần/review rồi mới chốt đơn.'
+      'Hơn 73% đơn online qua điện thoại; trên Shopee, nhóm Mall chiếm 84,7% doanh thu sữa nước. Phụ huynh mua theo AISAS: xem video → tra thành phần/review → chốt đơn.'
   },
   {
-    title: '4 xu hướng tiêu dùng dẫn dắt ngành hàng',
-    badge: 'Động lực tăng trưởng',
+    title: '4 động lực dẫn dắt tăng trưởng ngành hàng',
+    badge: 'Thực tế · Metric.vn',
     description:
-      'Cao cấp hóa chuyên biệt (+77% phân khúc > 900K), tiện lợi hóa sữa pha sẵn (+130%), mua theo combo tối ưu phí ship (+78%) và cá nhân hóa chăm sóc hậu mãi định kỳ qua Live Chat/Zalo OA.'
+      'Cao cấp hóa chuyên biệt (+77% phân khúc > 900K), sữa pha sẵn tiện lợi (+130%), mua theo combo (+78%) và chăm sóc tái mua qua Live Chat/Zalo OA.'
   }
 ];
 
@@ -403,31 +464,36 @@ export const PURCHASE_FACTORS = [
     factor: 'Nguồn gốc xuất xứ',
     role: 'Điều kiện cần (Lọc gian hàng)',
     impact: 'Rất cao',
-    criteria: 'Nhãn Mall/chính hãng, hóa đơn VAT, cam kết hoàn tiền và hạn sử dụng (date) mới.'
+    score: 95,
+    criteria: 'Nhãn Mall/chính hãng, hóa đơn VAT, cam kết hoàn tiền và hạn sử dụng mới.'
   },
   {
     factor: 'Thành phần dinh dưỡng',
-    role: 'Đáp ứng nhu cầu thể chất của trẻ',
+    role: 'Đáp ứng thể chất của trẻ',
     impact: 'Rất cao',
-    criteria: 'Công thức mát, hỗ trợ tiêu hóa (HMO, FOS), tăng cân/chiều cao và hàm lượng rõ ràng.'
+    score: 92,
+    criteria: 'Công thức FDI (2\'-FL HMO, FOS/Inulin), hỗ trợ tăng cân, chiều cao và tiêu hóa.'
   },
   {
     factor: 'Thương hiệu',
     role: 'Bảo chứng uy tín & an toàn',
     impact: 'Cao',
-    criteria: 'Thương hiệu lớn có chứng nhận khoa học, được chuyên gia/bác sĩ khuyên dùng.'
+    score: 85,
+    criteria: 'Thương hiệu có bằng chứng khoa học, được chuyên gia/viện dinh dưỡng đánh giá.'
   },
   {
     factor: 'Đánh giá (Review / KOC)',
     role: 'Xác thực chất lượng thực tế',
     impact: 'Cao',
-    criteria: 'Điểm shop ≥ 4,8★, nhiều bình luận kèm ảnh/video thật về độ tan, vị và đóng gói.'
+    score: 82,
+    criteria: 'Điểm shop ≥ 4,8★, bình luận kèm ảnh/video thật về độ tan, vị và đóng gói.'
   },
   {
     factor: 'Giá & Khuyến mãi',
-    role: 'Đòn bẩy chốt đơn & mua lặp lại',
+    role: 'Đòn bẩy chốt đơn & tái mua',
     impact: 'Trung bình – Cao',
-    criteria: 'Giá hợp lý sau áp voucher, hỗ trợ freeship đơn nặng, combo tiết kiệm & quà tặng.'
+    score: 72,
+    criteria: 'Giá hợp lý sau voucher, hỗ trợ freeship đơn nặng, combo 2–3 lon tiết kiệm.'
   }
 ];
 
@@ -831,34 +897,34 @@ export const CHANNEL_PRICE_BENCHMARK = [
 export const PROMO_MECHANICS = [
   {
     title: 'Định giá neo (Anchor Pricing)',
-    tag: 'Bảo vệ giá trị thương hiệu',
+    tag: 'Bảo vệ giá trị',
     details: [
-      'Hiển thị rõ giá niêm yết (395K–415K/lon) cạnh giá ưu đãi (369K–389K/lon) để khách thấy mức tiết kiệm minh bạch.',
-      'Giữ vững định vị sản phẩm dinh dưỡng chính hãng, không bán phá giá gây nghi ngờ hàng giả.'
+      'Đặt giá niêm yết (395K–415K/lon) cạnh giá ưu đãi (369K–389K/lon) để minh bạch mức tiết kiệm.',
+      'Tránh bán phá giá sâu gây nghi ngờ hàng giả trên sàn.'
     ]
   },
   {
     title: 'Phân tầng SKU & Combo 2–3 lon',
-    tag: 'Good – Better – Best',
+    tag: 'Tăng AOV (giá trị đơn)',
     details: [
-      'Chia rõ mức dùng thử (lốc pha sẵn / 1 lon 900g), mức tối ưu (Combo 2 lon 745K) và mức tiết kiệm (Combo 3 lon 1.105K).',
-      'Điều hướng khách mua nhiều lon để chia sẻ chi phí bao bì (4.000đ/lon) và cước vận chuyển.'
+      'Chia 3 tầng: 1 lon (369K/389K) · Combo 2 lon (745K) · Combo 3 lon (1.105K).',
+      'Kéo AOV (giá trị đơn hàng trung bình) để chia sẻ chi phí đóng gói (4.000đ/lon) và vận chuyển.'
     ]
   },
   {
     title: 'Voucher 3 nấc & Flash Sale giờ vàng',
-    tag: '0h • 12h • 20h giới hạn',
+    tag: '0h • 12h • 20h',
     details: [
-      'Chia voucher 3 ngưỡng: giảm 15K–20K cho đơn đầu/1 lon, giảm tốt hơn cho Combo 2 lon và ưu đãi sâu nhất ở Combo 3 lon.',
-      'Kết hợp gói freeship của sàn với Flash Sale ngắn hạn (1–2 giờ) cho lon 850g/900g có tỷ lệ mua lặp lại cao.'
+      'Giảm 15K–20K cho đơn đầu; ưu đãi sâu hơn ở Combo 2 và Combo 3 lon.',
+      'Chạy Flash Sale ngắn 1–2 giờ khung 0h, 12h, 20h cho lon 850g/900g.'
     ]
   },
   {
-    title: 'Cạnh tranh phi giá & kiểm soát kênh',
-    tag: 'Giữ biên ròng bền vững',
+    title: 'Cạnh tranh phi giá & giữ giá sàn',
+    tag: 'Bảo vệ biên ròng',
     details: [
-      'Ưu tiên quà tặng nhỏ, voucher đơn kế tiếp (GROW20K) và tư vấn nhanh thay vì hạ giá sâu liên tục.',
-      'Quy định biên độ giảm tối đa trên Shopee/TikTok Shop/Lazada để tránh bán phá giá chéo giữa các phiên live.'
+      'Ưu tiên quà tặng nhỏ, mã tái mua GROW20K và tư vấn nhanh thay vì giảm giá liên tục.',
+      'Đồng bộ biên độ giảm trên cả 3 sàn để tránh tự phá giá chéo.'
     ]
   }
 ];
@@ -868,25 +934,25 @@ export const LOGISTICS_POLICIES = [
     title: 'Giao hàng & SLA xử lý đơn',
     metric: 'Đóng gói ≤ 24h',
     description:
-      'Xác nhận và bàn giao đơn cho đơn vị vận chuyển trong ngày (tối đa 24h); hỗ trợ giao hỏa tốc nội thành cho phụ huynh cần sữa gấp.'
+      'Bàn giao đơn trong ngày (tối đa 24h); hỗ trợ giao hỏa tốc nội thành khi bé hết sữa gấp.'
   },
   {
     title: 'Đổi trả minh bạch kèm video',
     metric: 'Bảo vệ 2 chiều',
     description:
-      'Áp dụng đổi trả rõ ràng khi lỗi nhà sản xuất, giao sai quy cách hoặc móp méo do vận chuyển; hướng dẫn khách quay video mở hộp để xử lý nhanh.'
+      'Đổi trả nhanh nếu lỗi NSX, giao sai quy cách hoặc móp lon; đối soát bằng video mở hộp.'
   },
   {
     title: 'Bảo quản chuẩn kho sữa bột',
-    metric: 'Thoáng mát, khô ráo',
+    metric: 'Khô ráo, thoáng mát',
     description:
-      'Lưu kho đúng nhiệt độ và độ ẩm khuyến nghị, tránh ánh nắng trực tiếp; đính kèm nhắc nhở bảo quản lon sữa sau khi nhận hàng.'
+      'Tránh nắng trực tiếp, kiểm soát nhiệt/ẩm kho; hướng dẫn bảo quản kín nắp sau khi mở.'
   },
   {
     title: 'Chính hãng, FEFO & chống giả',
     metric: 'CO-CQ · VAT · Date mới',
     description:
-      'Lưu trữ chứng từ nhập hàng/VAT, chụp cận cảnh lô–date, áp dụng xuất trước hàng hạn gần hơn (FEFO) và quay clip đóng gói tại kho đối soát.'
+      'Xuất kho FEFO (First Expired, First Out – hàng hạn gần trước), lưu hóa đơn VAT và quay clip đóng gói.'
   }
 ];
 
@@ -1067,9 +1133,9 @@ export const MONTHLY_FORECAST = [
     focus: 'Xây dựng gian hàng uy tín, tối ưu hiển thị tự nhiên, có đơn & đánh giá đầu tiên',
     kpiSummary: '80 lon · Đánh giá ≥ 4,8/5 · 20–30 review kèm ảnh',
     milestones: [
-      'Hoàn thiện gian hàng Shopee, TikTok Shop chuẩn SEO (từ khóa, hình ảnh, mô tả & hồ sơ ngành sữa).',
-      'Chạy chương trình mở bán: voucher giảm 15K–20K, hỗ trợ freeship và đăng video giới thiệu.',
-      'Seeding Facebook/Zalo/TikTok, test Shopee Ads ngân sách nhỏ (3,5 Tr Ads & TT) · Mục tiêu: 80 lon, đánh giá ≥ 4,8/5 và 20–30 review kèm ảnh.'
+      'Hoàn thiện Shopee & TikTok Shop chuẩn SEO (từ khóa, ảnh thật, hồ sơ ngành sữa).',
+      'Mở bán kèm voucher 15K–20K, freeship và video đóng gói thật.',
+      'Test Shopee Ads 3,5 Tr · Mục tiêu: 80 lon, ≥ 4,8/5★ và 20–30 review có ảnh.'
     ]
   },
   {
@@ -1089,9 +1155,9 @@ export const MONTHLY_FORECAST = [
     focus: 'Đẩy mạnh lưu lượng truy cập (traffic) và tối ưu tỷ lệ chuyển đổi (CVR)',
     kpiSummary: '140 lon (+75%) · DT ~53 Tr · Hủy đơn < 3%',
     milestones: [
-      'Tăng ngân sách quảng cáo (6,0 Tr Ads & TT) vào nhóm từ khóa tìm kiếm có chuyển đổi tốt.',
-      'Triển khai combo 2–3 lon tặng quà nhỏ/giảm giá có kiểm soát, giữ vững biên lợi nhuận.',
-      'Hợp tác KOC mẹ & bé review ngắn trên TikTok, livestream khung 20h–22h, phản hồi chat dưới 5–15 phút · Mục tiêu: 140 lon (+75%), hủy đơn < 3%.'
+      'Tăng quảng cáo 6,0 Tr vào nhóm từ khóa tìm kiếm có chuyển đổi tốt.',
+      'Đẩy combo 2–3 lon quà nhỏ có kiểm soát để giữ vững biên lợi nhuận.',
+      'Booking KOC mẹ & bé, live 20h–22h, chat < 5–15 phút · Mục tiêu: 140 lon (+75%).'
     ]
   },
   {
@@ -1111,9 +1177,9 @@ export const MONTHLY_FORECAST = [
     focus: 'Tăng tỷ lệ khách mua lại (repeat) và tối ưu lợi nhuận ròng',
     kpiSummary: '200 lon (+43%) · Khách quay lại ≥ 20% · Lãi 3,30 Tr',
     milestones: [
-      'Chạy remarketing và gửi voucher tri ân (GROW20K) cho khách T1–T2 đúng chu kỳ hết sữa 3–4 tuần/lon.',
-      'Tổ chức mini-game/tích điểm đổi quà khi đánh giá trung thực; cắt giảm từ khóa tốn tiền ít ra đơn.',
-      'Tổng kết số liệu, kiểm soát tồn kho theo nguyên tắc FEFO · Mục tiêu: 200 lon (+43%), tỷ lệ quay lại ≥ 20%, lãi ròng 3,30 Tr VNĐ.'
+      'Remarketing & gửi mã GROW20K cho khách T1–T2 đúng chu kỳ 3–4 tuần/lon.',
+      'Cắt giảm từ khóa kém hiệu quả; khuyến khích đánh giá trung thực kèm ảnh.',
+      'Xuất kho FEFO (hàng hạn gần trước) · Mục tiêu: 200 lon, quay lại ≥ 20%.'
     ]
   }
 ];
@@ -1250,36 +1316,36 @@ export const ETHICS_POINTS = [
 
 export const REFERENCES_DATA = [
   {
-    source: 'NutiFood Việt Nam',
-    title: 'Thông tin chính thức thương hiệu NutiFood & sản phẩm GrowPLUS+ Đỏ (1+ tuổi)',
-    detail: 'Website chính thức: https://nutifood.com.vn/'
+    source: 'NutiFood Việt Nam · Nhãn lon 900g',
+    title: 'Thông tin chính thức thương hiệu, thành phần & công bố CBSP 56-26/NTF/2025',
+    detail: 'https://nutifood.com.vn/ · https://nutifoodsweden.com/ · Thực phẩm dùng cho chế độ ăn đặc biệt cho trẻ trên 1 tuổi, không thay thế thuốc.'
   },
   {
-    source: 'NielsenIQ Việt Nam (2019 – 2024)',
-    title: 'Ghi nhận vị thế dẫn đầu thị phần doanh thu sữa bột & sữa bột pha sẵn trẻ em của GrowPLUS+',
-    detail: 'Dữ liệu trích dẫn trong phân tích SWOT (Phần 4)'
+    source: 'NielsenIQ Việt Nam (NIQ · 2019–2024)',
+    title: 'Báo cáo đo lường bán lẻ: GrowPLUS+ dẫn đầu thị phần doanh thu sữa bột & pha sẵn trẻ em 6 năm liền (2019–2024)',
+    detail: 'Phạm vi: Toàn quốc · Số liệu thực tế trích dẫn trong định vị thương hiệu & SWOT (Phần 4).'
   },
   {
-    source: 'USPTO (Hoa Kỳ)',
-    title: 'Bằng sáng chế bảo hộ Công thức FDI độc quyền của NutiFood',
-    detail: 'Cơ sở khoa học lợi thế cạnh tranh (Phần 4)'
+    source: 'USPTO Hoa Kỳ (công bố 05/2026)',
+    title: 'Văn bằng bảo hộ độc quyền Công thức FDI (tỷ lệ 2\'-FL HMO & FOS/Inulin từ Viện NNRIS Thụy Điển)',
+    detail: 'Hiệu quả công thức được đánh giá lâm sàng cùng Viện Dinh dưỡng Quốc gia Việt Nam (Phần 2 & 4).'
   },
   {
-    source: 'Metric VN',
-    title: 'Số liệu doanh thu ngành sữa công thức & sữa nước trên sàn TMĐT Việt Nam',
-    detail: 'Thị phần Shopee, TikTok Shop, Lazada & xu hướng Shop Mall hóa (Phần 3)'
+    source: 'Metric.vn (2024–2025)',
+    title: 'Báo cáo thị trường TMĐT ngành Mẹ & Bé / Sữa công thức & Sữa nước trên Shopee, TikTok Shop, Lazada',
+    detail: 'Cơ sở số liệu quy mô online (~7.000 tỷ, +63%) và xu hướng Shop Mall hóa (84,7% doanh thu sữa nước, Phần 3).'
   },
   {
-    source: 'Dự toán tài chính Phần 8 (Nội bộ nhóm)',
-    title: 'Bảng giả định giá bán, COGS, ngân sách vận hành – marketing 29,6 Tr & P&L 3 tháng',
-    detail: 'Cơ sở thống nhất số liệu Phần 8 và Phần 9'
+    source: 'Chính phủ Việt Nam (Nghị định 100/2014/NĐ-CP)',
+    title: 'Quy định về kinh doanh và sử dụng sản phẩm dinh dưỡng dùng cho trẻ nhỏ',
+    detail: 'Cơ sở pháp lý chuẩn mực đạo đức quảng cáo (không quảng cáo thay thế sữa mẹ cho trẻ < 24 tháng).'
   },
   {
-    source: 'Chính phủ Việt Nam',
-    title: 'Nghị định 100/2014/NĐ-CP về kinh doanh và sử dụng sản phẩm dinh dưỡng cho trẻ nhỏ',
-    detail: 'Cơ sở pháp lý chuẩn mực đạo đức quảng cáo ngành sữa'
+    source: 'Dự toán tài chính nội bộ · Phần 8 & 9',
+    title: 'Mô hình giả định giá TB 379K/lon, COGS 295K/lon, ngân sách VH & MKT 29,6 Tr và P&L 3 tháng',
+    detail: 'Số liệu giả định học thuật của nhóm — đồng bộ 159,18 Tr DT / 420 lon / 5,68 Tr lãi ròng.'
   }
 ];
 
 export const ACADEMIC_DISCLAIMER =
-  'Ghi chú: Các mức giá, sản lượng (420 lon), doanh thu (159.180.000đ) và kết quả lợi nhuận ròng (5.680.000đ) là số liệu dự toán theo giả định của bài tập môn Thương mại điện tử, không phải kết quả kinh doanh thực tế của doanh nghiệp.';
+  'Phân biệt số liệu: NielsenIQ (2019–2024), Metric.vn (2024–2025), USPTO (05/2026) và nhãn CBSP 56-26/NTF/2025 là dữ liệu tham chiếu thực tế. Giá bán TB (379K/lon), COGS – giá vốn (295K/lon), sản lượng (420 lon), doanh thu (159,18 Tr) và lãi ròng (5,68 Tr) là giả định và mục tiêu dự toán bài tập môn TMĐT.';

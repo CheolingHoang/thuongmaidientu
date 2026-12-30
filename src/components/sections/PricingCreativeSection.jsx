@@ -43,6 +43,7 @@ import {
   PLATFORM_COMPLIANCE_NOTE,
   PLATFORM_ROLLOUT_PLAN,
   PROMO_MECHANICS,
+  SECTION_TAKEAWAYS,
   SOCIAL_POSTS,
   VIDEO_STORYBOARD,
   ZALO_OA_FLOW
@@ -86,9 +87,9 @@ export default function PricingCreativeSection() {
     }
   };
 
-  const productImageSrc =
-    content.images.productShowcaseUrl ||
-    `${import.meta.env.BASE_URL}images/product-studio-showcase.webp`;
+  const baseImg = `${import.meta.env.BASE_URL}images/`;
+  const customProductUrl = content.images.productShowcaseUrl;
+  const productImageSrc = customProductUrl || `${baseImg}product-combo-cutout.webp`;
   const livestreamImageSrc =
     content.images.livestreamUrl ||
     `${import.meta.env.BASE_URL}images/bento-livestream.webp`;
@@ -114,11 +115,11 @@ export default function PricingCreativeSection() {
 
       <div className="relative z-10 mx-auto max-w-[1200px] px-5 sm:px-8">
         <Reveal y={16}>
-          <div className="flex items-center text-[11px] font-semibold uppercase tracking-[0.14em] text-[#465950]">
-            <span className="shrink-0 whitespace-nowrap text-[#136F43]">/ 04</span>
+          <div className="flex items-center text-[11px] font-semibold uppercase tracking-[0.14em] text-[#33453D]">
+            <span className="shrink-0 whitespace-nowrap font-bold text-[#C8102E]">/ 04</span>
             <span
               aria-hidden="true"
-              className="mx-2.5 inline-block h-px w-5 shrink-0 bg-[#136F43]/35 align-middle"
+              className="mx-2.5 inline-block h-px w-5 shrink-0 bg-[#C8102E]/40 align-middle"
             />
             <span>Phần 6 &amp; 7 · Giá, KM, Vận chuyển &amp; Bán hàng 3 sàn</span>
           </div>
@@ -129,9 +130,13 @@ export default function PricingCreativeSection() {
               <br />
               Vận hành chuẩn trên 3 sàn TMĐT.
             </h2>
-            <p className="max-w-md text-[15px] leading-[1.6] text-[#465950]">
-              Tổng hợp chiến lược giá, khuyến mãi, đóng gói chống móp/FEFO (Nguyễn Quốc Duy) và kế hoạch mở bán, CSKH trên Shopee, TikTok Shop, Lazada (Nguyễn Hoàng Hải).
+            <p className="max-w-md text-[15px] leading-[1.6] text-[#33453D]">
+              Chiến lược giá, FEFO (hàng hạn gần xuất trước), đóng gói chống móp và kế hoạch 3 sàn TMĐT.
             </p>
+          </div>
+          <div className="mt-5 max-w-3xl rounded-2xl border border-[#C8102E]/15 border-l-4 border-l-[#C8102E] bg-white/80 px-5 py-3.5 text-[15px] leading-relaxed text-[#0C1B14] shadow-sm backdrop-blur-sm">
+            <span className="font-semibold text-[#C8102E]">Kết luận chính: </span>
+            {SECTION_TAKEAWAYS['section-04']}
           </div>
         </Reveal>
 
@@ -139,8 +144,11 @@ export default function PricingCreativeSection() {
           <LiquidGlassCard interactive={false} className="print-avoid-break overflow-hidden p-0">
             <div className="flex flex-col justify-between gap-2 px-6 py-5 sm:flex-row sm:items-end sm:px-8">
               <div>
-                <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#136F43]">
-                  Phần 6 · So sánh mặt bằng giá 4 kênh (Nguyễn Quốc Duy)
+                <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#136F43]">
+                  <span>Phần 6 · So sánh mặt bằng giá 4 kênh (Nguyễn Quốc Duy)</span>
+                  <span className="rounded-full border border-[#136F43]/25 bg-[#EAF5EF] px-2 py-0.5 text-[10px] tracking-normal text-[#136F43]">
+                    Thực tế tham chiếu
+                  </span>
                 </div>
                 <h3 className="mt-1 font-display text-lg font-semibold tracking-tight text-[#0C1B14]">
                   Chênh lệch tham chiếu so với khung giá niêm yết (MSRP)
@@ -154,7 +162,7 @@ export default function PricingCreativeSection() {
               <table className="w-full min-w-[680px] text-left text-xs">
                 <thead>
                   <tr
-                    className="bg-white/45 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#465950]"
+                    className="bg-white/45 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#33453D]"
                     style={{ borderBottom: '1px solid var(--hairline)' }}
                   >
                     <th className="px-6 py-3 sm:px-8">Loại gian hàng</th>
@@ -173,7 +181,7 @@ export default function PricingCreativeSection() {
                       <td className="px-6 py-3.5 align-top font-semibold text-[#0C1B14] sm:px-8">
                         {row.channel}
                       </td>
-                      <td className="px-4 py-3.5 align-top leading-relaxed text-[#465950]">
+                      <td className="px-4 py-3.5 align-top leading-relaxed text-[#33453D]">
                         {row.pricingStyle}
                       </td>
                       <td className="px-4 py-3.5 align-top">
@@ -181,7 +189,7 @@ export default function PricingCreativeSection() {
                           {row.diff}
                         </span>
                       </td>
-                      <td className="px-6 py-3.5 align-top leading-relaxed text-[#465950] sm:pr-8">
+                      <td className="px-6 py-3.5 align-top leading-relaxed text-[#33453D] sm:pr-8">
                         {row.note}
                       </td>
                     </tr>
@@ -196,16 +204,19 @@ export default function PricingCreativeSection() {
         <LiquidGlassCard interactive={false} className="print-avoid-break overflow-hidden p-0">
           <div className="flex flex-col justify-between gap-2 px-6 py-6 sm:flex-row sm:items-end sm:px-8">
             <div>
-              <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#136F43]">
-                Ma trận giá 5 nhóm SKU (Quy mô gian hàng)
+              <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#136F43]">
+                <span>Ma trận giá 5 nhóm SKU (Quy mô gian hàng)</span>
+                <span className="rounded-full border border-[#D99B26]/35 bg-[#FFF8DB] px-2 py-0.5 text-[10px] tracking-normal text-[#8A5A00]">
+                  Giả định mô hình
+                </span>
               </div>
               <h3 className="mt-1 font-display text-xl font-semibold tracking-tight text-[#0C1B14]">
                 Phễu giá chuyển đổi từ lon lẻ đến combo 2–3 lon
               </h3>
             </div>
             <div className="flex flex-col items-start gap-1 sm:items-end">
-              <span className="text-xs font-semibold text-[#136F43] tabular-nums">
-                Giá bán TB mục tiêu: 379.000đ/lon (COGS 295.000đ)
+              <span className="text-[13px] font-semibold text-[#C8102E] tabular-nums">
+                Giá TB: 379K/lon · COGS (giá vốn hàng bán): 295K
               </span>
               <span className="text-[11px] font-semibold text-[#136F43] md:hidden">
                 Vuốt ngang xem đủ 6 cột &rarr;
@@ -220,7 +231,7 @@ export default function PricingCreativeSection() {
             <table className="w-full min-w-[780px] text-left text-sm">
               <thead>
                 <tr
-                  className="bg-white/45 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#465950]"
+                  className="bg-white/45 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#33453D]"
                   style={{ borderBottom: '1px solid var(--hairline)' }}
                 >
                   <th className="px-6 py-3.5 sm:px-8">Nhóm SKU &amp; Quy cách</th>
@@ -245,9 +256,9 @@ export default function PricingCreativeSection() {
                     >
                       <td className="px-6 py-4 align-top sm:px-8">
                         <div className="font-semibold text-[#0C1B14]">{row.sku}</div>
-                        <div className="mt-0.5 text-xs text-[#465950]">{row.spec}</div>
+                        <div className="mt-0.5 text-xs text-[#33453D]">{row.spec}</div>
                       </td>
-                      <td className="px-4 py-4 align-top text-xs text-[#465950] line-through tabular-nums">
+                      <td className="px-4 py-4 align-top text-xs text-[#33453D] line-through tabular-nums">
                         {formatVND(row.listPrice)}
                       </td>
                       <td className="px-4 py-4 align-top font-display text-base font-semibold text-[#136F43] tabular-nums">
@@ -267,7 +278,7 @@ export default function PricingCreativeSection() {
                           {row.role}
                         </span>
                       </td>
-                      <td className="px-6 py-4 align-top text-xs leading-relaxed text-[#465950] sm:pr-8">
+                      <td className="px-6 py-4 align-top text-xs leading-relaxed text-[#33453D] sm:pr-8">
                         {row.note}
                       </td>
                     </tr>
@@ -310,7 +321,7 @@ export default function PricingCreativeSection() {
                       {promo.details.map((line) => (
                         <li
                           key={line}
-                          className="text-xs leading-relaxed text-[#465950]"
+                          className="text-[13.5px] leading-relaxed text-[#33453D]"
                         >
                           &bull; {line}
                         </li>
@@ -364,7 +375,7 @@ export default function PricingCreativeSection() {
                         <h4 className="mt-4 font-display text-base font-semibold tracking-tight text-[#0C1B14]">
                           {pol.title}
                         </h4>
-                        <p className="mt-2 text-xs leading-relaxed text-[#465950]">
+                        <p className="mt-2 text-[13.5px] leading-relaxed text-[#33453D]">
                           {pol.description}
                         </p>
                       </div>
@@ -403,7 +414,7 @@ export default function PricingCreativeSection() {
                             block: 'nearest'
                           })
                         }
-                        className="relative z-[1] inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold text-[#465950] transition-colors data-[state=active]:text-white sm:min-h-[36px] md:gap-1 md:px-2.5 md:text-[11px] lg:gap-1.5 lg:px-3.5 lg:text-xs"
+                        className="relative z-[1] inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold text-[#33453D] transition-colors data-[state=active]:text-white sm:min-h-[36px] md:gap-1 md:px-2.5 md:text-[11px] lg:gap-1.5 lg:px-3.5 lg:text-xs"
                       >
                         <Store className="h-3.5 w-3.5" strokeWidth={1.5} />
                         <span>Kế hoạch 3 Sàn</span>
@@ -419,7 +430,7 @@ export default function PricingCreativeSection() {
                             block: 'nearest'
                           })
                         }
-                        className="relative z-[1] inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold text-[#465950] transition-colors data-[state=active]:text-white sm:min-h-[36px] md:gap-1 md:px-2.5 md:text-[11px] lg:gap-1.5 lg:px-3.5 lg:text-xs"
+                        className="relative z-[1] inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold text-[#33453D] transition-colors data-[state=active]:text-white sm:min-h-[36px] md:gap-1 md:px-2.5 md:text-[11px] lg:gap-1.5 lg:px-3.5 lg:text-xs"
                       >
                         <Film className="h-3.5 w-3.5" strokeWidth={1.5} />
                         <span>Kịch bản Video 45s</span>
@@ -435,7 +446,7 @@ export default function PricingCreativeSection() {
                             block: 'nearest'
                           })
                         }
-                        className="relative z-[1] inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold text-[#465950] transition-colors data-[state=active]:text-white sm:min-h-[36px] md:gap-1 md:px-2.5 md:text-[11px] lg:gap-1.5 lg:px-3.5 lg:text-xs"
+                        className="relative z-[1] inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold text-[#33453D] transition-colors data-[state=active]:text-white sm:min-h-[36px] md:gap-1 md:px-2.5 md:text-[11px] lg:gap-1.5 lg:px-3.5 lg:text-xs"
                       >
                         <ImageIcon className="h-3.5 w-3.5" strokeWidth={1.5} />
                         <span>Poster chiến dịch</span>
@@ -451,7 +462,7 @@ export default function PricingCreativeSection() {
                             block: 'nearest'
                           })
                         }
-                        className="relative z-[1] inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold text-[#465950] transition-colors data-[state=active]:text-white sm:min-h-[36px] md:gap-1 md:px-2.5 md:text-[11px] lg:gap-1.5 lg:px-3.5 lg:text-xs"
+                        className="relative z-[1] inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold text-[#33453D] transition-colors data-[state=active]:text-white sm:min-h-[36px] md:gap-1 md:px-2.5 md:text-[11px] lg:gap-1.5 lg:px-3.5 lg:text-xs"
                       >
                         <Share2 className="h-3.5 w-3.5" strokeWidth={1.5} />
                         <span>Facebook &amp; TikTok</span>
@@ -467,7 +478,7 @@ export default function PricingCreativeSection() {
                             block: 'nearest'
                           })
                         }
-                        className="relative z-[1] inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold text-[#465950] transition-colors data-[state=active]:text-white sm:min-h-[36px] md:gap-1 md:px-2.5 md:text-[11px] lg:gap-1.5 lg:px-3.5 lg:text-xs"
+                        className="relative z-[1] inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold text-[#33453D] transition-colors data-[state=active]:text-white sm:min-h-[36px] md:gap-1 md:px-2.5 md:text-[11px] lg:gap-1.5 lg:px-3.5 lg:text-xs"
                       >
                         <MessageCircle className="h-3.5 w-3.5" strokeWidth={1.5} />
                         <span>Zalo OA tái mua</span>
@@ -494,7 +505,7 @@ export default function PricingCreativeSection() {
                           {pl.target}
                         </span>
                       </div>
-                      <ul className="mt-3 space-y-2 text-xs leading-relaxed text-[#465950]">
+                      <ul className="mt-3 space-y-2 text-xs leading-relaxed text-[#33453D]">
                         {pl.steps.map((step) => (
                           <li key={step} className="flex items-start gap-2">
                             <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#136F43]" strokeWidth={1.6} />
@@ -521,7 +532,7 @@ export default function PricingCreativeSection() {
                           <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#136F43] text-[10px] font-semibold text-white tabular-nums">
                             {idx + 1}
                           </span>
-                          <span className="leading-relaxed text-[#465950]">{step}</span>
+                          <span className="leading-relaxed text-[#33453D]">{step}</span>
                         </li>
                       ))}
                     </ol>
@@ -532,7 +543,7 @@ export default function PricingCreativeSection() {
                       <div className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#136F43]">
                         Chăm sóc khách hàng &amp; đánh giá
                       </div>
-                      <ul className="mt-3 space-y-2 text-xs leading-relaxed text-[#465950]">
+                      <ul className="mt-3 space-y-2 text-xs leading-relaxed text-[#33453D]">
                         {CSKH_AND_GROWTH.cskh.map((item) => (
                           <li key={item} className="flex items-start gap-2">
                             <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#136F43]" strokeWidth={1.8} />
@@ -546,7 +557,7 @@ export default function PricingCreativeSection() {
                       <div className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#C8102E]">
                         6 cách tăng traffic &amp; chuyển đổi
                       </div>
-                      <ul className="mt-3 space-y-2 text-xs leading-relaxed text-[#465950]">
+                      <ul className="mt-3 space-y-2 text-xs leading-relaxed text-[#33453D]">
                         {CSKH_AND_GROWTH.growth.map((item) => (
                           <li key={item} className="flex items-start gap-2">
                             <TrendingUp className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#C8102E]" strokeWidth={1.7} />
@@ -570,7 +581,7 @@ export default function PricingCreativeSection() {
                       <span className="flex h-7 w-7 items-center justify-center rounded-full border border-[#136F43]/25 bg-white text-[11px] font-semibold text-[#136F43] shadow-sm tabular-nums">
                         0{idx + 1}
                       </span>
-                      <span className="mt-1.5 text-[11px] font-semibold text-[#465950] tabular-nums">
+                      <span className="mt-1.5 text-[11px] font-semibold text-[#33453D] tabular-nums">
                         {sc.time}
                       </span>
                     </div>
@@ -591,7 +602,7 @@ export default function PricingCreativeSection() {
                           <div className="mt-2 font-display text-sm font-semibold text-[#0C1B14]">
                             {sc.phase}
                           </div>
-                          <p className="mt-2 text-xs leading-relaxed text-[#465950]">
+                          <p className="mt-2 text-xs leading-relaxed text-[#33453D]">
                             <strong className="font-semibold text-[#0C1B14]">Hình:</strong>{' '}
                             {sc.visual}
                           </p>
@@ -607,7 +618,7 @@ export default function PricingCreativeSection() {
                           <div className="font-semibold text-[#C8102E]">
                             Text: {sc.onScreenText}
                           </div>
-                          <div className="text-[#465950]">{sc.audio}</div>
+                          <div className="text-[#33453D]">{sc.audio}</div>
                         </div>
                       </div>
                     </StaggerItem>
@@ -642,17 +653,21 @@ export default function PricingCreativeSection() {
                       Công thức FDI sáng chế Mỹ. Tăng cân khỏe &ndash; Đề kháng vững.
                     </h4>
 
-                    <div className="relative my-5 aspect-[16/10] w-full overflow-hidden rounded-2xl border border-black/[0.07] bg-[#F2F7F4]">
+                    <div className="relative my-5 flex aspect-[16/10] w-full items-center justify-center overflow-hidden rounded-2xl border border-[#C8102E]/15 bg-gradient-to-br from-white via-[#FFF7F8] to-[#FFF8DB]/60 p-3">
+                      <div
+                        aria-hidden="true"
+                        className="hero-can-spotlight pointer-events-none absolute inset-4 rounded-full"
+                      />
                       <img
                         src={productImageSrc}
                         alt="Poster Nutifood GrowPLUS+ Đỏ công thức FDI"
-                        width={1200}
-                        height={900}
                         loading="lazy"
                         decoding="async"
-                        className="h-full w-full object-contain object-center pb-6 pt-2"
+                        className={`relative z-10 h-full w-auto ${
+                          customProductUrl ? 'object-cover' : 'product-drop-shadow object-contain pb-5'
+                        }`}
                       />
-                      <span className="liquid-glass-frosted absolute bottom-2.5 left-3 rounded-full px-3 py-1 text-[11px] font-semibold text-[#0C1B14]">
+                      <span className="liquid-glass-frosted absolute bottom-2.5 left-3 z-20 rounded-full px-3 py-1 text-[11px] font-semibold text-[#0C1B14]">
                         Lon 850g/900g &amp; Pha sẵn 110ml/180ml
                       </span>
                     </div>
@@ -721,7 +736,7 @@ export default function PricingCreativeSection() {
                           <div className="text-sm font-semibold text-[#0C1B14]">
                             {SOCIAL_POSTS.facebook.pageName}
                           </div>
-                          <div className="text-[11px] text-[#465950]">
+                          <div className="text-[11px] text-[#33453D]">
                             {SOCIAL_POSTS.facebook.time}
                           </div>
                         </div>
@@ -735,7 +750,7 @@ export default function PricingCreativeSection() {
                       {SOCIAL_POSTS.facebook.headline}
                     </h4>
 
-                    <div className="mt-3 space-y-2 text-xs leading-relaxed text-[#465950]">
+                    <div className="mt-3 space-y-2 text-xs leading-relaxed text-[#33453D]">
                       {SOCIAL_POSTS.facebook.body.map((paragraph) => (
                         <p key={paragraph}>{paragraph}</p>
                       ))}
@@ -746,7 +761,7 @@ export default function PricingCreativeSection() {
                     </div>
 
                     <div
-                      className="mt-4 flex flex-wrap items-center justify-between gap-3 pt-3 text-xs text-[#465950] tabular-nums"
+                      className="mt-4 flex flex-wrap items-center justify-between gap-3 pt-3 text-xs text-[#33453D] tabular-nums"
                       style={{ borderTop: '1px solid var(--hairline)' }}
                     >
                       <div className="flex items-center gap-4">
@@ -859,7 +874,7 @@ export default function PricingCreativeSection() {
                     <h4 className="mt-4 font-display text-2xl font-semibold tracking-tight text-[#0C1B14]">
                       Nhắc mua lại đúng chu kỳ 3–4 tuần/lon
                     </h4>
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#465950]">
+                    <p className="mt-2.5 text-sm leading-relaxed text-[#33453D]">
                       {ZALO_OA_FLOW.logicExplanation}
                     </p>
 
@@ -868,7 +883,7 @@ export default function PricingCreativeSection() {
                         <div className="whitespace-nowrap font-display text-[13px] font-semibold text-[#136F43] sm:text-xl">
                           3–4 tuần
                         </div>
-                        <div className="mt-1 text-[10px] text-[#465950] sm:text-[11px]">
+                        <div className="mt-1 text-[10px] text-[#33453D] sm:text-[11px]">
                           Chu kỳ 1 lon
                         </div>
                       </div>
@@ -876,7 +891,7 @@ export default function PricingCreativeSection() {
                         <div className="whitespace-nowrap font-display text-[13px] font-semibold text-[#0C1B14] sm:text-xl">
                           Ngày 21–25
                         </div>
-                        <div className="mt-1 text-[10px] text-[#465950] sm:text-[11px]">
+                        <div className="mt-1 text-[10px] text-[#33453D] sm:text-[11px]">
                           Gửi tin chăm sóc
                         </div>
                       </div>
@@ -884,7 +899,7 @@ export default function PricingCreativeSection() {
                         <div className="whitespace-nowrap font-display text-[13px] font-semibold text-[#C8102E] sm:text-xl">
                           &ge; 20%
                         </div>
-                        <div className="mt-1 text-[10px] text-[#465950] sm:text-[11px]">
+                        <div className="mt-1 text-[10px] text-[#33453D] sm:text-[11px]">
                           Khách quay lại
                         </div>
                       </div>
@@ -940,7 +955,7 @@ export default function PricingCreativeSection() {
                                 <div className="text-xs font-semibold leading-tight text-[#0C1B14]">
                                   {zaloOa.accountName}
                                 </div>
-                                <div className="text-[10px] text-[#465950]">
+                                <div className="text-[10px] text-[#33453D]">
                                   {zaloOa.messageTime}
                                 </div>
                               </div>
@@ -954,7 +969,7 @@ export default function PricingCreativeSection() {
                             <div className="text-xs font-semibold text-[#0C1B14]">
                               {zaloOa.greeting},
                             </div>
-                            <p className="mt-1.5 text-xs leading-relaxed text-[#465950]">
+                            <p className="mt-1.5 text-xs leading-relaxed text-[#33453D]">
                               {zaloOa.body}
                             </p>
 
@@ -1007,7 +1022,7 @@ export default function PricingCreativeSection() {
                                 >
                                   <div className="mt-3 flex items-center justify-between gap-2 rounded-xl border border-[#136F43]/25 bg-[#F2F7F4] px-3 py-2">
                                     <div>
-                                      <div className="text-[10px] text-[#465950]">
+                                      <div className="text-[10px] text-[#33453D]">
                                         Mã ưu đãi 20.000đ
                                       </div>
                                       <div className="font-display text-sm font-semibold tracking-wide text-[#136F43] tabular-nums">

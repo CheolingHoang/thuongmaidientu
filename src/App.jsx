@@ -192,7 +192,7 @@ function ReportContent() {
                   className="bg-white/40 px-5 py-8 backdrop-blur-lg sm:px-8"
                   style={{ borderTop: '1px solid rgba(255, 255, 255, 0.7)' }}
                 >
-                  <div className="mx-auto flex max-w-[1200px] flex-col items-start justify-between gap-3 text-xs text-[#465950] sm:flex-row sm:items-center">
+                  <div className="mx-auto flex max-w-[1200px] flex-col items-start justify-between gap-3 text-xs text-[#33453D] sm:flex-row sm:items-center">
                     <div className="flex flex-wrap items-center gap-2.5">
                       <img
                         src={`${import.meta.env.BASE_URL}images/nutifood-logo-sm.webp`}
