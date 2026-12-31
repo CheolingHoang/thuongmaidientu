@@ -56,7 +56,7 @@ export function LoginScreen({
 
   useEffect(() => {
     document.title = isAdminSurface
-      ? 'Quản Trị Nhóm Trưởng — Nutifood GrowPLUS+ Đỏ | BKC'
+      ? 'Trang Quản Trị — Nutifood GrowPLUS+ Đỏ | BKC'
       : 'Trang Thành Viên — Nhóm Nutifood GrowPLUS+ Đỏ | BKC';
     if (!isAdminSurface) {
       const params = new URLSearchParams(window.location.search);
@@ -167,8 +167,8 @@ export function LoginScreen({
             </h1>
             <p className="text-sm leading-relaxed text-slate-600">
               {isAdminSurface
-                ? 'Đăng nhập tài khoản Nhóm trưởng để kiểm tra 9 đầu việc, phản hồi chỉnh sửa, mở khóa nhiệm vụ và xuất dữ liệu.'
-                : 'Chọn tên của bạn hoặc nhập Email và Mật khẩu nhóm trưởng gửi qua Zalo để nhận nhiệm vụ và nộp bài nhé.'}
+                ? 'Đăng nhập tài khoản Quản trị để kiểm tra 9 đầu việc, phản hồi chỉnh sửa, mở khóa nhiệm vụ và xuất dữ liệu.'
+                : 'Chọn tên của bạn hoặc nhập Email và Mật khẩu quản trị gửi qua Zalo để nhận nhiệm vụ và nộp bài nhé.'}
             </p>
           </div>
 
@@ -205,7 +205,7 @@ export function LoginScreen({
                 htmlFor="login-email"
                 className="mb-1.5 block text-xs font-semibold text-[#0C1B14]"
               >
-                {isAdminSurface ? 'Email Nhóm trưởng' : 'Email thành viên'}
+                {isAdminSurface ? 'Email Quản trị' : 'Email thành viên'}
               </label>
               <div className="relative">
                 <Mail
@@ -247,7 +247,7 @@ export function LoginScreen({
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder={
-                    isAdminSurface ? 'Nhập mật khẩu Nhóm trưởng' : 'Nhập mật khẩu được cấp'
+                    isAdminSurface ? 'Nhập mật khẩu Quản trị' : 'Nhập mật khẩu được cấp'
                   }
                   className="min-h-[48px] w-full rounded-xl border border-emerald-900/10 bg-[#F9FCFA] py-3 pl-10 pr-12 text-base text-[#0C1B14] transition-colors focus:border-[#0F5E3C] focus:bg-white focus:outline-none sm:text-sm"
                 />

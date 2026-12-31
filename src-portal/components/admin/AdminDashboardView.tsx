@@ -272,7 +272,7 @@ export function AdminDashboardView({
       idx + 1,
       item.user.name,
       item.user.mssv,
-      item.user.role === 'admin' ? 'Nhóm trưởng' : 'Thành viên',
+      item.user.role === 'admin' ? 'Quản trị' : 'Thành viên',
       item.assignedTask ? item.assignedTask.title : 'Điều phối & Website chính',
       item.assignedTask ? item.assignedTask.status : 'approved',
       item.percentage.toFixed(1)
@@ -441,7 +441,7 @@ export function AdminDashboardView({
                 <div className="flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0C1B14]">
                     <Link2 className="h-3.5 w-3.5 text-[#0F5E3C]" strokeWidth={1.7} />
-                    <span>Link Trang Quản trị (Chỉ dành cho Nhóm trưởng)</span>
+                    <span>Link Trang Quản trị (Chỉ dành cho Quản trị)</span>
                   </span>
                   <button
                     type="button"
@@ -500,7 +500,7 @@ export function AdminDashboardView({
                               : 'bg-[#EAF5EE] text-[#0F5E3C]'
                           }`}
                         >
-                          {entry.user.role === 'admin' ? 'Nhóm trưởng' : 'Thành viên'}
+                          {entry.user.role === 'admin' ? 'Quản trị' : 'Thành viên'}
                         </span>
                       </div>
                       <p className="truncate text-xs text-slate-500">

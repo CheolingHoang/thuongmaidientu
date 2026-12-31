@@ -108,7 +108,7 @@ export function SeedAccountsModal({
             {mode === 'firebase' && isFirebaseConfigured && (
               <div className="mt-3">
                 <label className="mb-1 block text-[11px] font-medium text-slate-600">
-                  Mật khẩu nhóm trưởng khi khởi tạo
+                  Mật khẩu quản trị khi khởi tạo
                 </label>
                 <input
                   type="text"
@@ -146,7 +146,7 @@ export function SeedAccountsModal({
                     {acc.role === 'admin' && (
                       <span className="inline-flex items-center gap-0.5 rounded-full bg-[#0F5E3C] px-2 py-0.5 text-[10px] font-medium text-white">
                         <ShieldCheck className="h-2.5 w-2.5" strokeWidth={1.8} />
-                        <span>Nhóm trưởng</span>
+                        <span>Quản trị</span>
                       </span>
                     )}
                   </div>

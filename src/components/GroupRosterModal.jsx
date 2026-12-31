@@ -8,7 +8,6 @@ import {
   GraduationCap,
   ListChecks,
   PieChart,
-  ShieldCheck,
   Sparkles,
   TrendingUp,
   Users,
@@ -320,7 +319,7 @@ export default function GroupRosterModal({ isOpen, onClose }) {
                   <div className="rounded-xl border border-black/10 bg-white/80 px-3.5 py-2.5">
                     <div className="text-[11px] text-[#33453D]">Cơ cấu nhân sự</div>
                     <div className="mt-0.5 text-xs font-semibold leading-snug text-[#0C1B14] tabular-nums">
-                      {members.length} thành viên &middot; 1 Nhóm trưởng &amp; 9 chuyên đề
+                      {members.length} thành viên &middot; 9 chuyên đề kế hoạch TMĐT
                     </div>
                   </div>
                 </div>
@@ -546,12 +545,6 @@ export default function GroupRosterModal({ isOpen, onClose }) {
                                   <span className="text-sm font-semibold text-[#0C1B14]">
                                     {member.name}
                                   </span>
-                                  {member.role === 'admin' && (
-                                    <span className="inline-flex items-center gap-1 rounded-full bg-[#136F43] px-2 py-0.5 text-[10px] font-semibold text-white">
-                                      <ShieldCheck className="h-3 w-3" strokeWidth={1.7} />
-                                      <span>Nhóm trưởng</span>
-                                    </span>
-                                  )}
                                   <span className="text-[11px] text-[#33453D] tabular-nums">
                                     MSSV: {member.mssv}
                                   </span>

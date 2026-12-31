@@ -184,7 +184,7 @@ export function TaskSubmissionWorkspace({
       setLastSavedAt(formatClockTime(new Date()));
       onNotify(
         'success',
-        'Đã gửi bài cho nhóm trưởng Hoàng Trọng Tín xem duyệt!'
+        'Đã gửi bài thành công để xem duyệt!'
       );
     } catch (err) {
       onNotify(
@@ -208,7 +208,7 @@ export function TaskSubmissionWorkspace({
       if (task.status === 'needs_revision') {
         await saveTaskSubmissions(mode, task.id, latestDraftRef.current, 'submitted');
       }
-      onNotify('success', 'Đã báo nhóm trưởng rằng bạn đã chỉnh sửa xong.');
+      onNotify('success', 'Đã báo cập nhật chỉnh sửa xong.');
     } catch (err) {
       onNotify(
         'error',
@@ -231,7 +231,7 @@ export function TaskSubmissionWorkspace({
               />
               <div className="space-y-1.5">
                 <h3 className="text-sm font-semibold text-amber-950">
-                  Nhóm trưởng góp ý cần chỉnh sửa thêm:
+                  Góp ý cần chỉnh sửa thêm:
                 </h3>
                 {unresolvedRevisions.length > 0 ? (
                   <ul className="space-y-1 text-sm leading-relaxed text-amber-900">
@@ -340,7 +340,7 @@ export function TaskSubmissionWorkspace({
               Hoàn tất phần việc của bạn?
             </p>
             <p className="text-xs text-slate-500">
-              Bạn có thể gửi ngay khi xong để nhóm trưởng xem và góp ý sớm.
+              Bạn có thể gửi ngay khi xong để xem và góp ý sớm.
             </p>
           </div>
           <button
@@ -351,7 +351,7 @@ export function TaskSubmissionWorkspace({
           >
             <Send className="h-4 w-4" strokeWidth={1.8} />
             <span>
-              {submitting ? 'Đang gửi bài...' : 'Gửi nhóm trưởng duyệt'}
+              {submitting ? 'Đang gửi bài...' : 'Gửi duyệt bài'}
             </span>
           </button>
         </div>

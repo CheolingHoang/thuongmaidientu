@@ -143,7 +143,7 @@ export const DEFAULT_GROUP_INFO = {
       id: 10,
       name: 'Hoàng Trọng Tín',
       mssv: '23000063',
-      role: 'Nhóm trưởng · Thiết kế Website Báo cáo & Điều phối tổng thể',
+      role: 'Thiết kế Website Báo cáo & Tổng hợp nội dung',
       tasks: 'Tổng hợp 9 chuyên đề, xây dựng website báo cáo và đồng bộ số liệu quy mô shop (159,18 Tr / 420 lon)'
     }
   ]

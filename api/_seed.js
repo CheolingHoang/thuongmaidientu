@@ -24,7 +24,7 @@ export const PRESET_TEAM_ACCOUNTS = [
     phone: '',
     role: 'admin',
     basePoints: 8,
-    note: 'Nhóm trưởng · Thiết kế Website Báo cáo & Điều phối tổng thể 9 chuyên đề'
+    note: 'Thiết kế Website Báo cáo & Tổng hợp 9 chuyên đề'
   },
   {
     uid: 'user-member-01',

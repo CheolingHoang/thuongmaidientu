@@ -59,7 +59,7 @@ export function ClaimConfirmModal({
         </div>
 
         <p className="mt-4 text-xs leading-relaxed text-slate-500">
-          Sau khi đồng ý, hệ thống sẽ giữ riêng phần việc này cho bạn để không ai chọn trùng. Nếu lỡ chọn nhầm, bạn cứ nhắn nhóm trưởng Hoàng Trọng Tín đổi lại giúp nhé.
+          Sau khi đồng ý, hệ thống sẽ giữ riêng phần việc này cho bạn để không ai chọn trùng. Nếu lỡ chọn nhầm, bạn cứ nhắn Hoàng Trọng Tín đổi lại giúp nhé.
         </p>
 
         <div className="mt-6 flex flex-col-reverse gap-2.5 sm:flex-row sm:justify-end">

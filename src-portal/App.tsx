@@ -57,7 +57,7 @@ export default function App() {
 
   useEffect(() => {
     if (surface === 'admin') {
-      document.title = 'Quản Trị Nhóm Trưởng — Nutifood GrowPLUS+ Đỏ | BKC';
+      document.title = 'Trang Quản Trị — Nutifood GrowPLUS+ Đỏ | BKC';
     } else {
       document.title = 'Trang Thành Viên — Nhóm Nutifood GrowPLUS+ Đỏ | BKC';
     }
@@ -123,7 +123,7 @@ export default function App() {
             <Users className="h-6 w-6" strokeWidth={1.7} />
           </div>
           <h1 className="mt-4 text-xl font-bold text-[#0C1B14]">
-            Đây là trang dành riêng cho Nhóm trưởng
+            Đây là trang dành riêng cho Quản trị
           </h1>
           <p className="mt-2 text-sm text-slate-600">
             Bạn đang đăng nhập bằng tài khoản Thành viên ({currentUser.name}). Vui lòng mở Trang Thành viên để làm và nộp bài của bạn.
@@ -158,7 +158,7 @@ export default function App() {
             <ShieldCheck className="h-6 w-6" strokeWidth={1.7} />
           </div>
           <h1 className="mt-4 text-xl font-bold text-[#0C1B14]">
-            Bạn đang dùng tài khoản Nhóm trưởng
+            Bạn đang dùng tài khoản Quản trị
           </h1>
           <p className="mt-2 text-sm text-slate-600">
             Đây là Trang Thành viên. Bạn có thể chuyển sang Trang Quản trị để duyệt bài hoặc đăng xuất để đăng nhập bằng tài khoản thành viên.

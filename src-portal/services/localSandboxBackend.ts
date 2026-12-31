@@ -537,7 +537,7 @@ export async function demoUpdateMemberAccount(
   if (target.role === 'admin' && nextRole === 'member') {
     const adminCount = state.users.filter((u) => u.role === 'admin').length;
     if (adminCount <= 1) {
-      throw new Error('Không thể hạ quyền Nhóm trưởng duy nhất.');
+      throw new Error('Không thể hạ quyền Quản trị duy nhất.');
     }
   }
 
@@ -594,7 +594,7 @@ export async function demoDeleteMemberAccount(uid: string): Promise<void> {
   if (target.role === 'admin') {
     const adminCount = state.users.filter((u) => u.role === 'admin').length;
     if (adminCount <= 1) {
-      throw new Error('Không thể xóa Nhóm trưởng duy nhất.');
+      throw new Error('Không thể xóa Quản trị duy nhất.');
     }
   }
   const nextPasswords = { ...state.passwords };

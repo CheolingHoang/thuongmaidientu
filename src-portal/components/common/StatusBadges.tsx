@@ -59,7 +59,7 @@ const STATUS_CONFIG: Record<
     dotClass: 'bg-[#157347]'
   },
   submitted: {
-    label: 'Chờ nhóm trưởng xem',
+    label: 'Chờ duyệt bài',
     badgeClass: 'bg-amber-50 text-[#B45309]',
     dotClass: 'bg-[#D97706]'
   },

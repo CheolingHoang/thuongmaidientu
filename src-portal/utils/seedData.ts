@@ -32,7 +32,7 @@ export const PRESET_TEAM_ACCOUNTS: PresetAccountCredential[] = [
     phone: '',
     role: 'admin',
     basePoints: 8,
-    note: 'Nhóm trưởng · Thiết kế Website Báo cáo & Điều phối tổng thể 9 chuyên đề'
+    note: 'Thiết kế Website Báo cáo & Tổng hợp 9 chuyên đề'
   },
   {
     uid: 'user-member-01',
@@ -645,7 +645,7 @@ export function createInitialFeedbacks(nowIso: string): Record<string, FeedbackI
     });
   };
 
-  // Nhóm trưởng xác nhận & phản hồi điều phối (2 lượt hợp lệ → +1 đ)
+  // Xác nhận & phản hồi điều phối (2 lượt hợp lệ → +1 đ)
   add('fb-admin-1', 'task-01', 'user-admin-tin', 'Hoàng Trọng Tín', 'admin', 'Đã kiểm duyệt và đưa Phần 1 lên giao diện trang chính.');
   add('fb-admin-2', 'task-08', 'user-admin-tin', 'Hoàng Trọng Tín', 'admin', 'Đã đồng bộ bộ số liệu 159,18 Tr / 420 lon trên toàn website.');
 

@@ -211,7 +211,7 @@ export async function POST(request: Request): Promise<Response> {
         return jsonResponse(
           {
             ok: false,
-            error: 'Tài khoản Nhóm trưởng vui lòng đăng nhập tại trang Quản trị riêng.'
+            error: 'Tài khoản Quản trị vui lòng đăng nhập tại trang Quản trị riêng.'
           },
           403
         );
@@ -220,7 +220,7 @@ export async function POST(request: Request): Promise<Response> {
         return jsonResponse(
           {
             ok: false,
-            error: 'Trang này chỉ dành cho Nhóm trưởng. Thành viên vui lòng đăng nhập ở Trang Thành viên.'
+            error: 'Trang này chỉ dành cho Quản trị. Thành viên vui lòng đăng nhập ở Trang Thành viên.'
           },
           403
         );
@@ -341,7 +341,7 @@ export async function POST(request: Request): Promise<Response> {
 
     if (action === 'update_status') {
       if (actor.role !== 'admin') {
-        return jsonResponse({ ok: false, error: 'Chỉ Nhóm trưởng được duyệt trạng thái.' }, 403);
+        return jsonResponse({ ok: false, error: 'Chỉ Quản trị được duyệt trạng thái.' }, 403);
       }
       const taskId = String(body.taskId || '');
       const status = String(body.status || 'in_progress') as TaskStatus;
@@ -358,7 +358,7 @@ export async function POST(request: Request): Promise<Response> {
 
     if (action === 'update_task_meta') {
       if (actor.role !== 'admin') {
-        return jsonResponse({ ok: false, error: 'Chỉ Nhóm trưởng được sửa đề bài.' }, 403);
+        return jsonResponse({ ok: false, error: 'Chỉ Quản trị được sửa đề bài.' }, 403);
       }
       const taskId = String(body.taskId || '');
       const patch = body.patch as Pick<
@@ -378,7 +378,7 @@ export async function POST(request: Request): Promise<Response> {
 
     if (action === 'unlock_reassign') {
       if (actor.role !== 'admin') {
-        return jsonResponse({ ok: false, error: 'Chỉ Nhóm trưởng được mở khóa nhiệm vụ.' }, 403);
+        return jsonResponse({ ok: false, error: 'Chỉ Quản trị được mở khóa nhiệm vụ.' }, 403);
       }
       const taskId = String(body.taskId || '');
       const newAssigneeUid = body.newAssigneeUid ? String(body.newAssigneeUid) : null;
@@ -538,7 +538,7 @@ export async function POST(request: Request): Promise<Response> {
 
     if (action === 'update_scoring') {
       if (actor.role !== 'admin') {
-        return jsonResponse({ ok: false, error: 'Chỉ Nhóm trưởng được chỉnh điểm.' }, 403);
+        return jsonResponse({ ok: false, error: 'Chỉ Quản trị được chỉnh điểm.' }, 403);
       }
       const targetUid = String(body.uid || '');
       const patch = body.patch as {
@@ -559,7 +559,7 @@ export async function POST(request: Request): Promise<Response> {
 
     if (action === 'update_weights') {
       if (actor.role !== 'admin') {
-        return jsonResponse({ ok: false, error: 'Chỉ Nhóm trưởng được đổi công thức điểm.' }, 403);
+        return jsonResponse({ ok: false, error: 'Chỉ Quản trị được đổi công thức điểm.' }, 403);
       }
       const settings = body.settings as ScoringSettings;
       const nextState: PersistedPortalState = {
@@ -573,7 +573,7 @@ export async function POST(request: Request): Promise<Response> {
 
     if (action === 'create_member') {
       if (actor.role !== 'admin') {
-        return jsonResponse({ ok: false, error: 'Chỉ Nhóm trưởng được thêm thành viên.' }, 403);
+        return jsonResponse({ ok: false, error: 'Chỉ Quản trị được thêm thành viên.' }, 403);
       }
       const params = body.params as {
         name: string;
@@ -618,7 +618,7 @@ export async function POST(request: Request): Promise<Response> {
     if (action === 'update_member') {
       if (actor.role !== 'admin') {
         return jsonResponse(
-          { ok: false, error: 'Chỉ Nhóm trưởng được chỉnh sửa tài khoản thành viên.' },
+          { ok: false, error: 'Chỉ Quản trị được chỉnh sửa tài khoản thành viên.' },
           403
         );
       }
@@ -656,7 +656,7 @@ export async function POST(request: Request): Promise<Response> {
         const adminCount = state.users.filter((u) => u.role === 'admin').length;
         if (adminCount <= 1) {
           return jsonResponse(
-            { ok: false, error: 'Không thể hạ quyền Nhóm trưởng duy nhất.' },
+            { ok: false, error: 'Không thể hạ quyền Quản trị duy nhất.' },
             400
           );
         }
@@ -716,7 +716,7 @@ export async function POST(request: Request): Promise<Response> {
     if (action === 'delete_member') {
       if (actor.role !== 'admin') {
         return jsonResponse(
-          { ok: false, error: 'Chỉ Nhóm trưởng được xóa tài khoản thành viên.' },
+          { ok: false, error: 'Chỉ Quản trị được xóa tài khoản thành viên.' },
           403
         );
       }
@@ -735,7 +735,7 @@ export async function POST(request: Request): Promise<Response> {
         const adminCount = state.users.filter((u) => u.role === 'admin').length;
         if (adminCount <= 1) {
           return jsonResponse(
-            { ok: false, error: 'Không thể xóa Nhóm trưởng duy nhất.' },
+            { ok: false, error: 'Không thể xóa Quản trị duy nhất.' },
             400
           );
         }
@@ -769,7 +769,7 @@ export async function POST(request: Request): Promise<Response> {
     if (action === 'update_site_content') {
       if (actor.role !== 'admin') {
         return jsonResponse(
-          { ok: false, error: 'Chỉ Nhóm trưởng được chỉnh sửa nội dung trang chính.' },
+          { ok: false, error: 'Chỉ Quản trị được chỉnh sửa nội dung trang chính.' },
           403
         );
       }
@@ -797,7 +797,7 @@ export async function POST(request: Request): Promise<Response> {
 
     if (action === 'reset_seed') {
       if (actor.role !== 'admin') {
-        return jsonResponse({ ok: false, error: 'Chỉ Nhóm trưởng được đồng bộ danh sách.' }, 403);
+        return jsonResponse({ ok: false, error: 'Chỉ Quản trị được đồng bộ danh sách.' }, 403);
       }
       const resetMode = String(body.mode || 'sync');
       if (resetMode === 'reset') {

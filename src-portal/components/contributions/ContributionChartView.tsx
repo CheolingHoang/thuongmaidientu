@@ -47,9 +47,9 @@ function getStatusDescription(item: MemberContributionBreakdown): string {
     case 'approved':
       return 'Đã hoàn thành nhiệm vụ được giao';
     case 'submitted':
-      return 'Đã gửi bài, đang chờ nhóm trưởng xem duyệt';
+      return 'Đã gửi bài, đang chờ xem duyệt';
     case 'needs_revision':
-      return 'Đang chỉnh sửa thêm theo góp ý của nhóm trưởng';
+      return 'Đang chỉnh sửa thêm theo góp ý';
     default:
       return 'Đang thực hiện phần việc đã nhận';
   }
@@ -218,7 +218,7 @@ export function ContributionChartView({
                       className="mt-0.5 h-3.5 w-3.5 shrink-0"
                       strokeWidth={1.8}
                     />
-                    <span>Được nhóm trưởng ghi nhận thêm nhờ bài làm chất lượng</span>
+                    <span>Được ghi nhận thêm nhờ bài làm chất lượng</span>
                   </p>
                 )}
               </div>
@@ -269,11 +269,6 @@ export function ContributionChartView({
                         <span className="truncate text-sm font-semibold text-[#0C1B14]">
                           {item.user.name}
                         </span>
-                        {item.user.role === 'admin' && (
-                          <span className="rounded-full bg-[#0F5E3C] px-2 py-0.5 text-[10px] font-medium text-white">
-                            Nhóm trưởng
-                          </span>
-                        )}
                         {isMe && (
                           <span className="rounded-full bg-white px-2 py-0.5 text-[10px] font-semibold text-[#0F5E3C]">
                             Bạn

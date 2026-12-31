@@ -149,11 +149,11 @@ export async function signInPortal(
     const profile = await firebaseSignIn(email, password);
     if (surface === 'member' && profile.role === 'admin') {
       await firebaseSignOut();
-      throw new Error('Tài khoản Nhóm trưởng vui lòng đăng nhập tại trang Quản trị riêng.');
+      throw new Error('Tài khoản Quản trị vui lòng đăng nhập tại trang Quản trị riêng.');
     }
     if (surface === 'admin' && profile.role !== 'admin') {
       await firebaseSignOut();
-      throw new Error('Trang này chỉ dành cho Nhóm trưởng. Thành viên vui lòng đăng nhập ở Trang Thành viên.');
+      throw new Error('Trang này chỉ dành cho Quản trị. Thành viên vui lòng đăng nhập ở Trang Thành viên.');
     }
     return profile;
   }
@@ -163,11 +163,11 @@ export async function signInPortal(
   const profile = await demoSignIn(email, password);
   if (surface === 'member' && profile.role === 'admin') {
     await demoSignOut();
-    throw new Error('Tài khoản Nhóm trưởng vui lòng đăng nhập tại trang Quản trị riêng.');
+    throw new Error('Tài khoản Quản trị vui lòng đăng nhập tại trang Quản trị riêng.');
   }
   if (surface === 'admin' && profile.role !== 'admin') {
     await demoSignOut();
-    throw new Error('Trang này chỉ dành cho Nhóm trưởng. Thành viên vui lòng đăng nhập ở Trang Thành viên.');
+    throw new Error('Trang này chỉ dành cho Quản trị. Thành viên vui lòng đăng nhập ở Trang Thành viên.');
   }
   return profile;
 }

@@ -67,7 +67,7 @@ export function FeedbackThreadPanel({
         <div className="flex items-center gap-2">
           <MessageCircle className="h-4 w-4 text-[#0F5E3C]" strokeWidth={1.8} />
           <h3 className="text-sm font-semibold text-[#0C1B14]">
-            Trao đổi với nhóm trưởng
+            Trao đổi &amp; góp ý bài làm
           </h3>
         </div>
         {feedbacks.length > 0 && (
@@ -80,7 +80,7 @@ export function FeedbackThreadPanel({
       <div className="my-4 max-h-[340px] flex-1 space-y-3.5 overflow-y-auto pr-1">
         {feedbacks.length === 0 ? (
           <div className="rounded-2xl bg-[#F4FAF6] px-4 py-6 text-center text-xs leading-relaxed text-slate-500">
-            Chưa có tin nhắn nào. Nếu bạn thắc mắc cách làm hoặc muốn báo đã xong, hãy nhắn ngay cho nhóm trưởng tại đây nhé.
+            Chưa có tin nhắn nào. Nếu bạn thắc mắc cách làm hoặc muốn báo đã xong, hãy nhắn tại đây nhé.
           </div>
         ) : (
           feedbacks.map((fb) => {
@@ -118,7 +118,7 @@ export function FeedbackThreadPanel({
                     </span>
                     {isSenderLeader && (
                       <span className="rounded-full bg-[#EAF5EE] px-2 py-0.5 text-[10px] font-semibold text-[#0F5E3C]">
-                        Nhóm trưởng
+                        Quản trị
                       </span>
                     )}
                     <span className="text-slate-400">
@@ -169,7 +169,7 @@ export function FeedbackThreadPanel({
             placeholder={
               isLeader
                 ? 'Nhắn góp ý hoặc lời khen cho thành viên...'
-                : 'Nhập tin nhắn hỏi nhóm trưởng...'
+                : 'Nhập tin nhắn trao đổi...'
             }
             className="min-h-[48px] flex-1 rounded-2xl border border-emerald-900/10 bg-[#F9FCFA] px-4 py-2.5 text-base text-[#0C1B14] focus:border-[#0F5E3C] focus:bg-white focus:outline-none sm:text-sm"
           />

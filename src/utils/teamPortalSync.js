@@ -8,7 +8,7 @@ export const ACADEMIC_INFO = {
   faculty: 'Khoa Kinh tế',
   subject: 'Thương mại điện tử',
   academicYear: '2025 – 2028',
-  teamScale: '10 thành viên · 1 Nhóm trưởng & 9 chuyên đề kế hoạch TMĐT'
+  teamScale: '10 thành viên · 9 chuyên đề kế hoạch TMĐT'
 };
 
 export const CONTRIBUTION_PALETTE = [
@@ -33,7 +33,7 @@ export const DEFAULT_WEIGHTS = {
 };
 
 const ROLE_LABELS_BY_UID = {
-  'user-admin-tin': 'Nhóm trưởng & Thiết kế Website Báo cáo',
+  'user-admin-tin': 'Thiết kế Website Báo cáo',
   'user-member-01': 'Tổng quan đề tài',
   'user-member-02': 'Thương hiệu & Sản phẩm',
   'user-member-03': 'Phân tích thị trường & Khách hàng',
@@ -52,7 +52,7 @@ export const FALLBACK_MEMBERS = [
     mssv: '23000063',
     avatarUrl: '',
     role: 'admin',
-    roleLabel: 'Nhóm trưởng & Thiết kế Website Báo cáo',
+    roleLabel: 'Thiết kế Website Báo cáo',
     taskId: 'lead-coordination',
     taskOrder: 0,
     taskCode: 'ĐP 00',
@@ -455,9 +455,11 @@ function normalizeMembersWithStats(rawList) {
       avatarUrl: String(item.avatarUrl || ''),
       role: isAdmin ? 'admin' : 'member',
       roleLabel:
-        item.roleLabel ||
-        ROLE_LABELS_BY_UID[item.uid] ||
-        (isAdmin ? 'Nhóm trưởng & Điều phối' : 'Thành viên chuyên môn'),
+        String(
+          item.roleLabel ||
+            ROLE_LABELS_BY_UID[item.uid] ||
+            (isAdmin ? 'Thiết kế Website & Tổng hợp' : 'Thành viên chuyên môn')
+        ).replace(/^Nhóm trưởng\s*[&·-]\s*/i, ''),
       taskId: item.taskId || null,
       taskOrder: item.taskOrder ?? null,
       taskCode: buildTaskCode(item),

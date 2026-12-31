@@ -191,7 +191,7 @@ export function MemberEditModal({
                 className="min-h-[42px] w-full rounded-xl border border-emerald-900/10 bg-[#F9FCFA] px-3 text-sm text-[#0C1B14] focus:border-[#0F5E3C] focus:bg-white focus:outline-none"
               >
                 <option value="member">Thành viên</option>
-                <option value="admin">Nhóm trưởng (Admin)</option>
+                <option value="admin">Quản trị (Admin)</option>
               </select>
             </label>
 
