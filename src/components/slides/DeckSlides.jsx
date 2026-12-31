@@ -375,7 +375,7 @@ export function buildDeckSlides(content) {
           sectionTag="Bìa trình chiếu"
           slideIndex={slideIndex}
           totalSlides={totalSlides}
-          footerText={`${academic.school || 'BKC'} · ${academic.faculty || 'Khoa Kinh tế'}`}
+          footerText={`${academic.school || 'BKC'} · ${academic.faculty || 'Khoa Công nghệ thông tin'}`}
         >
           <div className="grid h-full grid-cols-12 items-center gap-10">
             <div className="col-span-7 flex flex-col justify-center">

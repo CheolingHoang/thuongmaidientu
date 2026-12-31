@@ -5,10 +5,9 @@ const PORTAL_SYNC_CHANNEL = 'nutifood_growplus_portal_sync_v1';
 
 export const ACADEMIC_INFO = {
   school: 'Trường Cao đẳng Bách Khoa Sài Gòn (BKC)',
-  faculty: 'Khoa Kinh tế',
+  faculty: 'Khoa Công nghệ thông tin',
   subject: 'Thương mại điện tử',
-  academicYear: '2025 – 2028',
-  teamScale: '10 thành viên · 9 chuyên đề kế hoạch TMĐT'
+  academicYear: '2025 – 2028'
 };
 
 export const CONTRIBUTION_PALETTE = [

@@ -101,6 +101,7 @@ export default function GroupRosterModal({ isOpen, onClose }) {
   const [hoveredUid, setHoveredUid] = useState(null);
   const [expandedUid, setExpandedUid] = useState(null);
   const [expandAll, setExpandAll] = useState(false);
+  const [mobileTab, setMobileTab] = useState('members');
 
   const dialogRef = useRef(null);
   const closeBtnRef = useRef(null);
@@ -121,6 +122,7 @@ export default function GroupRosterModal({ isOpen, onClose }) {
     if (!isOpen) {
       setHoveredUid(null);
       setExpandAll(false);
+      setMobileTab('members');
     }
   }, [isOpen]);
 
@@ -214,6 +216,7 @@ export default function GroupRosterModal({ isOpen, onClose }) {
   const selectMember = (uid) => {
     setSelectedUid(uid);
     setExpandedUid(uid);
+    setMobileTab('members');
   };
 
   const toggleMemberCard = (uid) => {
@@ -264,67 +267,62 @@ export default function GroupRosterModal({ isOpen, onClose }) {
               transform: hiddenTransform,
               transition: sheetOutTransition
             }}
-            className="relative z-10 flex h-full w-full max-w-4xl flex-col border-l border-white/75 bg-white/90 shadow-2xl backdrop-blur-2xl"
+            className="relative z-10 h-[100dvh] w-full max-w-4xl overflow-y-auto overscroll-contain border-l border-white/75 bg-[#F8FAF9] shadow-2xl"
           >
             <div
-              className="flex items-start justify-between gap-3 border-b border-black/10 bg-[#136F43] px-5 pb-4 text-white sm:items-center sm:px-6"
-              style={{ paddingTop: 'max(1rem, env(safe-area-inset-top))' }}
+              className="sticky top-0 z-20 flex items-center justify-between gap-2 border-b border-black/10 bg-[#136F43] px-4 pb-2.5 text-white sm:px-6 sm:pb-3.5"
+              style={{ paddingTop: 'max(0.625rem, env(safe-area-inset-top))' }}
             >
-              <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-center gap-2">
-                  <Users className="h-5 w-5 shrink-0 text-emerald-100" strokeWidth={1.5} />
-                  <h3 className="font-display text-base font-semibold">
-                    Phân tích đóng góp &amp; Nhiệm vụ thành viên
-                  </h3>
-                  <span
-                    className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${sourceBadge.badgeClass}`}
-                  >
-                    {loading ? 'Đang cập nhật dữ liệu...' : sourceBadge.label}
-                  </span>
-                </div>
-                <p className="mt-1 text-xs text-emerald-100/95">
-                  Tổng hợp tỷ lệ đóng góp, vai trò và nhiệm vụ phụ trách của {members.length} thành viên
-                </p>
+              <div className="flex min-w-0 flex-1 items-center gap-2">
+                <Users className="h-4 w-4 shrink-0 text-emerald-100 sm:h-5 sm:w-5" strokeWidth={1.6} />
+                <h3 className="truncate font-display text-[15px] font-semibold sm:text-base">
+                  <span className="sm:hidden">Thành viên nhóm ({members.length})</span>
+                  <span className="hidden sm:inline">Phân tích đóng góp &amp; Nhiệm vụ thành viên</span>
+                </h3>
+                <span
+                  className={`hidden shrink-0 items-center rounded-full border px-2.5 py-0.5 text-[11px] font-semibold sm:inline-flex ${sourceBadge.badgeClass}`}
+                >
+                  {loading ? 'Đang cập nhật dữ liệu...' : sourceBadge.label}
+                </span>
               </div>
               <Button
                 ref={closeBtnRef}
                 type="button"
                 onClick={onClose}
-                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white transition-colors hover:bg-white/25"
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white transition-colors hover:bg-white/25"
                 aria-label="Đóng cửa sổ"
               >
-                <X className="h-4 w-4" strokeWidth={1.5} />
+                <X className="h-4 w-4" strokeWidth={1.8} />
               </Button>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-4 sm:p-6">
-              <div className="liquid-glass-surface mb-5 rounded-2xl p-4">
-                <div className="mb-3 flex items-center gap-2 text-xs font-semibold text-[#0C1B14]">
-                  <GraduationCap className="h-4 w-4 text-[#136F43]" strokeWidth={1.5} />
-                  <span>Thông tin học phần</span>
+            <div className="p-3.5 sm:p-6">
+              <div className="mb-4 rounded-2xl border border-black/[0.08] bg-white p-3 shadow-sm sm:mb-5 sm:p-4">
+                <div className="mb-2 flex items-center justify-between gap-2 text-xs font-semibold text-[#0C1B14]">
+                  <span className="inline-flex items-center gap-1.5">
+                    <GraduationCap className="h-4 w-4 text-[#136F43]" strokeWidth={1.6} />
+                    <span>Thông tin học phần</span>
+                  </span>
+                  <span className="truncate text-[10.5px] font-medium text-[#33453D] sm:hidden">
+                    {loading ? 'Đang tải...' : 'Chế độ chỉ xem'}
+                  </span>
                 </div>
-                <div className="grid gap-2.5 sm:grid-cols-3">
-                  <div className="rounded-xl border border-black/10 bg-white/80 px-3.5 py-2.5">
+                <div className="grid gap-2 sm:grid-cols-2 sm:gap-2.5">
+                  <div className="rounded-xl border border-black/[0.07] bg-[#F8FAF9] px-3 py-2">
                     <div className="text-[11px] text-[#33453D]">Đơn vị đào tạo</div>
                     <div className="mt-0.5 text-xs font-semibold leading-snug text-[#0C1B14]">
                       {academic.school} &middot; {academic.faculty}
                     </div>
                   </div>
-                  <div className="rounded-xl border border-black/10 bg-white/80 px-3.5 py-2.5">
+                  <div className="rounded-xl border border-black/[0.07] bg-[#F8FAF9] px-3 py-2">
                     <div className="text-[11px] text-[#33453D]">Học phần &amp; Niên khóa</div>
                     <div className="mt-0.5 text-xs font-semibold leading-snug text-[#0C1B14]">
                       {academic.subject} &middot; {academic.academicYear}
                     </div>
                   </div>
-                  <div className="rounded-xl border border-black/10 bg-white/80 px-3.5 py-2.5">
-                    <div className="text-[11px] text-[#33453D]">Cơ cấu nhân sự</div>
-                    <div className="mt-0.5 text-xs font-semibold leading-snug text-[#0C1B14] tabular-nums">
-                      {members.length} thành viên &middot; 9 chuyên đề kế hoạch TMĐT
-                    </div>
-                  </div>
                 </div>
                 {(academic.classCode || academic.groupName || academic.lecturer) && (
-                  <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-[#33453D]">
+                  <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-[#33453D]">
                     {academic.classCode && <span>Lớp: <strong className="text-[#0C1B14]">{academic.classCode}</strong></span>}
                     {academic.groupName && <span>Nhóm: <strong className="text-[#0C1B14]">{academic.groupName}</strong></span>}
                     {academic.lecturer && <span>GVHD: <strong className="text-[#0C1B14]">{academic.lecturer}</strong></span>}
@@ -332,9 +330,36 @@ export default function GroupRosterModal({ isOpen, onClose }) {
                 )}
               </div>
 
+              <div className="mb-4 grid grid-cols-2 gap-1.5 rounded-xl border border-black/10 bg-white p-1 lg:hidden">
+                <button
+                  type="button"
+                  onClick={() => setMobileTab('members')}
+                  className={`inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg px-3 text-xs font-semibold transition-colors ${
+                    mobileTab === 'members'
+                      ? 'bg-[#136F43] text-white shadow-sm'
+                      : 'text-[#33453D] hover:bg-black/[0.04]'
+                  }`}
+                >
+                  <ListChecks className="h-3.5 w-3.5" strokeWidth={1.7} />
+                  <span>Danh sách ({members.length})</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setMobileTab('chart')}
+                  className={`inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg px-3 text-xs font-semibold transition-colors ${
+                    mobileTab === 'chart'
+                      ? 'bg-[#136F43] text-white shadow-sm'
+                      : 'text-[#33453D] hover:bg-black/[0.04]'
+                  }`}
+                >
+                  <PieChart className="h-3.5 w-3.5" strokeWidth={1.7} />
+                  <span>Biểu đồ đóng góp</span>
+                </button>
+              </div>
+
               <div className="grid gap-5 lg:grid-cols-12">
-                <div className="space-y-4 lg:col-span-5">
-                  <div className="liquid-glass-surface rounded-2xl p-4 sm:p-5">
+                <div className={`${mobileTab === 'chart' ? 'block' : 'hidden'} space-y-4 lg:col-span-5 lg:block`}>
+                  <div className="rounded-2xl border border-black/[0.08] bg-white p-4 shadow-sm sm:p-5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2 text-sm font-semibold text-[#0C1B14]">
                         <PieChart className="h-4 w-4 text-[#136F43]" strokeWidth={1.6} />
@@ -479,7 +504,7 @@ export default function GroupRosterModal({ isOpen, onClose }) {
                   </div>
                 </div>
 
-                <div className="lg:col-span-7">
+                <div className={`${mobileTab === 'members' ? 'block' : 'hidden'} lg:col-span-7 lg:block`}>
                   <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
                       <ListChecks className="h-4 w-4 text-[#136F43]" strokeWidth={1.6} />
@@ -509,7 +534,7 @@ export default function GroupRosterModal({ isOpen, onClose }) {
                           className={`overflow-hidden rounded-2xl border transition-colors ${
                             isSelected
                               ? 'border-[#136F43]/35 bg-[#F5FBF7]'
-                              : 'border-black/10 bg-white/90'
+                              : 'border-black/10 bg-white'
                           }`}
                         >
                           <button
@@ -582,7 +607,7 @@ export default function GroupRosterModal({ isOpen, onClose }) {
 
                             <div className="flex shrink-0 items-center gap-2 pt-0.5">
                               <div className="text-right">
-                                <div className="text-sm font-semibold text-[#136F43] tabular-nums">
+                                <div className="whitespace-nowrap text-sm font-semibold text-[#136F43] tabular-nums">
                                   {formatDecimalVi(member.totalPoints, 1)} / 10 đ
                                 </div>
                                 <div className="text-xs text-[#33453D] tabular-nums">
@@ -692,8 +717,8 @@ export default function GroupRosterModal({ isOpen, onClose }) {
             </div>
 
             <div
-              className="flex flex-wrap items-center justify-between gap-3 border-t border-black/10 bg-white/80 px-5 pt-3.5 backdrop-blur-xl sm:px-6"
-              style={{ paddingBottom: 'max(0.875rem, env(safe-area-inset-bottom))' }}
+              className="flex flex-wrap items-center justify-between gap-3 border-t border-black/10 bg-white px-4 pt-3.5 sm:px-6"
+              style={{ paddingBottom: 'max(1.25rem, env(safe-area-inset-bottom))' }}
             >
               <span className="text-xs text-[#33453D]">
                 Trang thông tin chỉ xem &middot; Dữ liệu đóng góp được quản lý từ Cổng Nhiệm Vụ Nhóm
@@ -701,7 +726,7 @@ export default function GroupRosterModal({ isOpen, onClose }) {
               <Button
                 type="button"
                 onClick={onClose}
-                className="liquid-glass-btn-primary inline-flex min-h-[44px] items-center justify-center rounded-full px-5 py-2 text-xs font-semibold text-white sm:min-h-[38px]"
+                className="liquid-glass-btn-primary inline-flex min-h-[42px] items-center justify-center rounded-full px-5 py-2 text-xs font-semibold text-white sm:min-h-[38px]"
               >
                 Đóng cửa sổ
               </Button>

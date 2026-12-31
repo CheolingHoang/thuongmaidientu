@@ -2,7 +2,7 @@ import { SiteContentConfig, SiteContentOverrides } from '../types/portal';
 
 export const DEFAULT_SITE_CONTENT: SiteContentConfig = {
   brandLabel: 'GrowPLUS+ Đỏ',
-  heroEyebrow: 'Kế hoạch TMĐT · BKC Khoa Kinh tế',
+  heroEyebrow: 'Kế hoạch TMĐT · BKC Khoa Công nghệ thông tin',
   heroTitlePrefix: 'Kế hoạch bán hàng',
   heroTitleHighlight: 'Nutifood',
   heroTitleAccent: 'GrowPLUS+ Đỏ.',
@@ -13,7 +13,7 @@ export const DEFAULT_SITE_CONTENT: SiteContentConfig = {
   footerRightText: 'Kế hoạch bán hàng 3 tháng · Shopee, TikTok Shop & Lazada',
   academic: {
     school: 'Trường Cao đẳng Bách Khoa Sài Gòn (BKC)',
-    faculty: 'Khoa Kinh tế',
+    faculty: 'Khoa Công nghệ thông tin',
     subject: 'Thương mại điện tử',
     academicYear: '2025 – 2028',
     classCode: '',
@@ -288,13 +288,15 @@ export function mergeSiteContent(
 
   const pickString = (val: unknown, fallback: string) =>
     typeof val === 'string' ? val : fallback;
+  const normalizeFacultyText = (val: string) =>
+    val.replace(/Khoa Kinh tế/gi, 'Khoa Công nghệ thông tin');
 
   const rawImages = overrides.images;
   const rawVisible = overrides.visibleSections;
 
   return {
     brandLabel: pickString(overrides.brandLabel, base.brandLabel),
-    heroEyebrow: pickString(overrides.heroEyebrow, base.heroEyebrow),
+    heroEyebrow: normalizeFacultyText(pickString(overrides.heroEyebrow, base.heroEyebrow)),
     heroTitlePrefix: pickString(overrides.heroTitlePrefix, base.heroTitlePrefix),
     heroTitleHighlight: pickString(overrides.heroTitleHighlight, base.heroTitleHighlight),
     heroTitleAccent: pickString(overrides.heroTitleAccent, base.heroTitleAccent),
@@ -304,7 +306,10 @@ export function mergeSiteContent(
     footerRightText: pickString(overrides.footerRightText, base.footerRightText),
     academic: {
       ...base.academic,
-      ...(overrides.academic || {})
+      ...(overrides.academic || {}),
+      faculty: normalizeFacultyText(
+        pickString(overrides.academic?.faculty, base.academic.faculty)
+      )
     },
     heroKpis:
       Array.isArray(overrides.heroKpis) && overrides.heroKpis.length > 0

@@ -70,7 +70,7 @@ export const OVERVIEW_KEY_BULLETS = [
 
 export const DEFAULT_GROUP_INFO = {
   school: 'Trường Cao đẳng Bách Khoa Sài Gòn (BKC)',
-  faculty: 'Khoa Kinh tế',
+  faculty: 'Khoa Công nghệ thông tin',
   subject: 'Thương mại điện tử',
   classCode: 'Nhóm thực hiện: 10 thành viên',
   groupName: 'Đề tài: Kế hoạch bán hàng Nutifood GrowPLUS+ Đỏ trên sàn TMĐT',
